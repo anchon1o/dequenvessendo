@@ -1,0 +1,262 @@
+/* A tele: manda na partida. O guión lese de arriba abaixo, cunha función por fase. */
+const COL=['#F7C331','#2FB7E8','#F58FB8','#7FC241','#F2762E','#B58CF0','#19B5B0','#E8505B','#C9D3E6','#D9A066','#5B7BF0','#E8E04A'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rot=()=>(Math.random()*7-3.5).toFixed(1);
+const ancho=(n,max,one)=>`style="--fw:${(one?Math.min(max,54/n-1.1):n<=6?Math.min(max,54/n-1.2):Math.min(8,54/Math.ceil(n/2)-1.2)).toFixed(1)}em"`;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+const NEED={foto:['cara','pinta','relevo'],pint:['pinta','relevo','cadaver'],text:['trola','titular','autor']};
+const DUR={quen:n=>32,parella:n=>36,dilema:n=>33,escala:n=>33,cantos:n=>38,trola:n=>92,titular:n=>80+n,autor:n=>62+28*Math.min(3,n-1),cara:n=>75,pinta:n=>150,relevo:n=>200+n*2,cadaver:n=>235+n*7};
+const SUBJ=['dilema','escala','trola'];
+
+// Reparte as fases segundo tempo, xente e opcións; cada persoa é protagonista as mesmas veces
+function planear(cfg,n){
+  let ok=Object.keys(FASES).filter(k=>!(NEED.foto.includes(k)&&!cfg.foto)&&!(NEED.pint.includes(k)&&!cfg.pint)&&!(NEED.text.includes(k)&&!cfg.text)&&!(k==='parella'&&n<4));
+  const final=['pinta','cadaver','quen'].find(k=>ok.includes(k)),heavy=['cara','pinta','relevo','cadaver'],size={quen:3,parella:2,dilema:3,escala:3,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
+  const T=cfg.min*60-100,over=k=>14+(heavy.includes(k)?0:4);
+  let bag=[],pl=[{k:'cantos',n:2}],t=DUR.cantos(n)*2+over('cantos')+DUR[final](n)*(final==='quen'?3:1)+over(final);
+  const slots=()=>pl.reduce((a,b)=>a+(SUBJ.includes(b.k)?b.n:0),0),falta=()=>(n-slots()%n)%n;
+  for(let g=0;g<200;g++){
+    if(!bag.length){bag=mix(ok.filter(k=>k!=='cantos'||g>6));if(final!=='quen'&&bag.length>5)bag=[...bag.filter(k=>k!==final),final]}
+    const last=pl[pl.length-1].k,i=Math.max(0,bag.findIndex(k=>k!==last&&!(heavy.includes(k)&&heavy.includes(last)))),k=bag.splice(i,1)[0];
+    const d=DUR[k](n)*size[k]+over(k);
+    if(t+d+falta()*33>T){if(bag.length)continue;break}
+    if(k===last)continue;
+    pl.push({k,n:size[k]});t+=d}
+  let f=falta(),D=pl.filter(b=>b.k==='dilema'||b.k==='escala');
+  if(f&&slots()+f>n*4&&n>6)f=0;
+  if(f&&!D.length){const b={k:'dilema',n:0};pl.splice(Math.min(2,pl.length),0,b);D=[b];t+=18}
+  for(let i=0;f>0;f--,i++){let b=D.filter(x=>x.n<5).sort((a,c)=>a.n-c.n)[0];if(!b){b={k:D[D.length-1].k==='dilema'?'escala':'dilema',n:0};D.push(b);pl.push(b);t+=18}b.n++;t+=33}
+  while(pl.length>2&&pl[pl.length-1].k===final){const x=pl.pop();pl.splice(pl.length>>1,0,x)}
+  // se dúas iguais quedan pegadas, sepáraas
+  for(let i=2;i<pl.length;i++)if(pl[i].k===pl[i-1].k){const j=pl.findIndex((b,j)=>j>i&&b.k!==pl[i].k);if(j>0)[pl[i],pl[j]]=[pl[j],pl[i]]}
+  pl.push({k:final,n:final==='quen'?3:1,last:true});
+  const s=slots();return{pl,min:Math.round((t+100)/60),turns:Math.round(s/n)}}
+
+class Tele{
+  constructor(root,mkbus,code,o={}){
+    Object.assign(this,{root,code,demo:!!o.demo,P:[],ph:'lobby',scr:{k:0},ans:{},used:{},own:[],album:[],stat:{},cfg:{min:15,mode:'ice',foto:true,pint:true,text:true,voz:true},left:0});
+    try{this.used=JSON.parse(localStorage.getItem('dqvs-usadas'))||{}}catch(e){}
+    root.innerHTML=`<div class="tv"><div class="tvin"><div class="stage"></div><div class="feet"></div><div class="corner"></div><div class="fx"></div><p class="say" aria-live="polite"></p></div></div>`;
+    this.st=root.querySelector('.stage');this.feet=root.querySelector('.feet');this.cor=root.querySelector('.corner');this.tv=root.querySelector('.tv');
+    this.bus=mkbus(m=>this.msg(m),on=>{this.net=on;if(this.ph==='lobby')this.lobby()});
+    this.fx=root.querySelector('.fx');this.sy=root.querySelector('.say');this.lobby();this.iv=setInterval(()=>this.tick(),250);
+    this.sala=o.lang;}
+  L(q){return q.t[LG]}
+  p(id){return this.P.find(x=>x.id===id)}
+  on(){return this.P.filter(x=>x.on)}
+  nm(id){return esc(this.p(id)?.n||'?')}
+  msg(m){if(!m||this.dead)return;const p=this.p(m.id);
+    if(p){p.seen=Date.now();if(!p.on){p.on=true;this.push()}}
+    if(m.t==='hi'){
+      if(!p){if(this.P.length>=12){this.bus.to(m.id,{t:'full'});return}
+        const used=this.P.map(x=>x.c),c=COL.find(c=>!used.includes(c));
+        this.P.push({id:m.id,n:String(m.n||'?').slice(0,14),c,face:m.face||null,s:0,j:3,e:1,on:true,seen:Date.now(),sub:0,r:rot()});this.sfx('in');if(this.ph==='lobby')this.com('entra',m.n,500)}
+      else{p.n=String(m.n||p.n).slice(0,14);if(m.face)p.face=m.face}
+      const q=this.p(m.id);if(q.face)mini(q.face,110).then(f=>{q.fc=f;this.bus.all({t:'faces',f:{[q.id]:f}})});
+      this.P.forEach(x=>{if(x.fc&&x!==q)this.bus.to(m.id,{t:'faces',f:{[x.id]:x.fc}})});
+      if(this.scr.imgs?.[m.id])this.bus.to(m.id,{t:'img',key:this.scr.k,img:this.scr.imgs[m.id]});
+      this.push();if(this.ph==='lobby')this.lobby();else this.foot()}
+    else if(!p)return;
+    else if(m.t==='ping'){if(m.k!==this.scr.k)this.push()}
+    else if(m.t==='need'){const i=this.scr.imgs?.[m.id];if(i)this.bus.to(m.id,{t:'img',key:this.scr.k,img:i})}
+    else if(m.t==='a'){if(m.k!==this.scr.k||!this.asking||this.ans[m.id])return;this.ans[m.id]={v:m.v,j:!!m.j&&p.j>0};if(m.j&&p.j>0)p.j--;this.sfx('pop');this.foot();this.push()}
+    else if(m.t==='live'){if(m.k===this.scr.k&&this.onlive)this.onlive(m.id,m.img)}
+    else if(m.t==='r')this.react(p,m.v)
+    else if(m.t==='spy'){if(!this.asking||m.k!==this.scr.k||!p.e||!this.scr.joker)return;const c={};for(const i in this.ans)if(i!==this.scr.who){let v=this.ans[i].v;if(this.scr.kind==='count')v=v.n;(Array.isArray(v)?v:[v]).forEach(x=>c[x]=(c[x]||0)+1)}
+      const r=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,3).map(x=>[this.scr.kind==='opts'?this.scr.opts[x]:/pick|pair/.test(this.scr.kind)?this.p(x)?.n:x,c[x]]);if(r.length)p.e--;this.bus.to(m.id,{t:'spy',k:m.k,r})}
+    else if(m.t==='own'){if(m.q)this.own.push({c:false,t:Array(4).fill(String(m.q).slice(0,90)),id:m.id})}
+    else if(this.P.find(x=>x.on)?.id===m.id){ // manda a primeira persoa que entrou
+      if(m.t==='cfg'){Object.assign(this.cfg,m.cfg);this.vz();this.push();this.lobby()}
+      if(m.t==='lang'&&this.ph==='lobby'){setLG(m.l);this.push();this.lobby()}
+      if(m.t==='start'&&(this.ph==='lobby'||this.ph==='end')&&this.on().length>=3)this.play();
+      if(m.t==='pause'){this.paused=!this.paused;this.tv.classList.toggle('paused',this.paused);if(this.paused)VOZ.stop();this.push()}
+      if(m.t==='skip'){this.skip=true}
+      if(m.t==='end'){this.toEnd=true;this.skip=true}}}
+  pub(){const s=this.scr;return{t:'st',lang:LG,ph:this.ph,vip:this.P.find(x=>x.on)?.id,cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,j:p.j,e:p.e,on:p.on})),
+    plan:this.ph==='lobby'&&this.on().length>2?(({pl,min,turns})=>({b:pl.length,min,turns}))(this.plan()):null,
+    scr:{...s,imgs:undefined,needs:s.imgs?Object.keys(s.imgs):0},left:this.asking?this.left:0,done:Object.keys(this.ans),ask:!!this.asking}}
+  plan(){const k=JSON.stringify([this.cfg,this.on().length]);if(this._pk!==k){this._pk=k;this._pl=planear(this.cfg,this.on().length)}return this._pl}
+  push(){clearTimeout(this.pt);this.pt=setTimeout(()=>{this.lp=Date.now();this.bus.all(this.pub(),2)},40)}
+  tick(){const n=Date.now(),d=n-(this.lt||n);this.lt=n;
+    if(!this.demo)this.P.forEach(p=>{if(p.on&&n-p.seen>30000){p.on=false;this.push();if(this.ph==='lobby')this.lobby();else this.foot()}});
+    if(n-(this.lp||0)>4000)this.push();
+    if(!this.paused&&this.wt>0)this.wt-=d;
+    if(this.asking&&!this.paused){this.left-=d;const s=Math.ceil(this.left/1000);const el=this.cor.querySelector('.clk');
+      if(el){el.textContent=Math.max(0,s);el.classList.toggle('hot',s<=5);if(s!==this.ls&&s<=5&&s>0)this.sfx('tic')}if(s===9&&s!==this.ls&&this.secs>25&&!VOZ.busy)this.com('presa');this.ls=s}}
+  // ---- guión
+  wait(ms){this.wt=ms;return new Promise(r=>{const i=setInterval(()=>{if(this.wt<=0&&!(VOZ.busy&&this.wt--> -60)||this.skip||this.dead){if(this.skip)VOZ.stop();this.skip=this.toEnd||false;clearInterval(i);r()}},80)})}
+  ask(spec,secs,grace=1800){ // pregunta aos móbiles e agarda por todos ou polo reloxo
+    if(this.toEnd)return Promise.resolve({});
+    this.ans={};this.scr={k:(this.scr.k||0)+1,...spec};this.left=secs*1000;this.secs=secs;this.sy.className='say';if(this.lq){VOZ.say(this.lq.k,spec.say||(spec.who&&!VOZ.pack().length?tx('about',{n:this.p(spec.who).n})+'. ':'')+(spec.q||''));this.lq=null}this.asking=true;this.skip=false;this.foot();this.corner(true);this.push();
+    if(spec.imgs)for(const id in spec.imgs)this.bus.to(id,{t:'img',key:this.scr.k,img:spec.imgs[id]});
+    const need=()=>this.on().filter(p=>!spec.only||spec.only.includes(p.id));
+    return new Promise(r=>{const i=setInterval(()=>{
+      if(need().every(p=>this.ans[p.id])||this.left<-grace||this.skip||this.dead){clearInterval(i);this.skip=this.toEnd||false;this.asking=false;this.onlive=null;this.scr={k:this.scr.k+1,kind:'look'};this.corner();this.push();const a=this.ans;this.ans={};this.foot();r(a)}},120)})}
+  add(id,n,j){const p=this.p(id);if(!p||!n)return;n=Math.round(n*(j?2:1)*(this.dbl?2:1));p.s+=n;p.d=(p.d||0)+n}
+  count(id,k,n=1){(this.stat[k]=this.stat[k]||{})[id]=(this.stat[k][id]||0)+n}
+  q(k){const all=BANCO[k],u=this.used[k]=this.used[k]||[],ok=i=>!all[i].c||this.cfg.mode==='pals';
+    if(k==='quen'&&this.own.length&&Math.random()<.7)return (this.lq={k:'x'},this.own.splice(Math.random()*this.own.length|0,1)[0]);
+    let f=all.map((_,i)=>i).filter(i=>ok(i)&&!u.includes(i));if(!f.length){this.used[k]=[];f=all.map((_,i)=>i).filter(ok)}
+    const i=f[Math.random()*f.length|0];this.used[k].push(i);this.lq={k:k+'_'+i};try{localStorage.setItem('dqvs-usadas',JSON.stringify(this.used))}catch(e){}return all[i]}
+  vz(){VOZ.on=!this.mute&&this.cfg.voz}
+  // comentario da presentadora: óese e sae escrito
+  com(c,name,ms=700){clearTimeout(this.ct);this.ct=setTimeout(()=>{if(this.dead||this.paused)return;const l=VOZ.line(c,name);VOZ.say(l.key,l.text);this.sy.textContent=l.text;this.sy.className='say on';clearTimeout(this.ch);this.ch=setTimeout(()=>this.sy.className='say',5500)},ms)}
+  react(p,v){if(!REAC[v]||this.fx.children.length>40)return;const e=document.createElement('div');e.className='rx';e.style.cssText=`left:${8+Math.random()*84}%;--c:${p.c};--s:${(Math.random()*16-8).toFixed(1)}em`;e.innerHTML=`${REAC[v]}<span>${esc(p.n)}</span>`;this.fx.append(e);setTimeout(()=>e.remove(),2600)}
+  snap(pl,i){const o={t:Date.now(),code:this.code,lg:LG,cfg:this.cfg,pl,i,stat:this.stat,own:this.own,P:this.P.map(({id,n,c,face,fc,s,j,e,sub,r})=>({id,n,c,face,fc,s,j,e,sub,r}))};
+    if(this.demo)return;try{sessionStorage.setItem('dqvs-partida',JSON.stringify({...o,album:this.album}))}catch(e){try{sessionStorage.setItem('dqvs-partida',JSON.stringify(o))}catch(e){}}}
+  async resume(o){this.cfg=o.cfg;this.stat=o.stat;this.own=o.own||[];this.album=o.album||[];this.P=o.P.map(p=>({...p,on:false,seen:0,d:0}));this.ph='play';this.scr={k:Date.now()%1e6*100,kind:'look'};this.vz();this.bg();this.corner();this.foot();this.push();
+    this.show(`<div class="intro"><h1>${tx('lost')}</h1></div>`);for(let i=0;i<60&&this.on().length<this.P.length;i++)await new Promise(r=>setTimeout(r,250));if(!this.dead)this.play(o)}
+  subject(){const o=mix(this.on()).sort((a,b)=>a.sub-b.sub);const p=o[0];p.sub++;return p}
+  bg(k){const f=FASES[k];this.tv.style.setProperty('--bg',f?f.bg:'#2B1140');this.tv.style.setProperty('--w',f?f.w:'#43205F')}
+  show(h,cls=''){this.st.className='stage '+cls;this.st.innerHTML=h}
+  photo(id,o={}){const p=this.p(id);if(!p)return'';return`<figure class="ft ${o.cls||''}" style="--r:${o.r??p.r}deg;--c:${p.c}"><div class="im">${p.face?`<img src="${p.face}" alt="">`:`<b class="ini">${esc(p.n[0]||'?')}</b>`}</div>${o.nn?'':`<figcaption>${esc(p.n)}</figcaption>`}${o.x||''}</figure>`}
+  chip(id,j){const p=this.p(id);return p?`<span class="chip${j?' jk':''}" style="--c:${p.c}">${esc(p.n)}${j?' x2':''}</span>`:''}
+  pic(src,o={}){return`<figure class="ft pic ${o.cls||''}" style="--r:${o.r??rot()}deg;--c:#fff"><div class="im" ${o.ar?`style="aspect-ratio:${o.ar}"`:''}>${src?`<img src="${src}" alt="">`:''}</div>${o.l?`<b class="let">${o.l}</b>`:''}${o.cap?`<figcaption>${o.cap}</figcaption>`:''}${o.x||''}</figure>`}
+  who(p,q){return`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><p class="ab">${tx('about',{n:esc(p.n)})}</p><h1>${esc(q)}</h1></div></div>`}
+  foot(){if(this.ph==='lobby'||this.ph==='end'){this.feet.innerHTML='';return}
+    this.feet.innerHTML=this.P.map(p=>`<div class="fp ${this.ans[p.id]?'ok':''} ${p.on?'':'off'}" style="--c:${p.c}">${p.face?`<img src="${p.face}" alt="">`:`<b>${esc(p.n[0])}</b>`}<span>${esc(p.n)}</span></div>`).join('')}
+  corner(clk){const j=this.ph==='lobby'||this.demo?'':`<span class="cc">${esc(location.host)} <b>${this.code}</b></span>`;
+    this.cor.innerHTML=j+(clk?`<span class="clk">${Math.ceil(this.left/1000)}</span>`:'')+`<button class="mu" aria-label="son">${this.mute?'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.500"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>'}</button>`;
+    this.cor.querySelector('.mu').onclick=()=>{this.mute=!this.mute;this.vz();if(this.mute)VOZ.stop();this.corner(this.asking)}}
+  lobby(){if(this.ph!=='lobby')return;this.bg();this.corner();const url=location.origin+location.pathname+'?'+(LOCAL?'local=1&':'')+'s='+this.code;let qr='';
+    if(!this.demo){const q=qrcode(0,'M');q.addData(url);q.make();qr=`<div class="qr">${q.createSvgTag({scalable:true,margin:1})}<p>${tx('scan')}</p><p>${tx('orgo')} <b>${esc(location.host)}</b></p><p class="code">${this.code}</p></div>`}
+    const on=this.on(),n=on.length,pl=n>2?this.plan():null;
+    this.show(`<div class="lob"><div class="lt"><h1 class="logo">De quen<br>vés sendo</h1><p class="sb">${tx('sub')}</p>${this.net===false&&!this.demo?`<p class="warn">${tx('nonet')}</p>`:''}</div>${qr}
+      <div class="wallp ${n>4?'m':''}">${on.map(p=>this.photo(p.id)).join('')||`<p class="wp">${tx('waitP')}</p>`}</div>
+      <p class="inf">${n<1?'':n<3?tx('need3'):tx('vipW',{n:esc(on[0].n)})+(pl?'. '+tx('plan',{b:pl.pl.length,m:pl.min}):'')}</p></div>`,'')}
+  async play(o){let pl,i0=0;
+    this.ph='play';this.toEnd=false;this.dbl=false;this.vz();
+    if(o){pl=o.pl;i0=o.i}else{this.album=[];this.stat={};this.P=this.P.filter(p=>p.on);this.P.forEach(p=>{p.s=0;p.j=3;p.e=1;p.sub=0;p.d=0});pl=this.plan().pl;this._pk=0;
+      this.bg();this.foot();this.corner();this.scr={k:this.scr.k+1,kind:'look'};this.push();this.show(`<div class="wallp" ${ancho(this.P.length,11)}>${this.P.map(p=>this.photo(p.id)).join('')}</div>`);this.com('inicio','',100);await this.wait(4200)}
+    for(let n=i0;n<pl.length;n++){const b=pl[n];if(this.dead)return;if(this.toEnd||this.on().length<2)break;this.snap(pl,n);
+      this.dbl=!!b.last;await this.intro(b.k,b.last);
+      for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++)await this['f_'+b.k]();
+      this.scr={k:this.scr.k+1,kind:'look'};
+      if(!b.last&&!this.toEnd&&n%2===1)await this.rank()}
+    if(!this.dead)await this.fin()}
+  async intro(k,last){this.bg(k);const f=FASES[k];this.scr={k:this.scr.k+1,kind:'look',f:k};this.foot();this.corner();this.push();this.sfx('intro');
+    this.show(`<div class="intro"><h1>${f.n[LG]}</h1><p>${f.h[LG]}</p>${last?`<p class="lst">${tx('last')}</p>`:''}</div>`);VOZ.say('fase_'+k,(f.n[LG]+'. '+f.h[LG]).replace('?.','?'));await this.wait(4500);if(last){this.com('final','',0);await this.wait(3000)}}
+  async rank(){this.bg();const o=[...this.P].sort((a,b)=>b.s-a.s),mx=Math.max(1,o[0].s);this.sfx('intro');
+    this.show(`<h2>${tx('rank')}</h2><div class="rk">${o.map(p=>`<div class="rr" style="--c:${p.c}">${this.photo(p.id,{nn:1,r:0})}<b>${esc(p.n)}</b><i style="width:${8+p.s/mx*62}%"></i><em>${p.s}</em></div>`).join('')}</div>`);this.P.forEach(p=>p.d=0);this.com('rango',o[0].n);await this.wait(6500)}
+  tally(a,f){const r={};for(const id in a){const ks=f?f(a[id].v):[a[id].v];ks.forEach(k=>(r[k]=r[k]||[]).push(id))}return r}
+  title(q,sub){return`<h1 class="q">${esc(q)}</h1>${sub?`<p class="qs">${sub}</p>`:''}`}
+  none(){this.show(`<div class="intro"><h1>${tx('nobody')}</h1></div>`);return this.wait(2200)}
+  // ---- fases
+  async f_quen(){const q=this.L(this.q('quen')),on=this.on();
+    this.show(this.title(q)+`<div class="wallp" ${ancho(on.length,9.4)}>${on.map(p=>this.photo(p.id)).join('')}</div>`);
+    const a=await this.ask({f:'quen',kind:'pick',q,joker:1},22),t=this.tally(a),mx=Math.max(0,...Object.values(t).map(x=>x.length));if(!mx)return this.none();
+    const w=Object.keys(t).filter(k=>t[k].length===mx);
+    this.show(this.title(q)+`<div class="wallp rev" ${ancho(on.length,9.4)}>${on.map(p=>this.photo(p.id,{cls:w.includes(p.id)?'win':t[p.id]?'':'dim',x:`<div class="vs">${(t[p.id]||[]).map(i=>this.chip(i,a[i].j)).join('')}</div>`})).join('')}</div>`);this.sfx('rev');
+    w.forEach(k=>{t[k].forEach(i=>{this.add(i,100,a[i].j);this.count(i,'know')});this.count(k,'star')});const N=Object.keys(a).length;this.com(w.length>1?'empate':t[w[0]].length===N&&N>2?'una':'gana',this.p(w[0])?.n);await this.wait(6500)}
+  async f_parella(){const q=this.L(this.q('parella')),on=this.on();
+    this.show(this.title(q,tx('two'))+`<div class="wallp" ${ancho(on.length,9.4)}>${on.map(p=>this.photo(p.id)).join('')}</div>`);
+    const a=await this.ask({f:'parella',kind:'pair',q,note:tx('two'),joker:1},26),t=this.tally(a,v=>v);if(!Object.keys(t).length)return this.none();
+    const pr=this.tally(a,v=>[[...v].sort().join('+')]);const o=Object.keys(pr).sort((x,y)=>pr[y].length-pr[x].length||this.sum(t,y)-this.sum(t,x)),w=o[0].split('+');
+    for(const i in a){const n=a[i].v.filter(x=>w.includes(x)).length;this.add(i,n*75,a[i].j);if(n===2)this.count(i,'know')}w.forEach(k=>this.count(k,'star'));
+    this.show(this.title(q,tx('majority'))+`<div class="duo">${w.map((id,i)=>this.photo(id,{cls:'big',r:i?4:-4})).join('')}</div><div class="vs c">${Object.keys(a).filter(i=>a[i].v.some(x=>w.includes(x))).map(i=>this.chip(i,a[i].j)).join('')}</div>`);this.sfx('rev');this.com('gana',this.p(w[0])?.n);await this.wait(6500)}
+  sum(t,k){return k.split('+').reduce((s,x)=>s+(t[x]?.length||0),0)}
+  async f_dilema(){const p=this.subject(),o=this.L(this.q('dilema')).split(' / ');
+    this.show(`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><p class="ab">${tx('guess',{n:esc(p.n)})}</p><div class="ops">${o.map(x=>`<div class="op">${esc(x)}</div>`).join('')}</div></div></div>`);
+    const a=await this.ask({f:'dilema',kind:'opts',q:'',say:(VOZ.pack().length?'':tx('guess',{n:p.n})+' ')+o.join(', '+['ou','o','o','edo'][LG]+' ')+'?',opts:o,who:p.id,note:tx('guess',{n:p.n}),me:tx('youpick'),joker:1},22);if(!a[p.id])return this.none();
+    const v=a[p.id].v,t=this.tally(a);let ok=0;for(const i in a)if(i!==p.id&&a[i].v===v){ok++;this.add(i,100,a[i].j);this.count(i,'know')}this.add(p.id,ok*40);this.count(p.id,'open',ok);
+    this.show(`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><p class="ab">${tx('about',{n:esc(p.n)})}</p><div class="ops">${o.map((x,i)=>`<div class="op ${i===v?'win':'dim'}">${esc(x)}<div class="vs">${(t[i]||[]).filter(z=>z!==p.id).map(z=>this.chip(z,a[z].j)).join('')}</div></div>`).join('')}</div></div></div>`);this.sfx('rev');this.acerto(ok,Object.keys(a).length-1);await this.wait(6500)}
+  acerto(ok,n){if(n>0&&ok===n)this.com('todos');else if(!ok)this.com('nadie')}
+  async f_escala(){const p=this.subject(),q=this.L(this.q('escala'));
+    this.show(this.who(p,q)+this.rule());
+    const a=await this.ask({f:'escala',kind:'scale',q,who:p.id,note:tx('about',{n:p.n}),me:tx('yourself'),joker:1},22);if(!a[p.id])return this.none();
+    const v=a[p.id].v;for(const i in a)if(i!==p.id){const d=Math.abs(a[i].v-v);this.add(i,[120,80,40][d]||0,a[i].j);if(d<2){this.count(i,'know');this.count(p.id,'open')}if(!d)this.add(p.id,30)}
+    this.show(this.who(p,q)+this.rule(v,this.tally(a),a,p.id));this.sfx('rev');this.acerto(Object.keys(a).filter(i=>i!==p.id&&a[i].v===v).length,Object.keys(a).length-1);await this.wait(6500)}
+  rule(v,t,a,me){return`<div class="rl">${[...Array(11)].map((_,i)=>`<div class="${v===i?'win':''}"><b>${i}</b><div class="vs">${((t||{})[i]||[]).filter(z=>z!==me).map(z=>this.chip(z,a[z].j)).join('')}</div></div>`).join('')}</div>`}
+  async f_cantos(){const q=this.L(this.q('cantos'));this.show(this.title(q,tx('secret')));
+    const a=await this.ask({f:'cantos',kind:'count',q,joker:1},28),ids=Object.keys(a);if(!ids.length)return this.none();
+    const n=ids.filter(i=>a[i].v.y).length;ids.forEach(i=>{const d=Math.abs(a[i].v.n-n);this.add(i,d===0?120:d===1?50:0,a[i].j);if(!d)this.count(i,'know')});
+    this.show(this.title(q)+`<div class="cnt">${ids.map((_,i)=>`<i style="--d:${i*.25}s" class="${i<n?'y':''}"></i>`).join('')}</div><p class="big3" style="--d:${ids.length*.25}s">${tx('real',{n})}</p><div class="vs c late" style="--d:${ids.length*.25+.5}s">${ids.filter(i=>a[i].v.n===n).map(i=>this.chip(i,a[i].j)).join('')}</div>`);this.sfx('rev');this.com('conta','',ids.length*250+900);await this.wait(6500+ids.length*250)}
+  async f_trola(){const p=this.subject(),q=this.L(this.q('trola'));this.show(this.who(p,q));
+    const a=await this.ask({f:'trola',kind:'text',q,who:p.id,note:tx('about',{n:p.n})+'. '+tx('lie'),me:tx('truth'),max:50},50,4000);
+    const tr=(a[p.id]?.v||'').trim();if(!tr)return this.none();
+    let L=[{x:tr,by:[],ok:1}];for(const i in a){const x=(a[i].v||'').trim();if(i===p.id||!x)continue;const e=L.find(l=>norm(l.x)===norm(x)&&norm(x));if(e){e.by.push(i);if(e.ok)this.add(i,150)}else L.push({x,by:[i]})}
+    if(L.length<2)return this.none();L=mix(L);
+    this.show(this.who(p,q)+`<div class="ls">${L.map(l=>`<div class="li">${esc(l.x)}</div>`).join('')}</div>`);
+    const mine={};L.forEach((l,i)=>l.by.forEach(b=>mine[b]=[i]));
+    const v=await this.ask({f:'trola',kind:'opts',q,opts:L.map(l=>l.x),mine,only:this.on().filter(x=>x.id!==p.id).map(x=>x.id),note:tx('pickT'),joker:1},28);
+    const t=this.tally(v),k=L.findIndex(l=>l.ok);for(const i in v){if(v[i].v===k){this.add(i,150,v[i].j);this.add(p.id,40);this.count(i,'know');this.count(p.id,'open')}else L[v[i].v].by.forEach(b=>{this.add(b,80);this.count(b,'lie')})}
+    this.show(this.who(p,q)+`<div class="ls">${L.map((l,i)=>`<div class="li ${l.ok?'win':t[i]?'':'dim'}">${esc(l.x)}<small>${l.ok?tx('was'):l.by.map(b=>tx('by',{n:this.nm(b)})).join(', ')}</small><div class="vs">${(t[i]||[]).map(z=>this.chip(z,v[z].j)).join('')}</div></div>`).join('')}</div>`);this.sfx('rev');
+    this.album.push({tx:tr,cap:q+' · '+p.n});this.com(t[k]?'pillada':'colou','',900);await this.wait(8500)}
+  async f_titular(){const p=this.subjSoft(),q=this.L(this.q('titular'));this.show(this.who(p,q));
+    const a=await this.ask({f:'titular',kind:'text',q,note:tx('about',{n:p.n}),who:p.id,max:70},50,4000);
+    const L=mix(Object.keys(a).filter(i=>(a[i].v||'').trim()).map(i=>({by:i,x:a[i].v.trim()})));if(L.length<2)return this.none();
+    this.show(this.who(p,q)+`<div class="ls">${L.map(l=>`<div class="li">${esc(l.x)}</div>`).join('')}</div>`);
+    const mine={};L.forEach((l,i)=>mine[l.by]=[i]);const v=await this.ask({f:'titular',kind:'opts',q,opts:L.map(l=>l.x),mine,note:tx('best')},26),t=this.tally(v),mx=Math.max(0,...Object.values(t).map(x=>x.length));
+    L.forEach((l,i)=>this.add(l.by,(t[i]||[]).length*70));
+    this.show(this.who(p,q)+`<div class="ls">${L.map((l,i)=>`<div class="li ${mx&&t[i]?.length===mx?'win':''}">${esc(l.x)}<small>${tx('by',{n:this.nm(l.by)})}</small><div class="vs">${(t[i]||[]).map(z=>this.chip(z)).join('')}</div></div>`).join('')}</div>`);this.sfx('rev');
+    const w=L.find((l,i)=>t[i]?.length===mx);this.com('arte');if(w)this.album.push({tx:w.x,cap:q+' · '+p.n});await this.wait(7500)}
+  async f_autor(){const q=this.L(this.q('autor'));this.show(this.title(q));
+    const a=await this.ask({f:'autor',kind:'text',q,note:tx('hide'),max:70},55,4000),L=mix(Object.keys(a).filter(i=>(a[i].v||'').trim())).slice(0,3);if(L.length<2)return this.none();
+    for(const id of L){if(this.toEnd)return;const x=a[id].v.trim(),on=this.on();
+      this.show(`<p class="qs">${esc(q)}</p><blockquote class="li quo">${esc(x)}</blockquote><div class="wallp" ${ancho(on.length,7)}>${on.map(p=>this.photo(p.id)).join('')}</div>`);if(!VOZ.pack().length)this.lq={k:'x'};
+      const v=await this.ask({f:'autor',kind:'pick',q:'«'+x+'»',say:x+'. '+tx('wrote'),note:tx('wrote'),joker:1,only:on.filter(p=>p.id!==id).map(p=>p.id)},20),t=this.tally(v);
+      const ok=(t[id]||[]).length,N=Object.keys(v).length;for(const i in v)if(v[i].v===id){this.add(i,100,v[i].j);this.count(i,'know')}else this.add(id,40);this.count(id,'open',ok);if(N-ok)this.count(id,'lie',N-ok);
+      this.show(`<blockquote class="li quo">${esc(x)}</blockquote><div class="wallp rev" ${ancho(on.length,8.6)}>${on.map(p=>this.photo(p.id,{cls:p.id===id?'win':t[p.id]?'':'dim',x:`<div class="vs">${(t[p.id]||[]).map(i=>this.chip(i,v[i].j)).join('')}</div>`})).join('')}</div>`);this.sfx('rev');
+      if(N)ok?ok===N?this.com('todos'):this.com('letra'):this.com('nadie');this.album.push({tx:x,cap:q+' · '+this.p(id)?.n});await this.wait(5500)}}
+  subjSoft(){this.so=this.so||{};const p=mix(this.on()).sort((a,b)=>(this.so[a.id]||0)-(this.so[b.id]||0))[0];this.so[p.id]=(this.so[p.id]||0)+1;return p}
+  async f_cara(){const q=this.L(this.q('cara')),on=this.on();
+    this.show(this.title(q)+`<p class="lv">${tx('live')}</p><div class="wallp live" ${ancho(on.length,11.5)}>${on.map(p=>`<div data-l="${p.id}">${this.photo(p.id)}</div>`).join('')}</div>`);
+    const pr=this.ask({f:'cara',kind:'photo',q},24,6000);this.onlive=(id,img)=>{const e=this.st.querySelector(`[data-l="${id}"] .im`);if(e)e.innerHTML=`<img src="${img}" alt="">`};
+    const a=await pr;await this.gallery(q,Object.keys(a).filter(i=>a[i].v).map(i=>({by:[i],img:a[i].v,cap:q})),true)}
+  // vota entre imaxes; names: vese de quen é cada unha antes de votar
+  async gallery(q,G,names){if(G.length<2)return this.none();if(!names)G=mix(G);const Lt=i=>String.fromCharCode(65+i);
+    this.show(this.title(q)+`<div class="wallp gal" ${ancho(G.length,G[0].ar?9.5:13,G[0].ar)}>${G.map((g,i)=>this.pic(g.img,{l:Lt(i),ar:g.ar,cap:names?this.nm(g.by[0]):g.t?esc(g.t):'',r:g.ar?0:undefined})).join('')}</div>`);this.sfx('rev');
+    const mine={};G.forEach((g,i)=>g.by.forEach(b=>(mine[b]=mine[b]||[]).push(i)));for(const b in mine)if(mine[b].length>=G.length)mine[b]=[];
+    const v=await this.ask({f:'gal',kind:'opts',let:1,q,opts:G.map((g,i)=>names?this.p(g.by[0])?.n||'?':g.t||''),mine,note:tx('best')},28),t=this.tally(v),mx=Math.max(0,...Object.values(t).map(x=>x.length));
+    G.forEach((g,i)=>g.by.forEach(b=>{const n=(t[i]||[]).length;this.add(b,n*(g.by.length>1?50:80));this.count(b,'art',n)}));
+    this.show(this.title(q)+`<div class="wallp gal" ${ancho(G.length,G[0].ar?9.5:13,G[0].ar)}>${G.map((g,i)=>this.pic(g.img,{ar:g.ar,r:g.ar?0:undefined,cls:mx&&t[i]?.length===mx?'win':'',cap:g.by.map(b=>this.nm(b)).join(' + '),x:`<div class="vs">${(t[i]||[]).map(z=>this.chip(z)).join('')}</div>`})).join('')}</div>`);this.sfx('rev');
+    G.forEach((g,i)=>this.album.push({img:g.img,ar:g.ar,n:(t[i]||[]).length,cap:g.cap+' · '+g.by.map(b=>this.p(b)?.n).join(' + ')}));this.com('arte');await this.wait(8000)}
+  async faceOf(p){return p.face||(p.gen=p.gen||iniFace(p))}
+  async f_pinta(){const q=this.L(this.q('pinta')),on=mix(this.on()),imgs={},tg={};for(let i=0;i<on.length;i++){const o=on[(i+1)%on.length];tg[on[i].id]=o;imgs[on[i].id]=await this.faceOf(o)}
+    this.show(this.title(q)+`<div class="wallp" ${ancho(on.length,9.4)}>${on.map(p=>this.photo(p.id)).join('')}</div>`);
+    const a=await this.ask({f:'pinta',kind:'paint',q,imgs},80,9000);
+    await this.gallery(q,on.filter(p=>a[p.id]?.v).map(p=>({by:[p.id],img:a[p.id].v,cap:q,t:tg[p.id].n})))}
+  async f_relevo(){const on=mix(this.on()),n=on.length,sh=[];for(const p of on)sh.push({p,img:await this.faceOf(p),by:[]});
+    const R=Math.min(3,n-1);for(let r=0;r<R&&!this.toEnd;r++){const q=this.L(this.q('relevo')),imgs={},m={};
+      on.forEach((p,i)=>{const s=sh[(i+r+1)%n];m[p.id]=s;imgs[p.id]=s.img});
+      this.show(this.title(q)+`<p class="lv">${tx('live')}</p><div class="wallp live" ${ancho(sh.length,11.5)}>${sh.map((s,i)=>`<div data-s="${i}">${this.pic(s.img,{r:s.p.r,cap:this.nm(s.p.id)})}</div>`).join('')}</div>`);
+      const pr=this.ask({f:'relevo',kind:'paint',q,note:tx('over'),imgs,live:1},50,9000);
+      this.onlive=(id,img)=>{const e=this.st.querySelector(`[data-s="${sh.indexOf(m[id])}"] img`);if(e)e.src=img};
+      const a=await pr;for(const id in a)if(a[id].v&&m[id]){m[id].img=a[id].v;m[id].by.push(id)}}
+    await this.gallery(FASES.relevo.n[LG],sh.filter(s=>s.by.length).map(s=>({by:s.by,img:s.img,t:s.p.n,cap:s.p.n})))}
+  async f_cadaver(){const on=mix(this.on()),n=on.length,C=on.map(()=>({s:[],by:[]}));const name=FASES.cadaver.n[LG];
+    for(let r=0;r<3&&!this.toEnd;r++){const q=TX.part[LG][r],imgs={},m={};this.lq={k:'parte_'+r};
+      for(let i=0;i<n;i++){const c=C[(i+r)%n];m[on[i].id]=c;if(r&&c.s[r-1])imgs[on[i].id]=await tail(c.s[r-1])}
+      this.show(this.title(q,r<2?tx('edge'):'')+`<div class="cad">${[0,1,2].map(i=>`<i class="${i<r?'ok':i===r?'now':''}"></i>`).join('')}</div>`);
+      const a=await this.ask({f:'cadaver',kind:'paint',q,note:r<2?tx('edge'):'',strip:1,part:r,imgs:r?imgs:null},65,9000);
+      for(const id in a)if(a[id].v&&m[id]){m[id].s[r]=a[id].v;m[id].by.push(id)}}
+    const G=[];for(const c of C)if(c.by.length){const w=await join3(c.s);G.push({by:[...new Set(c.by)],img:w,ar:'1/2',cap:name});}
+    for(const g of G){if(this.toEnd)break;this.show(`<div class="unr">${this.pic(g.img,{ar:'1/2',r:0,cls:'roll'})}</div>`);this.sfx('roll');await this.wait(5200)}
+    if(this.toEnd)return;await this.gallery(name,G)}
+  async fin(){this.toEnd=false;this.skip=false;this.dbl=false;this.bg();const o=[...this.P].sort((a,b)=>b.s-a.s),top=k=>{const s=this.stat[k]||{},b=Object.keys(s).sort((x,y)=>s[y]-s[x])[0];return b&&s[b]?b:null};
+    this.scr={k:this.scr.k+1,kind:'look'};this.push();this.sfx('intro');
+    this.show(`<div class="intro"><h1>${tx('end')}</h1></div>`);this.com('fin','',300);try{sessionStorage.removeItem('dqvs-partida')}catch(e){}await this.wait(4500);if(this.dead)return;
+    const aw=['know','lie','art','star','open'].map(k=>[k,top(k)]).filter(x=>x[1]&&this.p(x[1]));
+    for(const[k,id]of aw){VOZ.say('premio_'+k,tx('aw_'+k)+(VOZ.pack().length?'':': '+this.p(id).n));this.show(`<div class="duo one">${this.photo(id,{cls:'big win'})}</div><h1 class="q">${tx('aw_'+k)}</h1>`);this.sfx('rev');await this.wait(3800);if(this.dead)return}
+    this.show(`<div class="pod">${[1,0,2].map(i=>o[i]?`<div class="pp p${i}">${this.photo(o[i].id,{cls:i?'':'win'})}<div style="--c:${o[i].c}"><b>${i+1}</b><em>${o[i].s}</em></div></div>`:'').join('')}</div>`);this.sfx('fan');await this.wait(8000);if(this.dead)return;
+    this.ph='end';this.com('adeus');this.foot();this.push();this.corner();
+    this.show(`<div class="alb"><h2>${tx('album')}</h2>${this.demo||!this.album.some(a=>a.img)?'':`<button class="btn sv">${tx('save')}</button>`}<div class="roller"><div class="rin">${this.album.map(a=>a.img?this.pic(a.img,{ar:a.ar,cap:esc(a.cap)}):`<div class="li"><b>${esc(a.tx)}</b><small>${esc(a.cap)}</small></div>`).join('')||''}</div></div>
+      <div class="rk mini">${o.map((p,i)=>`<div class="rr" style="--c:${p.c}"><b>${i+1}. ${esc(p.n)}</b><em>${p.s}</em></div>`).join('')}</div></div>`);
+    const s=this.st.querySelector('.sv');if(s)s.onclick=()=>this.saveAlbum();
+    const r=this.st.querySelector('.roller');let d=1;const ai=setInterval(()=>{if(!r.isConnected){clearInterval(ai);return}r.scrollLeft+=d;if(r.scrollLeft<=0)d=1;if(r.scrollLeft+r.clientWidth>=r.scrollWidth-2)d=-1},30)}
+  async saveAlbum(){const A=this.album.filter(a=>a.img),n=Math.ceil(Math.sqrt(A.length*1.3)),W=420,H=500,c=document.createElement('canvas'),R=Math.ceil(A.length/n);c.width=n*W;c.height=R*H+130;const x=c.getContext('2d');
+    x.fillStyle='#2B1140';x.fillRect(0,0,c.width,c.height);x.fillStyle='#F7C331';x.font='64px Shrikhand,serif';x.fillText('De quen vés sendo',30,90);
+    for(let i=0;i<A.length;i++){const im=await loadImg(A[i].img),X=i%n*W+20,Y=(i/n|0)*H+130;x.fillStyle='#fff';x.fillRect(X,Y,W-40,H-30);const s=Math.min(360/im.width,400/im.height);x.drawImage(im,X+(380-im.width*s)/2,Y+10,im.width*s,im.height*s);x.fillStyle='#2B1140';x.font='18px "Familjen Grotesk",sans-serif';x.fillText(A[i].cap.slice(0,44),X+12,Y+445,356)}
+    c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='de-quen-ves-sendo.jpg';a.click()},'image/jpeg',.88)}
+  // ---- son
+  sfx(k){if(this.mute)return;try{const A=this.ac=this.ac||new(window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended'){A.resume();}
+    const n=(f,t,d,ty='triangle',v=.12)=>{const o=A.createOscillator(),g=A.createGain(),T=A.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,T);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.012);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g).connect(A.destination);o.start(T);o.stop(T+d+.02)};
+    ({in:()=>[392,587].forEach((f,i)=>n(f,i*.09,.25)),pop:()=>n(520+Math.random()*300,0,.1,'sine',.1),tic:()=>n(880,0,.06,'square',.04),intro:()=>[262,330,392,523].forEach((f,i)=>n(f,i*.1,.35)),rev:()=>[523,659,784,1047].forEach((f,i)=>n(f,i*.06,.5)),roll:()=>[...Array(9)].forEach((_,i)=>n(220+i*30,i*.45,.12,'square',.03)),fan:()=>[523,523,523,698,880,784,880,1047].forEach((f,i)=>n(f,[0,.14,.28,.42,.7,.98,1.120,1.260][i],i>6?1.2:.3))})[k]?.()}catch(e){}}
+  kill(){this.dead=true;VOZ.stop();clearInterval(this.iv);this.bus.off()}
+}
+// imaxes auxiliares
+async function mini(src,W){const i=await loadImg(src);return square(i,i.width,i.height,W).toDataURL('image/jpeg',.7)}
+function iniFace(p){const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');x.fillStyle=p.c;x.fillRect(0,0,480,480);x.fillStyle='#2B1140';x.font='300px Shrikhand,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(p.n[0]||'?',240,262);return c.toDataURL('image/jpeg',.8)}
+async function tail(s){const i=await loadImg(s),c=document.createElement('canvas'),h=Math.round(i.height*.075);c.width=i.width;c.height=h;c.getContext('2d').drawImage(i,0,i.height-h,i.width,h,0,0,i.width,h);return c.toDataURL('image/jpeg',.8)}
+async function join3(s){const c=document.createElement('canvas');c.width=480;c.height=960;const x=c.getContext('2d');x.fillStyle='#fffdf8';x.fillRect(0,0,480,960);for(let i=0;i<3;i++)if(s[i])x.drawImage(await loadImg(s[i]),0,i*320,480,320);return jpg(c,2e5)}

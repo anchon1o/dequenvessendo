@@ -1,0 +1,211 @@
+fase_quen.mp3	Quen de aquí…? Vota a unha persoa. Puntúas se coincides coa maioría.
+fase_parella.mp3	Tal para cal. Escolle dúas persoas. Puntúas por cada unha que acertes.
+fase_dilema.mp3	Que escolle? Unha persoa escolle en segredo. O resto adiviña.
+fase_escala.mp3	Do 0 ao 10. Que nota se pon? Canto máis cerca, máis puntos.
+fase_cantos.mp3	Cantos somos? Confesa en anónimo e adiviña cantos coma ti.
+fase_trola.mp3	A trola. Unha resposta é verdade. As demais son conto.
+fase_autor.mp3	Quen o escribiu? Contesta en segredo. Despois hai que adiviñar de quen é cada resposta.
+fase_titular.mp3	Dío ti. Escribe a túa versión. Vótase a mellor.
+fase_cara.mp3	Pon esta cara. Todo o mundo á cámara. A tele estávos vendo.
+fase_pinta.mp3	Retócamo. Tócache a foto doutra persoa. Fai o que poidas.
+fase_relevo.mp3	Pinta enriba. A foto vai pasando de man en man. A tele vai vendo.
+fase_cadaver.mp3	Cadáver exquisito. Cabeza, corpo e pernas, cada parte dunha man.
+parte_0.mp3	Debuxa a cabeza
+parte_1.mp3	Debuxa o corpo
+parte_2.mp3	Debuxa as pernas
+premio_know.mp3	Quen mellor coñece ao grupo
+premio_lie.mp3	Maior troleiro ou troleira
+premio_art.mp3	Artista da mesa
+premio_star.mp3	En boca de todo o mundo
+premio_open.mp3	Un libro aberto
+entra_3.mp3	Outra boca máis para a cea
+inicio_0.mp3	Sentádevos ben, que hoxe sae todo
+inicio_1.mp3	A ver, vou coller unha cadeira, que isto quéroo ver
+presa_0.mp3	Veña, que arrefría o caldo
+presa_1.mp3	Para hoxe, eh
+presa_2.mp3	Que non é un exame
+presa_3.mp3	Quedan uns segundos, non mo fagades repetir
+una_0.mp3	Todos á unha. Algo saberedes
+empate_0.mp3	Empate. Isto acaba en lea
+empate_1.mp3	Non vos poñedes de acordo nin nisto
+gana_0.mp3	Eu non dixen nada, eh, dixérono os teus
+gana_2.mp3	Algo faría
+nadie_0.mp3	Ninguén acertou. E dicides que sodes amigos
+nadie_1.mp3	Hai que falar máis nesta casa
+todos_0.mp3	Acertáchelo todo o mundo. Non tes segredos
+todos_1.mp3	Un libro aberto, coma o da misa
+conta_0.mp3	E eu calada, que tamén teño o meu
+conta_1.mp3	Non vou preguntar quen, pero estou mirando
+conta_2.mp3	Queda entre nós. E a tele
+colou_0.mp3	Mentides mellor ca min na misa
+colou_1.mp3	A trola coou enteiriña
+pillada_0.mp3	A verdade sempre sae, coma a humidade
+pillada_1.mp3	Iso é verdade? Mi madriña
+arte_0.mp3	Isto vai para a porta da neveira
+arte_1.mp3	Eu non entendo de arte, pero isto non é
+arte_2.mp3	Que alguén avise ao museo. Ou á policía
+arte_3.mp3	Hai que ter valor para asinar isto
+letra_0.mp3	Se é que escribides como falades
+letra_1.mp3	Coñecíaselle a letra
+rango_1.mp3	Os que van detrás, tranquilos, que alguén ten que ir
+final_0.mp3	Última fase, e vale dobre. Agora si
+fin_0.mp3	Xa sei todo o que quería saber. Mañá cóntoo na panadaría
+adeus_0.mp3	Apagade a luz ao saír
+quen_0.mp3	Quen de aquí ten cara de chegar sempre tarde?
+quen_1.mp3	Quen sobreviviría máis tempo nunha illa deserta?
+quen_2.mp3	Quen sería o primeiro en caer nunha película de terror?
+quen_3.mp3	Quen fala coas plantas?
+quen_4.mp3	Quen gañaría un concurso de talentos sen talento ningún?
+quen_5.mp3	Quen acabaría sendo alcalde ou alcaldesa sen presentarse?
+quen_6.mp3	A quen lle confiarías as chaves da casa?
+quen_7.mp3	Quen garda bolsas dentro doutra bolsa?
+quen_8.mp3	Quen se perdería co GPS posto?
+quen_9.mp3	Quen sería o mellor espía?
+quen_10.mp3	Quen ri cando non toca?
+quen_11.mp3	Quen adoptaría un animal imposible?
+quen_12.mp3	Quen se faría famoso por un vídeo ridículo?
+quen_13.mp3	Quen podería vivir sen móbil?
+quen_14.mp3	Quen montaría unha secta con merenda?
+quen_15.mp3	Quen aplaude cando aterra o avión?
+quen_16.mp3	Quen ten vinte lapelas abertas no navegador?
+quen_17.mp3	Quen sabería cambiar unha roda?
+quen_18.mp3	Quen conta o mesmo chiste todos os anos?
+quen_19.mp3	Quen choraría cun anuncio?
+quen_20.mp3	Quen xura que sae "a tomar unha" e volve ao amencer?
+quen_21.mp3	Quen le unha mensaxe e contesta aos tres días?
+quen_22.mp3	Quen deixa o anaco máis pequeno para non fregar o prato?
+quen_23.mp3	Quen contou un segredo que non debía?
+quen_24.mp3	Quen nunca admite que está perdido?
+quen_25.mp3	Quen di "xa case estou" e aínda está na ducha?
+quen_26.mp3	Quen discutiría cun semáforo?
+quen_27.mp3	Quen lles volvería escribir ás súas ex parellas?
+parella_0.mp3	Que dúas persoas atracarían un banco e escaparían?
+parella_1.mp3	Que dúas persoas montarían un bar xuntas?
+parella_2.mp3	Quen acabaría rifando nunha viaxe longa en coche?
+parella_3.mp3	Que dúas persoas parecen familia sen selo?
+parella_4.mp3	Quen faría o mellor dúo de karaoke?
+parella_5.mp3	Que dúas persoas non sobrevivirían montando un moble?
+parella_6.mp3	Quen intercambiaría a roupa sen que se notase?
+parella_7.mp3	Que dúas persoas teñen máis de que falar e aínda non o saben?
+parella_8.mp3	Quen presentaría un programa de televisión matinal?
+parella_9.mp3	Quen garda un segredo en común?
+parella_10.mp3	Que dúas persoas non se deben sentar xuntas nunha voda?
+parella_11.mp3	Quen acabaría durmindo no cuartel da Garda Civil por unha parvada?
+dilema_0.mp3	Praia, ou Monte
+dilema_1.mp3	Madrugar, ou Transnoitar
+dilema_2.mp3	Tortilla con cebola, ou Tortilla sen cebola
+dilema_3.mp3	Ler a mente, ou Ser invisible
+dilema_4.mp3	Viaxar ao pasado, ou Viaxar ao futuro
+dilema_5.mp3	Chegar unha hora antes, ou Chegar unha hora tarde
+dilema_6.mp3	Chamar por teléfono, ou Escribir unha mensaxe
+dilema_7.mp3	Cantar diante de mil persoas, ou Bailar diante de dez
+dilema_8.mp3	Hotel de luxo unha noite, ou Un mes en furgoneta
+dilema_9.mp3	Renunciar ao queixo, ou Renunciar ao chocolate
+dilema_10.mp3	Vivir sen música, ou Vivir sen series nin cine
+dilema_11.mp3	Saber cando vai morrer, ou Saber como
+dilema_12.mp3	Cea con quen máis admira, ou Cea co seu eu de 80 anos
+dilema_13.mp3	Casa grande e vella, ou Piso pequeno e novo
+dilema_14.mp3	Pagar sempre as roldas, ou Conducir sempre
+dilema_15.mp3	Que todo o mundo lea os seus chats, ou Que vexan as súas buscas
+dilema_16.mp3	Dicir sempre a verdade, ou Mentir sempre
+dilema_17.mp3	Volver ao instituto un ano, ou Vivir un ano cos sogros
+escala_0.mp3	Canta puntualidade ten?
+escala_1.mp3	Canto lle gusta cociñar?
+escala_2.mp3	Canto medo lle dan as arañas?
+escala_3.mp3	Que tal canta na ducha?
+escala_4.mp3	Canta orde hai agora mesmo no seu cuarto?
+escala_5.mp3	Canto cre nos horóscopos?
+escala_6.mp3	Canto lle custa pedir axuda?
+escala_7.mp3	Que tal conduce (ou conduciría)?
+escala_8.mp3	Canto lle gustan as sorpresas?
+escala_9.mp3	Canto aguanta sen mirar o móbil?
+escala_10.mp3	Canto rancor garda?
+escala_11.mp3	Canto lle gusta ter a razón?
+escala_12.mp3	Que tal minte?
+escala_13.mp3	Canto cotilla?
+cantos_0.mp3	Chorei vendo unha película de debuxos
+cantos_1.mp3	Copiei nun exame
+cantos_2.mp3	Falei só na casa esta semana
+cantos_3.mp3	Quedei durmido nun concerto ou no cine
+cantos_4.mp3	Finxín que tiña cobertura mala para colgar
+cantos_5.mp3	Comín algo que caera ao chan hoxe ou onte
+cantos_6.mp3	Saudei a alguén que non me saudaba a min
+cantos_7.mp3	Sei asubiar cos dedos
+cantos_8.mp3	Fixen algunha vez de árbore ou pastor nun teatro escolar
+cantos_9.mp3	Teño un talento inútil
+cantos_10.mp3	Regalei un regalo que me regalaran a min
+cantos_11.mp3	Durmín menos de seis horas esta noite
+cantos_12.mp3	Mentín hoxe xa polo menos unha vez
+cantos_13.mp3	Mirei o móbil de alguén sen permiso
+cantos_14.mp3	Falei mal de alguén que está nesta sala
+cantos_15.mp3	Dixen "que rico" e estaba malísimo
+autor_0.mp3	Algo que nunca lle dirías a túa nai
+autor_1.mp3	O mellor consello que che deron
+autor_2.mp3	Que farías se foses invisible unha hora?
+autor_3.mp3	A comida coa que te conquistan
+autor_4.mp3	Unha palabra que che fai graza
+autor_5.mp3	O peor traballo que poderías ter
+autor_6.mp3	Que che gustaría que inventasen xa?
+autor_7.mp3	Un propósito que xa sabes que non vas cumprir
+autor_8.mp3	O teu pracer culpable
+autor_9.mp3	A que lle tes manía sen motivo?
+autor_10.mp3	O máis ruín que fixeches xogando
+autor_11.mp3	Algo que pensas de alguén desta sala, sen dicir de quen
+trola_0.mp3	Unha comida que non soporta
+trola_1.mp3	O que quería ser de pequeno/a
+trola_2.mp3	A canción que escoita ás agachadas
+trola_3.mp3	O primeiro que salvaría dun incendio
+trola_4.mp3	O seu medo máis absurdo
+trola_5.mp3	O mellor alcume que tivo
+trola_6.mp3	O obxecto máis inútil que ten na casa
+trola_7.mp3	O último que buscou en internet
+trola_8.mp3	O lugar máis raro onde durmiu
+trola_9.mp3	En que gastaría un millón de euros
+trola_10.mp3	O peor corte de pelo que levou
+trola_11.mp3	Un talento que pouca xente coñece
+trola_12.mp3	O nome que lle poría a un barco
+trola_13.mp3	A desculpa que máis usa para non quedar
+trola_14.mp3	A peor cita da súa vida, en poucas palabras
+trola_15.mp3	A manía que máis molesta aos demais
+titular_0.mp3	O titular do xornal de mañá sobre esta persoa
+titular_1.mp3	O título da súa autobiografía
+titular_2.mp3	O que di a súa caixa do correo de voz
+titular_3.mp3	O eslogan da súa campaña electoral
+titular_4.mp3	O nome do seu perfume
+titular_5.mp3	As súas primeiras palabras ao pisar a Lúa
+titular_6.mp3	O cartel que tería colgado na porta
+titular_7.mp3	O seu superpoder, que non serve para nada
+titular_8.mp3	O nome da súa banda e o xénero musical
+titular_9.mp3	A reseña dunha estrela que lle deixarían
+cara_0.mp3	A túa cara na foto do DNI
+cara_1.mp3	Acabas de pisar algo mollado cos calcetíns
+cara_2.mp3	Probas a sopa e está fervendo, pero hai visita
+cara_3.mp3	Abren un regalo teu e non lles gusta
+cara_4.mp3	Un galo que se cre moi importante
+cara_5.mp3	A avoa que ve que non repites prato
+cara_6.mp3	Cantante de ópera na nota máis aguda
+cara_7.mp3	Alguén conta o final da serie que estás vendo
+cara_8.mp3	Vaca que ve pasar un tren
+cara_9.mp3	Finxes entender un chiste
+cara_10.mp3	Portada dun disco de rock dos 80
+cara_11.mp3	Tócache a lotería, pero non o podes dicir
+pinta_0.mp3	Convérteo en vilán ou vilá de ópera
+pinta_1.mp3	Cincuenta anos despois
+pinta_2.mp3	Así saíu da perruquería
+pinta_3.mp3	Agora é un animal
+pinta_4.mp3	Superheroe de barrio
+pinta_5.mp3	Retrato oficial de rei ou raíña
+pinta_6.mp3	Pirata en plena tormenta
+pinta_7.mp3	O seu eu extraterrestre
+pinta_8.mp3	Estrela do rock con maquillaxe
+pinta_9.mp3	Alguén se pasou na cea de Nadal
+relevo_0.mp3	Ponlle algo na cabeza
+relevo_1.mp3	Engade un animal
+relevo_2.mp3	Cambia o fondo: onde está?
+relevo_3.mp3	Que lle está a caer enriba?
+relevo_4.mp3	Dálle un complemento elegante
+relevo_5.mp3	Que está a pensar? Debúxao
+relevo_6.mp3	Que lle saia algo da boca
+relevo_7.mp3	Mete a alguén máis na foto
+relevo_8.mp3	Arranxa o que fixeron antes ca ti
+relevo_9.mp3	Vístea para unha voda

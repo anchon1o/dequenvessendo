@@ -1,0 +1,76 @@
+/* A presentadora: unha veciña que o quere saber todo. Cada frase: galego | castelán | catalán | éuscaro */
+const FALA={
+entra:bank(`
+E ti de quen vés sendo, {n}?|¿Y tú de quién vienes siendo, {n}?|I tu de quina casa ets, {n}?|Eta zu norena zara, {n}?
+Pasa, {n}, pasa, que hai sitio|Pasa, {n}, pasa, que hay sitio|Passa, {n}, passa, que hi ha lloc|Pasa, {n}, pasa, badago lekua
+Mira quen veu, {n}|Mira quién ha venido, {n}|Mira qui ha vingut, {n}|Begira nor etorri den, {n}
+Outra boca máis para a cea|Otra boca más para la cena|Una altra boca per sopar|Beste aho bat afarirako`),
+inicio:bank(`
+Sentádevos ben, que hoxe sae todo|Sentaos bien, que hoy sale todo|Seieu bé, que avui surt tot|Eseri ondo, gaur dena aterako da
+A ver, vou coller unha cadeira, que isto quéroo ver|A ver, voy a coger una silla, que esto lo quiero ver|A veure, agafo una cadira, que això ho vull veure|Ea, aulki bat hartuko dut, hau ikusi nahi dut`),
+presa:bank(`
+Veña, que arrefría o caldo|Venga, que se enfría el caldo|Vinga, que es refreda el brou|Tira, salda hozten ari da
+Para hoxe, eh|Para hoy, ¿eh?|Per avui, eh|Gaurko, e?
+Que non é un exame|Que no es un examen|Que no és un examen|Ez da azterketa bat
+Quedan uns segundos, non mo fagades repetir|Quedan unos segundos, no me lo hagáis repetir|Queden uns segons, no m'ho feu repetir|Segundo batzuk geratzen dira, ez niri errepikarazi`),
+una:bank(`
+Todos á unha. Algo saberedes|Todos a una. Algo sabréis|Tots alhora. Alguna cosa sabreu|Denak bat. Zerbait jakingo duzue
+Nin un voto de dúbida. Pobre {n}|Ni un voto de duda. Pobre {n}|Ni un vot de dubte. Pobre {n}|Zalantzarik ez. Gaixoa, {n}`),
+empate:bank(`
+Empate. Isto acaba en lea|Empate. Esto acaba en bronca|Empat. Això acaba malament|Berdinketa. Hau gaizki amaituko da
+Non vos poñedes de acordo nin nisto|No os ponéis de acuerdo ni en esto|No us poseu d'acord ni en això|Honetan ere ez zarete ados jartzen`),
+gana:bank(`
+Eu non dixen nada, eh, dixérono os teus|Yo no he dicho nada, ¿eh?, lo han dicho los tuyos|Jo no he dit res, eh, ho han dit els teus|Nik ez dut ezer esan, zureek esan dute
+{n}, eu xa o viña vendo|{n}, yo ya lo venía viendo|{n}, jo ja ho veia venir|{n}, nik banekien
+Algo faría|Algo haría|Alguna cosa deu haver fet|Zerbait egingo zuen
+{n}, deféndete|{n}, defiéndete|{n}, defensa't|{n}, defendatu zaitez`),
+nadie:bank(`
+Ninguén acertou. E dicides que sodes amigos|Nadie ha acertado. Y decís que sois amigos|Ningú ho ha encertat. I dieu que sou amics|Inork ez du asmatu. Eta lagunak zaretela diozue
+Hai que falar máis nesta casa|Hay que hablar más en esta casa|Cal parlar més en aquesta casa|Gehiago hitz egin behar da etxe honetan`),
+todos:bank(`
+Acertáchelo todo o mundo. Non tes segredos|Lo ha acertado todo el mundo. No tienes secretos|Ho ha encertat tothom. No tens secrets|Denek asmatu dute. Ez duzu sekreturik
+Un libro aberto, coma o da misa|Un libro abierto, como el de misa|Un llibre obert, com el de missa|Liburu irekia, mezakoa bezala`),
+conta:bank(`
+E eu calada, que tamén teño o meu|Y yo callada, que también tengo lo mío|I jo callada, que també tinc el meu|Eta ni isilik, nik ere badut nirea
+Non vou preguntar quen, pero estou mirando|No voy a preguntar quién, pero estoy mirando|No preguntaré qui, però estic mirant|Ez dut galdetuko nor, baina begira nago
+Queda entre nós. E a tele|Queda entre nosotros. Y la tele|Queda entre nosaltres. I la tele|Gure artean geratuko da. Eta telebista`),
+colou:bank(`
+Mentides mellor ca min na misa|Mentís mejor que yo en misa|Mentiu millor que jo a missa|Nik mezatan baino hobeto egiten duzue gezurra
+A trola coou enteiriña|La trola ha colado enterita|La mentida ha colat sencera|Gezurra oso-osorik sartu da`),
+pillada:bank(`
+A verdade sempre sae, coma a humidade|La verdad siempre sale, como la humedad|La veritat sempre surt, com la humitat|Egia beti ateratzen da, hezetasuna bezala
+Iso é verdade? Mi madriña|¿Eso es verdad? Madre mía|Això és veritat? Mare meva|Hori egia da? Ene bada`),
+arte:bank(`
+Isto vai para a porta da neveira|Esto va para la puerta de la nevera|Això va a la porta de la nevera|Hau hozkailuko atera doa
+Eu non entendo de arte, pero isto non é|Yo no entiendo de arte, pero esto no es|Jo no hi entenc, d'art, però això no ho és|Nik ez dakit artez, baina hau ez da artea
+Que alguén avise ao museo. Ou á policía|Que alguien avise al museo. O a la policía|Que algú avisi el museu. O la policia|Norbaitek abisatu museoari. Edo poliziari
+Hai que ter valor para asinar isto|Hay que tener valor para firmar esto|Cal tenir valor per signar això|Ausardia behar da hau sinatzeko`),
+letra:bank(`
+Se é que escribides como falades|Si es que escribís como habláis|És que escriviu com parleu|Hitz egiten duzuen bezala idazten duzue
+Coñecíaselle a letra|Se le conocía la letra|Se li coneixia la lletra|Letra ezagutzen zitzaion`),
+rango:bank(`
+Vai por diante {n}. Que non se vos note a envexa|Va por delante {n}. Que no se os note la envidia|Va al davant {n}. Que no se us noti l'enveja|{n} doa aurretik. Ez dadila inbidia nabaritu
+Os que van detrás, tranquilos, que alguén ten que ir|Los que van detrás, tranquilos, que alguien tiene que ir|Els de darrere, tranquils, que algú hi ha d'anar|Atzekoak lasai, norbaitek joan behar du`),
+final:bank(`
+Última fase, e vale dobre. Agora si|Última fase, y vale doble. Ahora sí|Última fase, i val doble. Ara sí|Azken fasea, eta bikoitza balio du. Orain bai`),
+fin:bank(`
+Xa sei todo o que quería saber. Mañá cóntoo na panadaría|Ya sé todo lo que quería saber. Mañana lo cuento en la panadería|Ja sé tot el que volia saber. Demà ho explico al forn|Badakit jakin nahi nuen guztia. Bihar okindegian kontatuko dut`),
+adeus:bank(`
+Apagade a luz ao saír|Apagad la luz al salir|Apagueu el llum en sortir|Itzali argia irteterakoan`)};
+const LINGUA=[['gl','es-ES','es','pt'],['es-ES','es'],['ca','es-ES','es'],['eu','es-ES','es']];
+const VOZ={on:true,busy:false,n:0,
+ pack(){return typeof VOCES!=='undefined'&&VOCES[IDIOMAS[LG]]||[]},
+ voice(){if(!window.speechSynthesis)return null;const v=speechSynthesis.getVoices();
+   for(const l of LINGUA[LG]){const c=v.filter(x=>x.lang.replace('_','-').toLowerCase().startsWith(l.toLowerCase()));
+     if(c.length)return c.find(x=>/natural/i.test(x.name))||c.find(x=>/google|premium|enhanced|mejorad/i.test(x.name))||c[0]}return null},
+ stop(){this.n++;this.busy=false;if(this.a){this.a.pause();this.a=null}try{speechSynthesis.cancel()}catch(e){}},
+ // key: nome do mp3; text: o que di a voz do navegador se non hai mp3
+ say(key,text){this.stop();if(!this.on||!text)return;const n=this.n,end=()=>{if(n===this.n){this.busy=false;clearTimeout(this.g)}};
+   clearTimeout(this.g);this.busy=true;this.g=setTimeout(end,12000);
+   if(this.pack().includes(key)){const a=this.a=new Audio(`voces/${IDIOMAS[LG]}/${key}.mp3`);a.onended=end;a.onerror=()=>{if(n===this.n)this.tts(text,end)};a.play().catch(()=>{if(n===this.n)this.tts(text,end)});return}
+   this.tts(text,end)},
+ tts(text,end){try{const v=this.voice();if(!window.speechSynthesis||!speechSynthesis.getVoices().length){end();return}const u=this.u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang=LINGUA[LG][0];u.rate=1.05;u.pitch=1.05;u.onend=u.onerror=end;speechSynthesis.speak(u)}catch(e){end()}},
+ // escolle unha frase sen repetir a anterior; con voz gravada, só as que non levan nome
+ line(c,name){const L=FALA[c],pk=this.pack();let f=L.map((x,i)=>i).filter(i=>name||!L[i].t[LG].includes('{n}'));const g=f.filter(i=>pk.includes(c+'_'+i));if(g.length)f=g;
+   this.l=this.l||{};if(f.length>1)f=f.filter(i=>i!==this.l[c]);const i=f[Math.random()*f.length|0];this.l[c]=i;return{key:c+'_'+i,text:L[i].t[LG].replace('{n}',()=>name||'')}}};
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
