@@ -99,3 +99,5 @@ body{position:relative;z-index:0}
 .re{display:flex;gap:8px;margin-top:auto;width:100%;max-width:420px}.re button{flex:1;height:60px;font-size:30px;background:#ffffff1f;border-radius:16px;padding:0}.re button:active{transform:scale(1.2)}.wt>div:first-child{margin-block:auto}
 .spy{font-weight:700;font-size:15px}.spy:empty{display:none}.ey{padding:0 10px}.ey svg{width:32px;display:block}
 .tvin:has(.lob) .say{left:auto;right:1.2em;bottom:.35em;max-width:23em;transform:translateY(1.2em)}.tvin:has(.lob) .say.on{transform:none}.tvin:has(.lob) .say::before{display:none}
+.lob .qr{width:19.5em;margin-right:1.6em;padding:1em}.lob .qr b{display:block;font-size:.92em}.lob .logo{white-space:nowrap}
+.lob .wallp .ft{width:6.4em}.lob:has(.ft) .sb{display:none}.lob .qr svg{width:14em;height:14em}.tvin:has(.lob) .say{font-size:1.25em}
