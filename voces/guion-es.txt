@@ -18,6 +18,9 @@ premio_lie.mp3	Quien mejor cuela trolas
 premio_art.mp3	Artista de la mesa
 premio_star.mp3	En boca de todo el mundo
 premio_open.mp3	Un libro abierto
+entra_0.mp3	¿Y tú de quién vienes siendo?
+entra_1.mp3	Pasa, pasa, que hay sitio
+entra_2.mp3	¡Mira quién ha venido!
 entra_3.mp3	Otra boca más para la cena
 inicio_0.mp3	Sentaos bien, que hoy sale todo
 inicio_1.mp3	A ver, voy a coger una silla, que esto lo quiero ver
@@ -26,10 +29,13 @@ presa_1.mp3	Para hoy, ¿eh?
 presa_2.mp3	Que no es un examen
 presa_3.mp3	Quedan unos segundos, no me lo hagáis repetir
 una_0.mp3	Todos a una. Algo sabréis
+una_1.mp3	Ni un voto de duda. Qué pena me da
 empate_0.mp3	Empate. Esto acaba en bronca
 empate_1.mp3	No os ponéis de acuerdo ni en esto
 gana_0.mp3	Yo no he dicho nada, ¿eh?, lo han dicho los tuyos
+gana_1.mp3	Yo ya lo venía viendo
 gana_2.mp3	Algo haría
+gana_3.mp3	¡Defiéndete!
 nadie_0.mp3	Nadie ha acertado. Y decís que sois amigos
 nadie_1.mp3	Hay que hablar más en esta casa
 todos_0.mp3	Lo ha acertado todo el mundo. No tienes secretos
@@ -47,6 +53,7 @@ arte_2.mp3	Que alguien avise al museo. O a la policía
 arte_3.mp3	Hay que tener valor para firmar esto
 letra_0.mp3	Si es que escribís como habláis
 letra_1.mp3	Se le conocía la letra
+rango_0.mp3	Que no se os note la envidia
 rango_1.mp3	Los que van detrás, tranquilos, que alguien tiene que ir
 final_0.mp3	Última fase, y vale doble. Ahora sí
 fin_0.mp3	Ya sé todo lo que quería saber. Mañana lo cuento en la panadería
