@@ -205,9 +205,10 @@ class Tele{
     const pr=this.ask({f:'cara',kind:'photo',q},24,6000);this.onlive=(id,img)=>{const e=this.st.querySelector(`[data-l="${id}"] .im`);if(e)e.innerHTML=`<img src="${img}" alt="">`};
     const a=await pr;await this.gallery(q,Object.keys(a).filter(i=>a[i].v).map(i=>({by:[i],img:a[i].v,cap:q})),true)}
   // vota entre imaxes; names: vese de quen é cada unha antes de votar
-  async gallery(q,G,names){if(G.length<2)return this.none();if(!names)G=mix(G);const Lt=i=>String.fromCharCode(65+i);
+  // grupo: debuxos feitos entre varios; aí pódese votar calquera, tamén os que levan parte túa
+  async gallery(q,G,names,grupo){if(G.length<2)return this.none();if(!names)G=mix(G);const Lt=i=>String.fromCharCode(65+i);
     this.show(this.title(q)+`<div class="wallp gal" ${ancho(G.length,G[0].ar?9.5:13,G[0].ar)}>${G.map((g,i)=>this.pic(g.img,{l:Lt(i),ar:g.ar,cap:names?this.nm(g.by[0]):g.t?esc(g.t):'',r:g.ar?0:undefined})).join('')}</div>`);this.sfx('rev');
-    const mine={};G.forEach((g,i)=>g.by.forEach(b=>(mine[b]=mine[b]||[]).push(i)));for(const b in mine)if(mine[b].length>=G.length)mine[b]=[];
+    const mine={};if(!grupo)G.forEach((g,i)=>g.by.forEach(b=>(mine[b]=mine[b]||[]).push(i)));for(const b in mine)if(mine[b].length>=G.length)mine[b]=[];
     const v=await this.ask({f:'gal',kind:'opts',let:1,q,opts:G.map((g,i)=>names?this.p(g.by[0])?.n||'?':g.t||''),mine,note:tx('best')},28),t=this.tally(v),mx=Math.max(0,...Object.values(t).map(x=>x.length));
     G.forEach((g,i)=>g.by.forEach(b=>{const n=(t[i]||[]).length;this.add(b,n*(g.by.length>1?50:80));this.count(b,'art',n)}));
     this.show(this.title(q)+`<div class="wallp gal" ${ancho(G.length,G[0].ar?9.5:13,G[0].ar)}>${G.map((g,i)=>this.pic(g.img,{ar:g.ar,r:g.ar?0:undefined,cls:mx&&t[i]?.length===mx?'win':'',cap:g.by.map(b=>this.nm(b)).join(' + '),x:`<div class="vs">${(t[i]||[]).map(z=>this.chip(z)).join('')}</div>`})).join('')}</div>`);this.sfx('rev');
@@ -224,7 +225,7 @@ class Tele{
       const pr=this.ask({f:'relevo',kind:'paint',q,note:tx('over'),imgs,live:1},50,9000);
       this.onlive=(id,img)=>{const e=this.st.querySelector(`[data-s="${sh.indexOf(m[id])}"] img`);if(e)e.src=img};
       const a=await pr;for(const id in a)if(a[id].v&&m[id]){m[id].img=a[id].v;m[id].by.push(id)}}
-    await this.gallery(FASES.relevo.n[LG],sh.filter(s=>s.by.length).map(s=>({by:s.by,img:s.img,t:s.p.n,cap:s.p.n})))}
+    await this.gallery(FASES.relevo.n[LG],sh.filter(s=>s.by.length).map(s=>({by:s.by,img:s.img,t:s.p.n,cap:s.p.n})),false,true)}
   async f_cadaver(){const on=mix(this.on()),n=on.length,C=on.map(()=>({s:[],by:[]}));const name=FASES.cadaver.n[LG];
     for(let r=0;r<3&&!this.toEnd;r++){const q=TX.part[LG][r],imgs={},m={};this.lq={k:'parte_'+r};
       for(let i=0;i<n;i++){const c=C[(i+r)%n];m[on[i].id]=c;if(r&&c.s[r-1])imgs[on[i].id]=await tail(c.s[r-1])}
@@ -233,7 +234,7 @@ class Tele{
       for(const id in a)if(a[id].v&&m[id]){m[id].s[r]=a[id].v;m[id].by.push(id)}}
     const G=[];for(const c of C)if(c.by.length){const w=await join3(c.s);G.push({by:[...new Set(c.by)],img:w,ar:'1/2',cap:name});}
     for(const g of G){if(this.toEnd)break;this.show(`<div class="unr">${this.pic(g.img,{ar:'1/2',r:0,cls:'roll'})}</div>`);this.sfx('roll');await this.wait(5200)}
-    if(this.toEnd)return;await this.gallery(name,G)}
+    if(this.toEnd)return;await this.gallery(name,G,false,true)}
   async fin(){this.toEnd=false;this.skip=false;this.dbl=false;this.bg();const o=[...this.P].sort((a,b)=>b.s-a.s),top=k=>{const s=this.stat[k]||{},b=Object.keys(s).sort((x,y)=>s[y]-s[x])[0];return b&&s[b]?b:null};
     this.scr={k:this.scr.k+1,kind:'look'};this.push();this.sfx('intro');
     this.show(`<div class="intro"><h1>${tx('end')}</h1></div>`);this.com('fin','',300);try{sessionStorage.removeItem('dqvs-partida')}catch(e){}await this.wait(4500);if(this.dead)return;
