@@ -57,19 +57,21 @@ fin:bank(`
 Xa sei todo o que quería saber. Mañá cóntoo na panadaría|Ya sé todo lo que quería saber. Mañana lo cuento en la panadería|Ja sé tot el que volia saber. Demà ho explico al forn|Badakit jakin nahi nuen guztia. Bihar okindegian kontatuko dut`),
 adeus:bank(`
 Apagade a luz ao saír|Apagad la luz al salir|Apagueu el llum en sortir|Itzali argia irteterakoan`)};
-const LINGUA=[['gl','es-ES','es','pt'],['es-ES','es'],['ca','es-ES','es'],['eu','es-ES','es']];
+// só fala unha voz da propia lingua: nada de ler galego con voz castelá
+const LINGUA=[['gl'],['es-ES','es'],['ca'],['eu']];
 const VOZ={on:true,busy:false,n:0,
  pack(){return typeof VOCES!=='undefined'&&VOCES[IDIOMAS[LG]]||[]},
  voice(){if(!window.speechSynthesis)return null;const v=speechSynthesis.getVoices();
    for(const l of LINGUA[LG]){const c=v.filter(x=>x.lang.replace('_','-').toLowerCase().startsWith(l.toLowerCase()));
      if(c.length)return c.find(x=>/natural/i.test(x.name))||c.find(x=>/google|premium|enhanced|mejorad/i.test(x.name))||c[0]}return null},
+ hai(){return this.pack().length>0||!!this.voice()},
  stop(){this.n++;this.busy=false;if(this.a){this.a.pause();this.a=null}try{speechSynthesis.cancel()}catch(e){}},
  // key: nome do mp3; text: o que di a voz do navegador se non hai mp3
  say(key,text){this.stop();if(!this.on||!text)return;const n=this.n,end=()=>{if(n===this.n){this.busy=false;clearTimeout(this.g)}};
    clearTimeout(this.g);this.busy=true;this.g=setTimeout(end,12000);
    if(this.pack().includes(key)){const a=this.a=new Audio(`voces/${IDIOMAS[LG]}/${key}.mp3`);a.onended=end;a.onerror=()=>{if(n===this.n)this.tts(text,end)};a.play().catch(()=>{if(n===this.n)this.tts(text,end)});return}
    this.tts(text,end)},
- tts(text,end){try{const v=this.voice();if(!window.speechSynthesis||!speechSynthesis.getVoices().length){end();return}const u=this.u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang=LINGUA[LG][0];u.rate=1.05;u.pitch=1.05;u.onend=u.onerror=end;speechSynthesis.speak(u)}catch(e){end()}},
+ tts(text,end){try{const v=this.voice();if(!v){end();return}const u=this.u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=1.05;u.pitch=1.05;u.onend=u.onerror=end;speechSynthesis.speak(u)}catch(e){end()}},
  // escolle unha frase sen repetir a anterior; con voz gravada, só as que non levan nome
  line(c,name){const L=FALA[c],pk=this.pack();let f=L.map((x,i)=>i).filter(i=>name||!L[i].t[LG].includes('{n}'));const g=f.filter(i=>pk.includes(c+'_'+i));if(g.length)f=g;
    this.l=this.l||{};if(f.length>1)f=f.filter(i=>i!==this.l[c]);const i=f[Math.random()*f.length|0];this.l[c]=i;return{key:c+'_'+i,text:L[i].t[LG].replace('{n}',()=>name||'')}}};

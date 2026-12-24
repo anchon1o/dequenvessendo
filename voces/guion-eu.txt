@@ -79,6 +79,24 @@ quen_24.mp3	Nork ez du inoiz onartzen galdu dela?
 quen_25.mp3	Nork dio "iristear nago" oraindik dutxan dagoela?
 quen_26.mp3	Nork eztabaidatuko luke semaforo batekin?
 quen_27.mp3	Nork idatziko lieke berriro bikotekide ohiei?
+quen_28.mp3	Nork jarriko lioke izena robot xurgagailuari?
+quen_29.mp3	Nor sartuko litzateke besteren ezkontza batean eta bideoan amaitu?
+quen_30.mp3	Nork eskatuko lioke barkamena aulki bati estropezu egin ondoren?
+quen_31.mp3	Nork du janari-argazki gehiago pertsonenak baino?
+quen_32.mp3	Nork jakingo luke iraultza bat antolatzen, baina berandu iritsiko litzateke?
+quen_33.mp3	Nork kontatzen dio bere bizitza taxistari?
+quen_34.mp3	Nork emango luke hitzaldi bat inork eskatu gabe?
+quen_35.mp3	Nork eramango luke hoteleko xaboia?
+quen_36.mp3	Norekin litzateke txarrena pisua partekatzea?
+quen_37.mp3	Nork irabaziko luke antzara baten aurkako borroka?
+quen_38.mp3	Nork egiten du pantaila-argazkia eta talde okerrera bidaltzen?
+quen_39.mp3	Nor joaten da komunera kontua iristen den unean?
+quen_40.mp3	Nork dio "ez da ezer" eta denetarik gertatzen da?
+quen_41.mp3	Nork dakizki hemen gauden guztion gauzak?
+quen_42.mp3	Nork errepikatu zuen gehien azken afarian?
+quen_43.mp3	Nor lokartuko da mahatsak baino lehen?
+quen_44.mp3	Nork biltzen ditu opariak paper baino zelo gehiagorekin?
+quen_45.mp3	Nor da gai azken hautsopila urik gabe jateko?
 parella_0.mp3	Zein bi pertsonak lapurtuko lukete banku bat eta ihes egin?
 parella_1.mp3	Zein bi pertsonak irekiko lukete taberna bat elkarrekin?
 parella_2.mp3	Zein bi haserretuko lirateke autoz bidaia luze batean?
@@ -91,6 +109,12 @@ parella_8.mp3	Zein bik aurkeztuko lukete telebistako goizeko saio bat?
 parella_9.mp3	Zein bik gordetzen dute sekretu bat elkarrekin?
 parella_10.mp3	Zein bi pertsona ez dira elkarrekin eseri behar ezkontza batean?
 parella_11.mp3	Zein bi amaituko lirateke polizia-etxean txorakeria batengatik?
+parella_12.mp3	Zein bi pertsonak irabaziko lukete dantza-lehiaketa bat temaren poderioz?
+parella_13.mp3	Zein bi geratuko lirateke atean hizketan agurtu eta ordu erdira?
+parella_14.mp3	Zein bi pertsona galduko lirateke merkataritza-gune batean?
+parella_15.mp3	Zein bik idatziko lukete telenobela bat erdibana?
+parella_16.mp3	Zein bik ulertzen dute elkar begirada batekin?
+parella_17.mp3	Zein bik egotziko liokete errua elkarri azken judiziora arte?
 dilema_0.mp3	Hondartza, edo Mendia
 dilema_1.mp3	Goiz jaiki, edo Berandu oheratu
 dilema_2.mp3	Tortilla tipularekin, edo Tortilla tipularik gabe
@@ -109,6 +133,18 @@ dilema_14.mp3	Beti errondak ordaindu, edo Beti gidatu
 dilema_15.mp3	Denek txatak irakurtzea, edo Bilaketak ikustea
 dilema_16.mp3	Beti egia esan, edo Beti gezurra esan
 dilema_17.mp3	Urtebete institutura itzuli, edo Urtebete aitaginarreba-amaginarrebekin bizi
+dilema_18.mp3	Gosea, edo Logura
+dilema_19.mp3	Hizkuntza guztiak jakin, edo Instrumentu guztiak jo
+dilema_20.mp3	Hitz egiten duen txakurra, edo Sukaldatzen duen katua
+dilema_21.mp3	Beti hotz, edo Beti bero
+dilema_22.mp3	Hileta batean barre, edo Ezkontza batean negar
+dilema_23.mp3	Pausa-botoia, edo Atzera-botoia
+dilema_24.mp3	Herrixka internetik gabe, edo Hiria isiltasunik gabe
+dilema_25.mp3	Zenbaki ezezaguna hartu, edo Jotzen utzi
+dilema_26.mp3	Bikotekidearen egunkaria irakurri, edo Berea irakur diezaioten
+dilema_27.mp3	Lagun den nagusia, edo Nagusi den laguna
+dilema_28.mp3	Olentzero, edo Errege Magoak
+dilema_29.mp3	Turroi biguna, edo Turroi gogorra
 escala_0.mp3	Zenbateko puntualtasuna du?
 escala_1.mp3	Zenbat gustatzen zaio sukaldatzea?
 escala_2.mp3	Zenbateko beldurra die armiarmei?
@@ -123,6 +159,15 @@ escala_10.mp3	Zenbateko gorrotoa gordetzen du?
 escala_11.mp3	Zenbat gustatzen zaio arrazoia izatea?
 escala_12.mp3	Zer moduz egiten du gezurra?
 escala_13.mp3	Zenbat ibiltzen da esamesetan?
+escala_14.mp3	Zenbat harrotzen da sukaldatzen duenaz?
+escala_15.mp3	Zer moduz moldatzen da landareekin?
+escala_16.mp3	Zenbateko pazientzia du ilara batean?
+escala_17.mp3	Zenbat irauten dio haserreak?
+escala_18.mp3	Zenbat dantzatzen da inork begiratzen ez duenean?
+escala_19.mp3	Zer moduz gordetzen du sekretu bat?
+escala_20.mp3	Zenbat itxuratzen du lanpetuta dagoela?
+escala_21.mp3	Zer moduz hartzen du joko honetan galtzea?
+escala_22.mp3	Zenbateko Gabon-espiritua du?
 cantos_0.mp3	Negar egin dut marrazki bizidunekin
 cantos_1.mp3	Azterketa batean kopiatu dut
 cantos_2.mp3	Aste honetan ozen hitz egin dut etxean inor gabe
@@ -139,6 +184,17 @@ cantos_12.mp3	Gaur gutxienez behin gezurra esan dut
 cantos_13.mp3	Norbaiten mugikorra begiratu dut baimenik gabe
 cantos_14.mp3	Gela honetako norbaiti buruz gaizki hitz egin dut
 cantos_15.mp3	"Zein goxoa" esan dut eta txarra zegoen
+cantos_16.mp3	"Banoa" esan dut sofatik altxatu gabe
+cantos_17.mp3	Badut kargagailu bat zerena den ez dakidana
+cantos_18.mp3	Eskuan neukan zerbait galdu dut
+cantos_19.mp3	Elkarrizketa bat entseatu dut dutxan
+cantos_20.mp3	Hozkailua ireki dut goserik gabe, begiratzeko bakarrik
+cantos_21.mp3	Abesti oso bat abestu dut hitzak asmatuz
+cantos_22.mp3	Espaloiz aldatu naiz ez agurtzeko
+cantos_23.mp3	Azken orduan opari bat erosi eta hilabeteak pentsatzen neramatzala esan dut
+cantos_24.mp3	Gela honetako norbait bilatu dut interneten
+cantos_25.mp3	Tranpa egin dut joko honetan edo pentsatu dut
+cantos_26.mp3	Badakit egingo didaten opari bat
 autor_0.mp3	Zure amari inoiz esango ez zeniokeen zerbait
 autor_1.mp3	Eman dizuten aholkurik onena
 autor_2.mp3	Zer egingo zenuke ordubetez ikusezina bazina?
@@ -151,6 +207,13 @@ autor_8.mp3	Zure plazer erruduna
 autor_9.mp3	Zeri diozu gorroto arrazoirik gabe?
 autor_10.mp3	Jolasean egin duzun gauzarik zikinena
 autor_11.mp3	Gela honetako norbaiti buruz pentsatzen duzun zerbait, nor den esan gabe
+autor_12.mp3	Berandu iristeko aitzakiarik onena
+autor_13.mp3	Janari bat bazina, zein izango zinateke?
+autor_14.mp3	Bihar onartuko zenukeen lege bat
+autor_15.mp3	Zure hozkailuan inoiz falta ez dena
+autor_16.mp3	Gela honetan inork baino hobeto egiten duzun zerbait
+autor_17.mp3	Zer galdetuko zenioke zure txakurrari, katuari edo landareari?
+autor_18.mp3	Urte berrirako zure nahia, sentimental jarri gabe
 trola_0.mp3	Jasaten ez duen janari bat
 trola_1.mp3	Txikitan zer izan nahi zuen
 trola_2.mp3	Ezkutuan entzuten duen abestia
@@ -167,6 +230,15 @@ trola_12.mp3	Itsasontzi bati jarriko liokeen izena
 trola_13.mp3	Ez geratzeko gehien erabiltzen duen aitzakia
 trola_14.mp3	Bizitzako hitzordurik txarrena, hitz gutxitan
 trola_15.mp3	Besteei gehien gogaitzen dien ohitura
+trola_16.mp3	Uharte huts batera eramango lukeena, mugikorraz gain
+trola_17.mp3	Bere diruarekin erosi zuen lehen gauza
+trola_18.mp3	Bost aldiz baino gehiagotan ikusi duen film bat
+trola_19.mp3	Txikitan benetan sinesten zuen zerbait
+trola_20.mp3	Jantzi duen mozorrorik bitxiena
+trola_21.mp3	Opor-egun amaigabe batean egingo lukeena
+trola_22.mp3	Jendaurrean pasatu duen lotsarik handiena
+trola_23.mp3	Hautsi eta inoiz aitortu ez zuen zerbait
+trola_24.mp3	Egin dioten oparirik txarrena
 titular_0.mp3	Biharko egunkariko titularra pertsona honi buruz
 titular_1.mp3	Bere autobiografiaren izenburua
 titular_2.mp3	Bere erantzungailuak dioena
@@ -177,6 +249,13 @@ titular_6.mp3	Atean zintzilik izango lukeen kartela
 titular_7.mp3	Bere superboterea, ezertarako balio ez duena
 titular_8.mp3	Bere taldearen izena eta musika-generoa
 titular_9.mp3	Utziko lioketen izar bakarreko kritika
+titular_10.mp3	Bere kamiseta gogokoenean jartzen duena
+titular_11.mp3	Jatetxe batean bere izena daraman platera
+titular_12.mp3	Bere etxeko lehen araua
+titular_13.mp3	Pertsona honekin etorri beharko lukeen oharra
+titular_14.mp3	Bere pasahitza, esaldi bat balitz
+titular_15.mp3	Bizilagunek albistegian esango luketena
+titular_16.mp3	Eskainiko lioketen abestiaren izenburua
 cara_0.mp3	Zure aurpegia NANaren argazkian
 cara_1.mp3	Galtzerdiekin zerbait bustia zapaldu berri duzu
 cara_2.mp3	Zopa dastatu eta erretzen du, baina bisita dago
@@ -189,6 +268,14 @@ cara_8.mp3	Trena pasatzen ikusten duen behia
 cara_9.mp3	Txiste bat ulertu duzula itxuratzen duzu
 cara_10.mp3	80ko hamarkadako rock disko baten azala
 cara_11.mp3	Loteria tokatu zaizu, baina ezin duzu esan
+cara_12.mp3	Zerbait gogoratu berri duen arraina
+cara_13.mp3	Saunan zaude eta zure nagusia sartu da
+cara_14.mp3	Estatua erromatar mindua
+cara_15.mp3	Doministikuaren aurreko segundoa
+cara_16.mp3	Bere plana azaltzen duen gaizkilea
+cara_17.mp3	Limoia lehen aldiz dastatzen duen haurtxoa
+cara_18.mp3	Non dagoen ez dakien lurrin-modeloa
+cara_19.mp3	Bosgarren galtzerdi parea jaso duzu
 pinta_0.mp3	Bihurtu operako gaizkile
 pinta_1.mp3	Berrogeita hamar urte geroago
 pinta_2.mp3	Horrela atera zen ile-apaindegitik
@@ -199,6 +286,13 @@ pinta_6.mp3	Pirata ekaitz betean
 pinta_7.mp3	Bere ni estralurtarra
 pinta_8.mp3	Rock izarra makillajearekin
 pinta_9.mp3	Norbaitek gehiegi jan du Gabonetako afarian
+pinta_10.mp3	Bere lehen diskoaren azala
+pinta_11.mp3	Bihurtu altzari
+pinta_12.mp3	Bilatzen den gaizkilearen kartela
+pinta_13.mp3	Santua bere mirariekin
+pinta_14.mp3	Pertsona eta barazki nahasketa
+pinta_15.mp3	Asmatutako herrialde bateko posta-zigilua
+pinta_16.mp3	Bihurtu Gabonetako apaingarri
 relevo_0.mp3	Jarri zerbait buruan
 relevo_1.mp3	Gehitu animalia bat
 relevo_2.mp3	Aldatu atzealdea: non dago?
@@ -209,3 +303,7 @@ relevo_6.mp3	Zerbait atera dadila ahotik
 relevo_7.mp3	Sartu beste norbait argazkian
 relevo_8.mp3	Konpondu zure aurrekoek egindakoa
 relevo_9.mp3	Jantzi ezkontza baterako
+relevo_10.mp3	Zerbait bitxia gertatzen da atzean. Marraztu
+relevo_11.mp3	Eman lan berri bat
+relevo_12.mp3	Ura ez den zerbait ari du
+relevo_13.mp3	Jarri musika eszenari

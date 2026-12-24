@@ -1,3 +1,4 @@
+const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 const REAC=['😂','👏','😱','🔥','🙈'];
 /* O móbil: pinta o que a tele lle pide. Só se redebuxa cando cambia a pregunta. */
 class Mobil{
@@ -6,40 +7,57 @@ class Mobil{
     root.innerHTML='<div class="mo"><div class="hd"></div><div class="bd"></div></div>';this.hd=root.querySelector('.hd');this.bd=root.querySelector('.bd');this.mo=root.querySelector('.mo');
     this.bus=mkbus(m=>this.msg(m),ok=>{if(ok&&this.in)this.hi();this.netok=ok;this.lost()});
     this.iv=setInterval(()=>this.tick(),250);this.vis=()=>{if(!document.hidden&&this.in)this.hi()};document.addEventListener('visibilitychange',this.vis);
-    this.join()}
+    if(!this.demo){try{history.pushState({dq:1},'')}catch(e){}this.pop=()=>{try{history.pushState({dq:1},'')}catch(e){}if(this.volta)this.volta();else if(!this.in&&o.sair)o.sair()};addEventListener('popstate',this.pop)}
+    this.sair=o.sair;this.join()}
   $(s){return this.bd.querySelector(s)}
   hi(){return this.bus.send({t:'hi',id:this.id,n:this.n,face:this.face})}
+  fondo(k){const p=papel(FASES[k]?k:'');this.mo.style.setProperty('--bg',p.cor);this.mo.style.setProperty('--so',p.sombra);this.mo.style.setProperty('--pap',p.url);this.mo.style.setProperty('--pr',p.r)}
   me(){return this.s?.pl.find(p=>p.id===this.id)}
   col(){this.mo.style.setProperty('--c',this.me()?.c||'#F7C331')}
   // ---- entrada
-  join(){this.key='join';this.hd.innerHTML='';this.bd.className='bd join';
+  join(){this.stop();this.key='join';this.volta=null;this.hd.innerHTML='';this.fondo();this.bd.className='bd join';
     this.bd.innerHTML=`<label for="nm">${tx('name')}</label><input id="nm" maxlength="14" autocomplete="off" value="${esc(this.n)}">
       <div class="fc ft"><div class="im">${this.face?`<img src="${this.face}" alt="">`:`<b class="ini">?</b>`}</div></div>
       <div class="row"><button class="btn alt" data-a="s">${tx('selfie')}</button><button class="btn alt" data-a="d">${tx('drawme')}</button></div><p class="err"></p><button class="btn go">${tx('join')}</button>`;
     const nm=this.$('#nm');nm.oninput=()=>this.n=nm.value;
-    this.$('[data-a=s]').onclick=()=>this.cam(tx('face'),v=>{this.setFace(v);this.join()});
-    this.$('[data-a=d]').onclick=()=>{this.bd.className='bd pn';this.bd.innerHTML='<div class="pnt"></div><button class="btn go">'+tx('done')+'</button>';this.pt=new Pintar(this.$('.pnt'));this.$('.go').onclick=()=>{const v=this.pt.out();this.stop();mini(v,480).then(f=>{this.setFace(f);this.join()})}};
+    this.$('[data-a=s]').onclick=()=>this.cara(0);this.$('[data-a=d]').onclick=()=>this.cara(1);
     this.$('.go').onclick=async()=>{this.n=nm.value.trim();if(!this.n){nm.focus();return}try{localStorage.setItem('dqvs-nome',this.n)}catch(e){}
       this.in=true;this.key='';this.wait(tx('loading'));await this.hi();wake();
       setTimeout(()=>{if(!this.s&&!this.dead){this.in=false;this.join();this.$('.err').textContent=this.netok===false?tx('nonet'):tx('nosala')}},7000);if(this.me())this.render(true)}}
+  // facer a túa cara: foto ou debuxo, coas dúas á man e sempre con volta atrás
+  cara(modo){this.key='cara';this.stop();this.volta=()=>this.join();this.bd.className='bd '+(modo?'pn':'ca');
+    this.bd.innerHTML=`<div class="bar"><button class="bk" aria-label="${tx('back')}">${IC.back}<span>${tx('back')}</span></button>${this.tabs(modo)}</div><div class="zo"></div>`;
+    this.$('.bk').onclick=()=>this.join();this.tabw(m=>this.cara(m));
+    const fin=v=>mini(v,480).then(f=>{this.setFace(f);this.join()});modo?this.lenzo(fin):this.cam(fin)}
+  tabs(m){return`<div class="seg tb">${[tx('photo'),tx('drawing')].map((t,i)=>`<button data-m="${i}" class="${i===m?'on':''}" aria-pressed="${i===m}">${t}</button>`).join('')}</div>`}
+  tabw(f){this.$('.tb').onclick=e=>{const m=e.target.dataset.m;if(m==null||e.target.classList.contains('on'))return;if(this.pt?.strokes>0)this.bor=this.pt.out();f(+m)}}
+  // lenzo solto: se xa debuxaras algo e volves, segue aí
+  lenzo(cb,live){const z=this.$('.zo');z.innerHTML=`<div class="pnt"></div><button class="btn go">${tx('done')}</button>`;this.pt=new Pintar(z.querySelector('.pnt'),{base:this.bor||null});
+    const f=()=>{const v=this.pt.out();this.bor=v;cb(v)};this.auto=f;z.querySelector('.go').onclick=f;if(live)this.lvf=()=>{if(!this.pt?.dirty)return null;this.pt.dirty=false;return this.pt.mini(150)}}
   setFace(v){this.face=v;try{localStorage.setItem('dqvs-cara',v)}catch(e){}}
-  stop(){if(this.pt){this.pt.end();this.pt=null}if(this.str){this.str.getTracks().forEach(t=>t.stop());this.str=null}this.auto=null;this.lvf=null}
-  // ---- cámara con permiso e vista previa; se non hai, a do sistema
-  async cam(q,cb,live){this.bd.className='bd ca';this.bd.innerHTML=`<div class="view"><video playsinline muted autoplay></video></div><button class="shut" aria-label="${tx('shoot')}"></button>`;
-    const v=this.$('video'),k=this.key;let got=null;
-    const fin=c=>{got=jpg(c,7e4);this.lvf=null;const w=this.$('.view');w.innerHTML=`<img src="${got}" alt="">`;if(live)this.live(got,true);
-      const b=this.$('.shut');b.outerHTML=`<div class="row"><button class="btn alt re">${tx('retake')}</button><button class="btn go ok">${tx('send')}</button></div>`;
-      this.auto=()=>cb(got);this.$('.re').onclick=()=>{this.stop();this.cam(q,cb,live)};this.$('.ok').onclick=()=>{this.stop();cb(got)}};
-    const file=()=>{this.$('.view').innerHTML=`<div class="nc"><p>${tx('camoff')}</p><label class="btn">${tx('opencam')}<input type="file" accept="image/*" capture="user" hidden></label></div>`;const s=this.$('.shut');if(s)s.remove();
-      this.$('.nc input').onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=await loadImg(u);URL.revokeObjectURL(u);const c=square(i,i.naturalWidth,i.naturalHeight,480);const sh=document.createElement('button');sh.className='shut';this.bd.append(sh);fin(c)}};
+  stop(){if(this.pt){this.pt.end();this.pt=null}if(this.fx){this.fx.end();this.fx=null}if(this.str){this.str.getTracks().forEach(t=>t.stop());this.str=null}this.auto=null;this.lvf=null}
+  // ---- cámara: vista previa con espellos deformantes; tras disparar aínda se poden cambiar
+  async cam(cb,live){const k=this.key,z=this.$('.zo');
+    z.innerHTML=`<div class="view"><p class="tip">${tx('touchfx')}</p></div><div class="ef">${DEF.map((d,i)=>`<button data-d="${i}">${d[LG]}</button>`).join('')}</div><div class="ef fi">${FIL.map((d,i)=>`<button data-f="${i}">${d[LG]}</button>`).join('')}</div><div class="pe"></div>`;
+    const V=z.querySelector('.view'),F=this.fx=new Efectos(480);V.prepend(F.c);if(!F.g)z.querySelectorAll('.ef,.tip').forEach(e=>e.remove());
+    const u=()=>{z.querySelectorAll('[data-d]').forEach(b=>b.classList.toggle('on',+b.dataset.d===F.m));z.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===F.f));const t=z.querySelector('.tip');if(t)t.classList.toggle('on',F.m>0&&F.m<12&&!this.tipd)};u();
+    z.addEventListener('click',e=>{const b=e.target.closest('.ef button');if(!b)return;if(b.dataset.d!=null)F.m=+b.dataset.d;else F.f=+b.dataset.f;u();b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
+    F.c.style.touchAction='none';const mv=e=>{if(e.type==='pointermove'&&!e.buttons)return;const r=F.c.getBoundingClientRect();F.p=[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];if(F.m){this.tipd=1;u()}};F.c.onpointerdown=F.c.onpointermove=mv;
+    const loop=()=>{if(this.fx!==F)return;F.ok=F.draw()||F.ok;F.raf=requestAnimationFrame(loop)};loop();
+    const pe=z.querySelector('.pe'),out=()=>{F.draw();return jpg(F.img(480),7e4)};
+    const xa=()=>{pe.innerHTML=`<div class="row"><button class="btn alt re">${tx('again2')}</button><button class="btn go ok">${tx('send')}</button></div>`;this.auto=()=>cb(out());
+      pe.querySelector('.re').onclick=()=>{const m=F.m,f=F.f;this.stop();this.cam(cb,live).then(()=>{});if(this.fx){this.fx.m=m;this.fx.f=f}};pe.querySelector('.ok').onclick=()=>{const v=out();this.stop();cb(v)};
+      if(live)this.lvf=()=>F.img(150).toDataURL('image/jpeg',.5)};
+    const file=()=>{F.c.hidden=true;const n=document.createElement('div');n.className='nc';n.innerHTML=`<p>${tx('camoff')}</p><label class="btn">${tx('opencam')}<input type="file" accept="image/*" capture="user" hidden></label>`;V.append(n);
+      n.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;const o=URL.createObjectURL(f),i=await loadImg(o);URL.revokeObjectURL(o);if(this.fx!==F)return;n.remove();F.c.hidden=false;F.src(square(i,i.naturalWidth,i.naturalHeight,720),false);xa()}};
     try{if(!navigator.mediaDevices?.getUserMedia)throw 0;const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:960}},audio:false});
-      if(this.key!==k||!v.isConnected){st.getTracks().forEach(t=>t.stop());return}
-      this.str=st;v.srcObject=st;await v.play().catch(()=>{});
-      const grab=W=>{const c=square(v,v.videoWidth,v.videoHeight,W),x=document.createElement('canvas');x.width=x.height=W;const y=x.getContext('2d');y.translate(W,0);y.scale(-1,1);y.drawImage(c,0,0);return x};
-      const shoot=()=>{if(!v.videoWidth)return;const c=grab(480);this.mo.classList.add('flash');setTimeout(()=>this.mo.classList.remove('flash'),250);if(this.str){this.str.getTracks().forEach(t=>t.stop());this.str=null}fin(c)};
-      this.$('.shut').onclick=shoot;this.auto=()=>{if(v.videoWidth)cb(jpg(grab(480),7e4))};
-      if(live)this.lvf=()=>v.videoWidth?grab(150).toDataURL('image/jpeg',.5):null;
-    }catch(e){if(v.isConnected)file()}}
+      if(this.key!==k||this.fx!==F){st.getTracks().forEach(t=>t.stop());return}
+      this.str=st;const v=document.createElement('video');v.playsInline=v.muted=true;v.setAttribute('playsinline','');v.className='ov';V.append(v);v.srcObject=st;await v.play().catch(()=>{});F.src(v,true);
+      pe.innerHTML=`<button class="shut" aria-label="${tx('shoot')}"></button>`;
+      pe.firstChild.onclick=()=>{if(!v.videoWidth)return;const c=document.createElement('canvas'),q=Math.min(v.videoWidth,v.videoHeight),W=Math.min(720,q);c.width=c.height=W;c.getContext('2d').drawImage(v,(v.videoWidth-q)/2,(v.videoHeight-q)/2,q,q,0,0,W,W);F.src(c,true);
+        this.mo.classList.add('flash');setTimeout(()=>this.mo.classList.remove('flash'),250);if(this.str){this.str.getTracks().forEach(t=>t.stop());this.str=null}v.remove();xa()};
+      this.auto=()=>{if(F.ok)cb(out())};if(live)this.lvf=()=>F.ok?F.img(150).toDataURL('image/jpeg',.5):null;
+    }catch(e){if(this.key===k&&this.fx===F)file()}}
   live(img,now){if(!img||(!now&&Date.now()-(this.ll||0)<1500))return;this.ll=Date.now();this.bus.send({t:'live',id:this.id,k:this.scr?.k,img:now?img:img},1)}
   // ---- mensaxes
   msg(m){if(this.dead||!m)return;
@@ -59,26 +77,27 @@ class Mobil{
   head(){const p=this.me(),v=this.s.vip===this.id&&this.s.ph==='play';this.hd.innerHTML=`<span class="av" data-f="${this.id}">${this.fimg(this.id)}</span><b>${esc(p.n)}</b><em>${this.s.ph==='play'?p.s:''}</em><span class="clk"></span>${v?`<button class="vip" aria-label="menú"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500"/></svg></button>`:''}`;
     if(v)this.hd.querySelector('.vip').onclick=()=>{let m=this.mo.querySelector('.menu');if(m){m.remove();return}m=document.createElement('div');m.className='menu';m.innerHTML=[['pause',this.s.pa?'resume':'pause'],['skip','skip'],['end','endg']].map(([a,k])=>`<button class="btn alt" data-a="${a}">${tx(k)}</button>`).join('');m.onclick=e=>{if(e.target.dataset.a)this.bus.send({t:e.target.dataset.a,id:this.id});m.remove()};this.mo.append(m)}}
   fimg(id){const p=this.s?.pl.find(x=>x.id===id);return this.faces[id]?`<img src="${this.faces[id]}" alt="">`:`<b class="ini" style="background:${p?.c}">${esc(p?.n[0]||'?')}</b>`}
-  wait(t,sub){this.bd.className='bd wt';this.bd.innerHTML=`<div><h2>${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>${this.s?.ph==='play'&&this.in?`<div class="re" role="group" aria-label="${tx('react')}">${REAC.map((r,i)=>`<button data-r="${i}">${r}</button>`).join('')}</div>`:''}`;
-    const r=this.$('.re');if(r)r.onclick=e=>{const v=e.target.dataset.r;if(v==null||Date.now()-(this.rt||0)<450)return;this.rt=Date.now();this.bus.send({t:'r',id:this.id,v:+v},1);try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}}
-  send(v,j){this.stop();this.snt=true;const k=this.scr.k,f=async()=>{const ok=await this.bus.send({t:'a',id:this.id,k,v,j});if(!ok&&this.scr.k===k)f()};f();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}this.wait(tx('sent'),tx('look'))}
+  wait(t,sub,k,cb){this.bd.className='bd wt';this.bd.innerHTML=`<div>${k&&OBX[k]?obx(k):''}<h2>${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${cb?`<button class="btn alt ch">${tx('change')}</button>`:''}</div>${this.s?.ph==='play'&&this.in?`<div class="re" role="group" aria-label="${tx('react')}">${REAC.map((r,i)=>`<button data-r="${i}">${r}</button>`).join('')}</div>`:''}`;
+    if(cb)this.$('.ch').onclick=cb;const r=this.$('.re');if(r)r.onclick=e=>{const v=e.target.dataset.r;if(v==null||Date.now()-(this.rt||0)<450)return;this.rt=Date.now();this.bus.send({t:'r',id:this.id,v:+v},1);try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}}
+  send(v,j){this.stop();this.snt=true;const k=this.scr.k,f=async()=>{const ok=await this.bus.send({t:'a',id:this.id,k,v,j});if(!ok&&this.scr.k===k)f()};f();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}this.last={k,v};this.un=null;this.enviado()}
+  enviado(){const c=this.scr;this.wait(tx('sent'),tx('look'),FASES[c.f]?c.f:c.o,()=>{this.bus.send({t:'un',id:this.id,k:c.k});this.un=c.k;this.snt=false;this.render(true)})}
   render(force){const S=this.s,c=S.scr;this.col();
-    if(S.ph==='lobby'||S.ph==='end'){const vip=S.vip===this.id,k='L'+S.ph+vip+LG+JSON.stringify([S.cfg,S.plan,S.pl.filter(p=>p.on).length]);if(k===this.key)return;
-      if(document.activeElement?.id==='oq'){return}this.key=k;this.scr=null;this.head();return vip?this.vip():this.lob()}
+    if(S.ph==='lobby'||S.ph==='end'){const vip=S.vip===this.id,k='L'+S.ph+vip+LG+JSON.stringify([S.cfg,S.voz,S.plan,S.pl.filter(p=>p.on).length]);if(k===this.key)return;
+      if(document.activeElement?.id==='oq'){return}this.key=k;this.scr=null;this.volta=null;this.fondo();this.head();return vip?this.vip():this.lob()}
     const key='P'+c.k;if(key===this.key&&!force){const p=this.me(),e=this.hd.querySelector('em');if(e)e.textContent=p.s;return}
     this.stop();this.key=key;this.scr=c;this.wimg=0;const m=this.mo.querySelector('.menu');if(m)m.remove();this.head();
-    this.snt=S.done.includes(this.id);
-    const f=FASES[c.f];this.mo.style.setProperty('--bg',f?f.bg:'#2B1140');
-    if(this.snt)return this.wait(tx('sent'),tx('look'));
-    if(!S.ask||c.kind==='look'||(c.only&&!c.only.includes(this.id)))return this.wait(f&&c.kind==='look'?f.n[LG]:tx('look'),f&&c.kind==='look'?f.h[LG]:'');
+    this.snt=S.done.includes(this.id)&&this.un!==c.k;
+    const f=FASES[c.f],ob=f?c.f:c.o;this.fondo(ob);this.volta=null;
+    if(this.snt&&S.ask)return this.enviado();
+    if(!S.ask||c.kind==='look'||(c.only&&!c.only.includes(this.id)))return this.wait(f&&c.kind==='look'?f.n[LG]:tx('look'),f&&c.kind==='look'?f.h[LG]:'',ob);
     this['k_'+c.kind](c)}
-  lob(){const S=this.s,v=S.pl.find(p=>p.id===S.vip);this.bd.className='bd lb';this.bd.innerHTML=`<p>${S.ph==='end'?tx('end'):tx('vipW',{n:esc(v?.n||'')})}</p>`+this.ownH();this.ownB()}
+  lob(){const S=this.s,v=S.pl.find(p=>p.id===S.vip);this.bd.className='bd lb';this.bd.innerHTML=`${VECINA()}<p>${S.ph==='end'?tx('end'):tx('vipW',{n:esc(v?.n||'')})}</p>`+(S.ph==='end'?'<div class="pf"></div>':'')+this.ownH();if(S.ph==='end')propor(this.$('.pf'),this.n);this.ownB()}
   ownH(){return this.demo||this.ow>1||this.s.ph==='end'?'':`<div class="own"><label for="oq">${tx('ownq')}</label><div class="row"><input id="oq" maxlength="80" placeholder="${tx('ownp')}"><button class="btn alt oqb">${tx('send')}</button></div><p class="okm"></p></div>`}
   ownB(){const b=this.$('.oqb');if(b)b.onclick=()=>{const i=this.$('#oq'),q=i.value.trim();if(q.length<6)return;this.ow=(this.ow||0)+1;this.bus.send({t:'own',id:this.id,q});i.value='';i.blur();this.$('.okm').textContent=tx('ownok')}}
   vip(){const S=this.s,c=S.cfg,n=S.pl.filter(p=>p.on).length,set=o=>this.bus.send({t:'cfg',id:this.id,cfg:o}),b=(k,v,t)=>`<button data-k="${k}" data-v="${v}" class="${String(c[k])===String(v)?'on':''}">${t}</button>`;
     this.bd.className='bd vp';this.bd.innerHTML=`<h3>${tx('time')}</h3><div class="seg">${[10,15,30,45,60].map(m=>b('min',m,m+' min')).join('')}</div>
       <div class="seg two">${b('mode','ice',tx('ice'))}${b('mode','pals',tx('pals'))}</div>
-      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['voz','iVoz']].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
+      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
       <p class="pln">${n<3?tx('need3'):S.plan?tx('plan',{b:S.plan.b,m:S.plan.min})+(S.plan.turns?'. '+tx('turns',{k:S.plan.turns===1?tx('once'):tx('times',{n:S.plan.turns})}):''):''}</p>
       <button class="btn go" ${n<3?'disabled':''}>${tx(S.ph==='end'?'again':'start')}</button>${this.ownH()}`;
     this.bd.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>set({[e.dataset.k]:e.dataset.k==='min'?+e.dataset.v:e.dataset.v}));
@@ -101,14 +120,22 @@ class Mobil{
     this.bd.innerHTML=this.q(c)+`<div class="seg two yn"><button data-y="1">${tx('yes')}</button><button data-y="0">${tx('no')}</button></div><h3>${tx('howmany')}</h3>`+this.nums(0,N)+this.ft(c);this.fb(()=>({y,n}));
     this.bd.addEventListener('click',this.cl=e=>{const b=e.target.closest('[data-y],[data-n]');if(!b||this.scr!==c)return;const k=b.dataset.y!=null?'y':'n';if(k==='y')y=+b.dataset.y;else n=+b.dataset.n;this.bd.querySelectorAll(`[data-${k}]`).forEach(x=>x.classList.toggle('on',x===b));this.rdy(y!=null&&n!=null)})}
   k_text(c){this.bd.className='bd an tx';this.bd.innerHTML=this.q(c)+`<textarea id="ta" maxlength="${c.max||60}" rows="3"></textarea><div class="fo"><button class="btn go" disabled>${tx('send')}</button></div>`;
-    const t=this.$('#ta');this.fb(()=>t.value.trim());t.oninput=()=>this.rdy(t.value.trim().length>0);t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(t.value.trim())this.send(t.value.trim())}}}
-  k_photo(c){this.cam(c.q,v=>this.send(v),true).then(()=>{});this.bd.insertAdjacentHTML('afterbegin',this.q(c))}
+    const t=this.$('#ta');this.fb(()=>t.value.trim());if(this.un===c.k&&this.last?.k===c.k){t.value=this.last.v;this.rdy(true)}t.oninput=()=>this.rdy(t.value.trim().length>0);t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(t.value.trim())this.send(t.value.trim())}}}
+  k_photo(c,modo=0){this.stop();if(this.bk!==c.k){this.bor=null;this.bk=c.k}this.bd.className='bd '+(modo?'pn':'ca');this.bd.innerHTML=this.q(c)+`<div class="bar">${this.tabs(modo)}</div><div class="zo"></div>`;this.tabw(m=>this.k_photo(c,m));const f=v=>this.send(v);modo?this.lenzo(f,true):this.cam(f,true)}
   k_paint(c){const need=Array.isArray(c.needs)&&c.needs.includes(this.id),im=this.imgs[c.k];if(need&&!im){this.wimg=Date.now();return this.wait(tx('loading'))}
     this.wimg=0;this.bd.className='bd pn';this.bd.innerHTML=this.q(c)+(c.strip&&im?`<img class="tail" src="${im}" alt="">`:'')+`<div class="pnt ${c.strip?'st':''}"></div><button class="btn go">${tx('done')}</button>`;
-    this.pt=new Pintar(this.$('.pnt'),{h:c.strip?480:720,base:c.strip?null:im,guide:c.strip&&c.part<2});
+    this.pt=new Pintar(this.$('.pnt'),{h:c.strip?480:720,base:this.un===c.k&&this.last?.k===c.k?this.last.v:c.strip?null:im,guide:c.strip&&c.part<2});
     const f=()=>this.send(this.pt.out());this.auto=f;this.$('.go').onclick=f;
     if(c.live)this.lvf=()=>{if(!this.pt?.dirty)return null;this.pt.dirty=false;return this.pt.mini(200)}}
-  kill(){this.dead=true;this.stop();clearInterval(this.iv);document.removeEventListener('visibilitychange',this.vis);this.bus.off()}
+  kill(){this.dead=true;this.stop();clearInterval(this.iv);document.removeEventListener('visibilitychange',this.vis);if(this.pop)removeEventListener('popstate',this.pop);this.bus.off()}
 }
+// formulario para propoñer preguntas: van a Supabase e saen cando se aproban
+function propor(el,nome=''){const F=['quen','parella','dilema','escala','cantos','trola','titular','autor','cara','pinta','relevo'];let f='quen';
+  const ex=()=>{const b=BANCO[f];return b[Math.random()*b.length|0].t[LG]};
+  el.innerHTML=`<h2>${tx('prop')}</h2><p>${tx('propH')}</p><label>${tx('propF')}<select class="ps">${F.map(k=>`<option value="${k}">${FASES[k].n[LG]}</option>`).join('')}</select></label><textarea class="pq" maxlength="140" rows="3" aria-label="${tx('propT')}"></textarea><p class="pa"></p><input class="pm" maxlength="20" placeholder="${tx('propN')}" value="${esc(nome)}"><button class="btn go pb" disabled>${tx('send')}</button><p class="pr" role="status"></p>`;
+  const $=x=>el.querySelector(x),q=$('.pq'),b=$('.pb'),ok=()=>{const v=q.value.trim();b.disabled=v.length<5||f==='dilema'&&!/\S\s*\/\s*\S/.test(v)},u=()=>{q.placeholder=ex();$('.pa').textContent=f==='dilema'?tx('propAB'):'';ok()};u();
+  $('.ps').onchange=e=>{f=e.target.value;u()};q.oninput=()=>{ok();$('.pr').textContent=''};
+  b.onclick=async()=>{b.disabled=true;let t=q.value.trim();if(f==='dilema')t=t.split('/').map(x=>x.trim()).slice(0,2).join(' / ');
+    try{const r=await fetch(SB_URL+'/rest/v1/dqvs_propostas',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({fase:f,texto:t,lingua:IDIOMAS[LG],nome:$('.pm').value.trim()||null})});if(!r.ok)throw 0;q.value='';u();$('.pr').textContent=tx('propOk')}catch(e){$('.pr').textContent=tx('propKo');ok()}}}
 let _wl;async function wake(){try{if(!_wl)_wl=await navigator.wakeLock.request('screen'),_wl.addEventListener('release',()=>_wl=null)}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});

@@ -79,6 +79,24 @@ quen_24.mp3	Quen nunca admite que está perdido?
 quen_25.mp3	Quen di "xa case estou" e aínda está na ducha?
 quen_26.mp3	Quen discutiría cun semáforo?
 quen_27.mp3	Quen lles volvería escribir ás súas ex parellas?
+quen_28.mp3	Quen lle poñería nome ao robot aspirador?
+quen_29.mp3	Quen se colaría nunha voda allea e acabaría no vídeo?
+quen_30.mp3	Quen lle pediría desculpas a unha cadeira despois de tropezar?
+quen_31.mp3	Quen ten máis fotos de comida ca de persoas?
+quen_32.mp3	Quen sabería organizar unha revolución, pero chegaría tarde a ela?
+quen_33.mp3	Quen lle conta a súa vida ao taxista?
+quen_34.mp3	Quen faría un discurso sen que llo pedisen?
+quen_35.mp3	Quen se levaría o xabón do hotel?
+quen_36.mp3	Quen sería o peor compañeiro ou compañeira de piso?
+quen_37.mp3	Quen gañaría unha pelexa contra un ganso?
+quen_38.mp3	Quen fai captura de pantalla e a manda ao grupo equivocado?
+quen_39.mp3	Quen vai ao baño xusto cando chega a conta?
+quen_40.mp3	Quen di "non pasa nada" e pasa de todo?
+quen_41.mp3	Quen sabe cousas de todos os que estamos aquí?
+quen_42.mp3	Quen repetiu máis veces na última cea?
+quen_43.mp3	Quen se durmirá antes das uvas?
+quen_44.mp3	Quen envolve os regalos con máis cinta ca papel?
+quen_45.mp3	Quen é capaz de comer o último polvorón sen auga?
 parella_0.mp3	Que dúas persoas atracarían un banco e escaparían?
 parella_1.mp3	Que dúas persoas montarían un bar xuntas?
 parella_2.mp3	Quen acabaría rifando nunha viaxe longa en coche?
@@ -91,6 +109,12 @@ parella_8.mp3	Quen presentaría un programa de televisión matinal?
 parella_9.mp3	Quen garda un segredo en común?
 parella_10.mp3	Que dúas persoas non se deben sentar xuntas nunha voda?
 parella_11.mp3	Quen acabaría durmindo no cuartel da Garda Civil por unha parvada?
+parella_12.mp3	Que dúas persoas gañarían un concurso de baile por insistencia?
+parella_13.mp3	Quen quedaría falando na porta media hora despois de despedirse?
+parella_14.mp3	Que dúas persoas se perderían nun centro comercial?
+parella_15.mp3	Quen escribiría a medias unha telenovela?
+parella_16.mp3	Que dúas persoas se entenden só cunha mirada?
+parella_17.mp3	Quen se botaría a culpa mutuamente ata o xuízo final?
 dilema_0.mp3	Praia, ou Monte
 dilema_1.mp3	Madrugar, ou Transnoitar
 dilema_2.mp3	Tortilla con cebola, ou Tortilla sen cebola
@@ -109,6 +133,18 @@ dilema_14.mp3	Pagar sempre as roldas, ou Conducir sempre
 dilema_15.mp3	Que todo o mundo lea os seus chats, ou Que vexan as súas buscas
 dilema_16.mp3	Dicir sempre a verdade, ou Mentir sempre
 dilema_17.mp3	Volver ao instituto un ano, ou Vivir un ano cos sogros
+dilema_18.mp3	Baleiro no estómago, ou Sono atrasado
+dilema_19.mp3	Saber todas as linguas, ou Tocar todos os instrumentos
+dilema_20.mp3	Un can que fala, ou Un gato que cociña
+dilema_21.mp3	Sempre frío, ou Sempre calor
+dilema_22.mp3	Rir nun enterro, ou Chorar nunha voda
+dilema_23.mp3	Botón de pausa, ou Botón de rebobinar
+dilema_24.mp3	Aldea sen internet, ou Cidade sen silencio
+dilema_25.mp3	Coller o teléfono descoñecido, ou Deixalo soar
+dilema_26.mp3	Ler o diario da súa parella, ou Que lle lean o seu
+dilema_27.mp3	Un xefe amigo, ou Un amigo xefe
+dilema_28.mp3	Papá Noel, ou Reis Magos
+dilema_29.mp3	Turrón brando, ou Turrón duro
 escala_0.mp3	Canta puntualidade ten?
 escala_1.mp3	Canto lle gusta cociñar?
 escala_2.mp3	Canto medo lle dan as arañas?
@@ -123,6 +159,15 @@ escala_10.mp3	Canto rancor garda?
 escala_11.mp3	Canto lle gusta ter a razón?
 escala_12.mp3	Que tal minte?
 escala_13.mp3	Canto cotilla?
+escala_14.mp3	Canto presume do que cociña?
+escala_15.mp3	Que tal se lle dan as plantas?
+escala_16.mp3	Canta paciencia ten nunha cola?
+escala_17.mp3	Canto lle dura un enfado?
+escala_18.mp3	Canto baila cando ninguén mira?
+escala_19.mp3	Que tal garda un segredo?
+escala_20.mp3	Canto finxe estar ocupado ou ocupada?
+escala_21.mp3	Que tal acepta perder a este xogo?
+escala_22.mp3	Canto espírito de Nadal ten?
 cantos_0.mp3	Chorei vendo unha película de debuxos
 cantos_1.mp3	Copiei nun exame
 cantos_2.mp3	Falei só na casa esta semana
@@ -139,6 +184,17 @@ cantos_12.mp3	Mentín hoxe xa polo menos unha vez
 cantos_13.mp3	Mirei o móbil de alguén sen permiso
 cantos_14.mp3	Falei mal de alguén que está nesta sala
 cantos_15.mp3	Dixen "que rico" e estaba malísimo
+cantos_16.mp3	Dixen "xa vou" sen levantarme do sofá
+cantos_17.mp3	Teño un cargador que non sei de que é
+cantos_18.mp3	Perdín algo e estaba na miña man
+cantos_19.mp3	Ensaiei unha conversa na ducha
+cantos_20.mp3	Abrín a neveira sen fame, só por mirar
+cantos_21.mp3	Cantei unha canción enteira inventando a letra
+cantos_22.mp3	Crucei de beirarrúa para non saudar
+cantos_23.mp3	Regalei algo a última hora e dixen que o levaba meses pensado
+cantos_24.mp3	Busquei en internet a alguén desta sala
+cantos_25.mp3	Fixen trampas neste xogo ou pensei en facelas
+cantos_26.mp3	Xa sei un regalo que me van facer
 autor_0.mp3	Algo que nunca lle dirías a túa nai
 autor_1.mp3	O mellor consello que che deron
 autor_2.mp3	Que farías se foses invisible unha hora?
@@ -151,6 +207,13 @@ autor_8.mp3	O teu pracer culpable
 autor_9.mp3	A que lle tes manía sen motivo?
 autor_10.mp3	O máis ruín que fixeches xogando
 autor_11.mp3	Algo que pensas de alguén desta sala, sen dicir de quen
+autor_12.mp3	A mellor desculpa para chegar tarde
+autor_13.mp3	Se foses unha comida, cal serías?
+autor_14.mp3	Unha lei que aprobarías mañá
+autor_15.mp3	O que nunca falta na túa neveira
+autor_16.mp3	Unha cousa que fas mellor ca ninguén desta sala
+autor_17.mp3	Que lle preguntarías ao teu can, ao teu gato ou á túa planta?
+autor_18.mp3	O teu desexo para o ano novo, sen poñerte sentimental
 trola_0.mp3	Unha comida que non soporta
 trola_1.mp3	O que quería ser de pequeno/a
 trola_2.mp3	A canción que escoita ás agachadas
@@ -167,6 +230,15 @@ trola_12.mp3	O nome que lle poría a un barco
 trola_13.mp3	A desculpa que máis usa para non quedar
 trola_14.mp3	A peor cita da súa vida, en poucas palabras
 trola_15.mp3	A manía que máis molesta aos demais
+trola_16.mp3	O que levaría a unha illa deserta, ademais do móbil
+trola_17.mp3	A primeira cousa que mercou co seu diñeiro
+trola_18.mp3	Unha película que viu máis de cinco veces
+trola_19.mp3	Algo que cría de verdade cando era pequeno ou pequena
+trola_20.mp3	O disfrace máis raro que levou
+trola_21.mp3	O que faría se lle quedase un día de vacacións eterno
+trola_22.mp3	A maior vergoña que pasou en público
+trola_23.mp3	Algo que rompeu e nunca confesou
+trola_24.mp3	O peor regalo que lle fixeron
 titular_0.mp3	O titular do xornal de mañá sobre esta persoa
 titular_1.mp3	O título da súa autobiografía
 titular_2.mp3	O que di a súa caixa do correo de voz
@@ -177,6 +249,13 @@ titular_6.mp3	O cartel que tería colgado na porta
 titular_7.mp3	O seu superpoder, que non serve para nada
 titular_8.mp3	O nome da súa banda e o xénero musical
 titular_9.mp3	A reseña dunha estrela que lle deixarían
+titular_10.mp3	O que pon na súa camiseta favorita
+titular_11.mp3	O nome do prato que leva o seu nome nun restaurante
+titular_12.mp3	A norma número un da súa casa
+titular_13.mp3	O aviso que debería vir con esta persoa
+titular_14.mp3	O seu contrasinal, se fose unha frase
+titular_15.mp3	O que dirían del ou dela os seus veciños no telexornal
+titular_16.mp3	O título da canción que lle dedicarían
 cara_0.mp3	A túa cara na foto do DNI
 cara_1.mp3	Acabas de pisar algo mollado cos calcetíns
 cara_2.mp3	Probas a sopa e está fervendo, pero hai visita
@@ -189,6 +268,14 @@ cara_8.mp3	Vaca que ve pasar un tren
 cara_9.mp3	Finxes entender un chiste
 cara_10.mp3	Portada dun disco de rock dos 80
 cara_11.mp3	Tócache a lotería, pero non o podes dicir
+cara_12.mp3	Un peixe que acaba de lembrar algo
+cara_13.mp3	Estás na sauna e entra o teu xefe
+cara_14.mp3	Estatua romana ofendida
+cara_15.mp3	O segundo antes do esbirro
+cara_16.mp3	Vilán que explica o seu plan
+cara_17.mp3	Bebé que proba o limón por primeira vez
+cara_18.mp3	Modelo de perfume que non sabe onde está
+cara_19.mp3	Recibes o quinto par de calcetíns
 pinta_0.mp3	Convérteo en vilán ou vilá de ópera
 pinta_1.mp3	Cincuenta anos despois
 pinta_2.mp3	Así saíu da perruquería
@@ -199,6 +286,13 @@ pinta_6.mp3	Pirata en plena tormenta
 pinta_7.mp3	O seu eu extraterrestre
 pinta_8.mp3	Estrela do rock con maquillaxe
 pinta_9.mp3	Alguén se pasou na cea de Nadal
+pinta_10.mp3	Portada do seu primeiro disco
+pinta_11.mp3	Convérteo nun moble
+pinta_12.mp3	Cartel de busca e captura
+pinta_13.mp3	Santo ou santa cos seus milagres
+pinta_14.mp3	Mestura de persoa e verdura
+pinta_15.mp3	Selo de correos dun país inventado
+pinta_16.mp3	Convérteo en adorno de Nadal
 relevo_0.mp3	Ponlle algo na cabeza
 relevo_1.mp3	Engade un animal
 relevo_2.mp3	Cambia o fondo: onde está?
@@ -209,3 +303,7 @@ relevo_6.mp3	Que lle saia algo da boca
 relevo_7.mp3	Mete a alguén máis na foto
 relevo_8.mp3	Arranxa o que fixeron antes ca ti
 relevo_9.mp3	Vístea para unha voda
+relevo_10.mp3	Pasa algo raro detrás. Debúxao
+relevo_11.mp3	Dálle un traballo novo
+relevo_12.mp3	Está chovendo algo que non é auga
+relevo_13.mp3	Ponlle música á escena

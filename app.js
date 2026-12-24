@@ -12,25 +12,27 @@ const clear=()=>{cur.forEach(x=>x.kill&&x.kill());cur=[]};
 const hosted=/claude/.test(location.hostname)||location.protocol==='file:'||location.protocol==='blob:'||location.origin==='null';
 try{const l=+localStorage.getItem('dqvs-lingua');if(l>=0&&l<4)LG=l}catch(e){}
 function saved(){try{const o=JSON.parse(sessionStorage.getItem('dqvs-partida'));return o&&Date.now()-o.t<72e5?o:null}catch(e){return null}}
+function proponer(){clear();const p=papel('autor');app.innerHTML=`<main class="home pg"><button class="bk">${IC.back}<span>${tx('back')}</span></button><div class="pf"></div></main>`;pele(app.firstChild,'autor');app.querySelector('.bk').onclick=()=>history.back();propor(app.querySelector('.pf'));history.pushState({p:1},'');onpopstate=()=>{onpopstate=null;home()}}
+const pele=(e,k)=>{const p=papel(k);e.style.setProperty('--bg',p.cor);e.style.setProperty('--so',p.sombra);e.style.setProperty('--pap',p.url);e.style.setProperty('--pr',p.r)};
 function home(err){clear();document.documentElement.lang=IDIOMAS[LG];
   app.innerHTML=`<main class="home"><div class="lang"><button class="f0" aria-label="${NOM[LG]}" aria-expanded="false">${fl(LG)}</button><div class="fm" hidden>${[0,1,2,3].filter(i=>i!==LG).map(i=>`<button data-l="${i}" aria-label="${NOM[i]}">${fl(i)}</button>`).join('')}</div></div>
-    <h1 class="logo">De quen<br>vés sendo</h1><p class="sb">${tx('sub')}</p>
+    ${VECINA()}<h1 class="logo">De quen<br>vés sendo</h1><p class="sb">${tx('sub')}</p>
     ${hosted?'':`<form class="cf"><label for="cd">${tx('code')}</label><div class="row"><input id="cd" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD"><button class="btn go">${tx('go')}</button></div><p class="err">${err||''}</p></form>
     ${saved()?`<button class="btn go rc">${tx('recover')}</button>`:''}
     <button class="btn alt tvb"><svg viewBox="0 0 48 48"><path d="M16 4l8 9 8-9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M8 12h32a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4zm3 6v18h26V18z" fill="currentColor" fill-rule="evenodd"/></svg>${tx('isTv')}</button>`}
-    <button class="btn ${hosted?'go':'lnk'} dm">${tx('demo')}</button><p class="dn">${tx('demoN')}</p></main>`;
+    <button class="btn ${hosted?'go':'lnk'} dm">${tx('demo')}</button><p class="dn">${tx('demoN')}</p>${hosted?'':`<button class="btn lnk pp">${tx('prop')}</button>`}</main>`;pele(app.firstChild,'');
   const $=s=>app.querySelector(s);$('.f0').onclick=()=>{const m=$('.fm');m.hidden=!m.hidden;$('.f0').setAttribute('aria-expanded',!m.hidden)};
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{setLG(+b.dataset.l);home()});
   if(!hosted){$('.cf').onsubmit=e=>{e.preventDefault();const c=$('#cd').value.toUpperCase().replace(/[^A-Z]/g,'');if(c.length===4)phone(c)};$('.tvb').onclick=()=>tv();const r=saved();if(r)$('.rc').onclick=()=>tv(r)}
-  $('.dm').onclick=demo}
+  $('.dm').onclick=demo;const pp=$('.pp');if(pp)pp.onclick=proponer}
 function tv(o){clear();let c=o?.code||'';if(o)setLG(o.lg);while(c.length<4)c+='BCDFHJKLMNPRSTXZ'[Math.random()*16|0];app.innerHTML='<div class="full"></div>';
   cur=[new Tele(app.firstChild,(cb,st)=>busTV(c,cb,st),c)];wake();window.__tv=cur[0];if(o)cur[0].resume(o);
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   window.onbeforeunload=e=>{if(cur[0]?.ph==='play'){e.preventDefault();return''}}}
 function phone(c){clear();let id;try{id=sessionStorage.getItem('dqvs-id');if(!id)sessionStorage.setItem('dqvs-id',id=uid())}catch(e){id=uid()}
-  app.innerHTML='<div class="full"></div>';cur=[new Mobil(app.firstChild,(cb,st)=>busPh(c,id,cb,st),id)]}
-function demo(){clear();app.innerHTML='<div class="demo"><div class="dtv"></div><div class="dph"></div></div>';const b=busMem();
-  const t=new Tele(app.querySelector('.dtv'),cb=>b.tv(cb),'DEMO',{demo:1});const m=new Mobil(app.querySelector('.dph'),cb=>b.phone('eu',cb),'eu',{demo:1});cur=[t,m];window.__tv=t;
+  app.innerHTML='<div class="full"></div>';cur=[new Mobil(app.firstChild,(cb,st)=>busPh(c,id,cb,st),id,{sair:()=>{try{history.replaceState(null,'',location.pathname+(LOCAL?'?local=1':''))}catch(e){}home()}})]}
+function demo(){clear();app.innerHTML='<div class="demo"><div class="dtv"></div><div class="dph"></div><button class="xs" aria-label="'+tx('leave')+'">'+IC.back+'</button></div>';const b=busMem();
+  const t=new Tele(app.querySelector('.dtv'),cb=>b.tv(cb),'DEMO',{demo:1});const m=new Mobil(app.querySelector('.dph'),cb=>b.phone('eu',cb),'eu',{demo:1});cur=[t,m];window.__tv=t;app.querySelector('.xs').onclick=()=>home();
   // os de mentira entran cando xa estás dentro, para que mandes ti
   const w=setInterval(()=>{if(!cur.includes(t))return clearInterval(w);if(t.P.length){clearInterval(w);[0,1,2,3].forEach(i=>new Bot(b,i))}},200)}
 const s=(location.search.match(/[?&]s=([A-Za-z]{4})/)||[])[1];

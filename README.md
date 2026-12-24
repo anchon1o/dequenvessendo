@@ -23,7 +23,7 @@ Si la pestaña de la tele se recarga por error, sale el botón **Recuperar a par
 
 ## La voz
 
-Por defecto habla la voz del navegador: no ocupa nada y dice los nombres de la gente. La calidad depende del navegador y del ordenador. En gallego, prueba primero con Microsoft Edge; si no hay voz gallega instalada, lee una castellana.
+La vecina comenta por escrito. Solo habla si hay voces grabadas o si el navegador tiene una voz de ese mismo idioma: nunca lee gallego con voz castellana.
 
 Para poner voces grabadas:
 
@@ -31,14 +31,24 @@ Para poner voces grabadas:
 2. Guarda cada grabación con ese nombre, en mp3, dentro de `voces/gl/`.
 3. Apunta los nombres (sin `.mp3`) en `voces/voces.js`. Por ejemplo: `gl:['fase_quen','quen_0']`.
 
-Se puede hacer poco a poco: lo que no esté grabado lo dice la voz del navegador. Si cambias el orden de las preguntas en `datos.js`, cambian los nombres de sus archivos: añade las nuevas siempre al final de su bloque.
+## Preguntas propuestas por la gente
+
+Se guardan en Supabase, proyecto `xogos`, tabla `dqvs_propostas`. Para aprobar una:
+
+1. En Supabase abre `xogos` → **Table Editor** → `dqvs_propostas`.
+2. En la fila que te guste, cambia `aprobada` a **true**. Puedes corregir el texto ahí mismo.
+3. Saldrá en las partidas nuevas, en el idioma en que se escribió.
+
+Las preguntas de `datos.js` que empiezan por `+` solo salen del 15 de diciembre al 7 de enero.
 
 ## Archivos
 
 - `datos.js`: preguntas y textos en gallego, castellano, catalán y euskera. Una pregunta por línea.
 - `tele.js`: fases, puntos y reparto del tiempo.
 - `mobil.js`: pantallas del móvil y cámara.
-- `pintar.js`: herramienta de pintar.
+- `pintar.js`: herramienta de pintar y pegatinas.
+- `efectos.js`: espejos deformantes y filtros de la cámara.
+- `arte.js`: ficha de estilo (`ESTILO`), objetos de cada fase, la vecina y los papeles pintados.
 - `voz.js`: la presentadora y sus comentarios.
 - `rede.js`: conexión. Con `?local=1` funciona entre pestañas del mismo navegador, sin internet.
 - `proba.js`: jugadores de mentira.
