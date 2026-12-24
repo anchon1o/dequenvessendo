@@ -25,7 +25,9 @@ Si la pestaña de la tele se recarga por error, sale el botón **Recuperar a par
 
 La vecina comenta por escrito. Solo habla si hay voces grabadas o si el navegador tiene una voz de ese mismo idioma: nunca lee gallego con voz castellana.
 
-Para poner voces grabadas:
+En gallego ya está grabada entera (carpeta `voces/gl`), con la voz sintética **Celtia** del Proxecto Nós (licencia Apache 2.0), algo más aguda y rápida. Los mp3 los sirve Vercel: en Supabase no hay ningún audio. Los nombres de la gente no se oyen, solo se escriben.
+
+Para cambiar una frase o añadir otras (también en `es`, `ca` o `eu`):
 
 1. Abre `voces/guion-gl.txt`. Cada línea tiene el nombre del archivo y la frase que hay que grabar.
 2. Guarda cada grabación con ese nombre, en mp3, dentro de `voces/gl/`.

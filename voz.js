@@ -10,7 +10,7 @@ Sentádevos ben, que hoxe sae todo|Sentaos bien, que hoy sale todo|Seieu bé, qu
 A ver, vou coller unha cadeira, que isto quéroo ver|A ver, voy a coger una silla, que esto lo quiero ver|A veure, agafo una cadira, que això ho vull veure|Ea, aulki bat hartuko dut, hau ikusi nahi dut`),
 presa:bank(`
 Veña, que arrefría o caldo|Venga, que se enfría el caldo|Vinga, que es refreda el brou|Tira, salda hozten ari da
-Para hoxe, eh|Para hoy, ¿eh?|Per avui, eh|Gaurko, e?
+Vai ser para hoxe?|Para hoy, ¿eh?|Per avui, eh|Gaurko, e?
 Que non é un exame|Que no es un examen|Que no és un examen|Ez da azterketa bat
 Quedan uns segundos, non mo fagades repetir|Quedan unos segundos, no me lo hagáis repetir|Queden uns segons, no m'ho feu repetir|Segundo batzuk geratzen dira, ez niri errepikarazi`),
 una:bank(`
@@ -65,14 +65,18 @@ const VOZ={on:true,busy:false,n:0,
    for(const l of LINGUA[LG]){const c=v.filter(x=>x.lang.replace('_','-').toLowerCase().startsWith(l.toLowerCase()));
      if(c.length)return c.find(x=>/natural/i.test(x.name))||c.find(x=>/google|premium|enhanced|mejorad/i.test(x.name))||c[0]}return null},
  hai(){return this.pack().length>0||!!this.voice()},
+ // hai que chamala desde un clic: así o navegador deixa soar o audio despois
+ abrir(){if(this.ok)return;const e=this.el=this.el||new Audio;if(!e.paused)return;e.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';e.onended=e.onerror=null;this.ok=true;e.play().catch(()=>{})},
  stop(){this.n++;this.busy=false;if(this.a){this.a.pause();this.a=null}try{speechSynthesis.cancel()}catch(e){}},
  // key: nome do mp3; text: o que di a voz do navegador se non hai mp3
  say(key,text){this.stop();if(!this.on||!text)return;const n=this.n,end=()=>{if(n===this.n){this.busy=false;clearTimeout(this.g)}};
    clearTimeout(this.g);this.busy=true;this.g=setTimeout(end,12000);
-   if(this.pack().includes(key)){const a=this.a=new Audio(`voces/${IDIOMAS[LG]}/${key}.mp3`);a.onended=end;a.onerror=()=>{if(n===this.n)this.tts(text,end)};a.play().catch(()=>{if(n===this.n)this.tts(text,end)});return}
+   if(this.pack().includes(key)){const a=this.a=this.el||(this.el=new Audio);a.src=`voces/${IDIOMAS[LG]}/${key}.mp3`;a.onended=end;a.onerror=()=>{if(n===this.n)end()};a.play().catch(()=>end());return}
    this.tts(text,end)},
  tts(text,end){try{const v=this.voice();if(!v){end();return}const u=this.u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=1.05;u.pitch=1.05;u.onend=u.onerror=end;speechSynthesis.speak(u)}catch(e){end()}},
- // escolle unha frase sen repetir a anterior; con voz gravada, só as que non levan nome
+ // escolle unha frase sen repetir a anterior; se hai voz gravada, só as que teñen mp3 (o nome non se oe, escríbeo a tele)
  line(c,name){const L=FALA[c],pk=this.pack();let f=L.map((x,i)=>i).filter(i=>name||!L[i].t[LG].includes('{n}'));const g=f.filter(i=>pk.includes(c+'_'+i));if(g.length)f=g;
    this.l=this.l||{};if(f.length>1)f=f.filter(i=>i!==this.l[c]);const i=f[Math.random()*f.length|0];this.l[c]=i;return{key:c+'_'+i,text:L[i].t[LG].replace('{n}',()=>name||'')}}};
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+// se a tele se recarga no medio da partida, o primeiro toque ou tecla devolve o son
+for(const t of['pointerdown','keydown'])document.addEventListener(t,()=>{if(window.__tv&&!VOZ.busy)VOZ.abrir()});

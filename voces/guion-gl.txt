@@ -18,18 +18,24 @@ premio_lie.mp3	Maior troleiro ou troleira
 premio_art.mp3	Artista da mesa
 premio_star.mp3	En boca de todo o mundo
 premio_open.mp3	Un libro aberto
+entra_0.mp3	E ti de quen vés sendo?
+entra_1.mp3	Pasa, pasa, que hai sitio
+entra_2.mp3	Mira quen veu!
 entra_3.mp3	Outra boca máis para a cea
 inicio_0.mp3	Sentádevos ben, que hoxe sae todo
 inicio_1.mp3	A ver, vou coller unha cadeira, que isto quéroo ver
 presa_0.mp3	Veña, que arrefría o caldo
-presa_1.mp3	Para hoxe, eh
+presa_1.mp3	Vai ser para hoxe?
 presa_2.mp3	Que non é un exame
 presa_3.mp3	Quedan uns segundos, non mo fagades repetir
 una_0.mp3	Todos á unha. Algo saberedes
+una_1.mp3	Nin un voto de dúbida. Que pena me dá
 empate_0.mp3	Empate. Isto acaba en lea
 empate_1.mp3	Non vos poñedes de acordo nin nisto
 gana_0.mp3	Eu non dixen nada, eh, dixérono os teus
+gana_1.mp3	Eu xa o viña vendo
 gana_2.mp3	Algo faría
+gana_3.mp3	Deféndete!
 nadie_0.mp3	Ninguén acertou. E dicides que sodes amigos
 nadie_1.mp3	Hai que falar máis nesta casa
 todos_0.mp3	Acertáchelo todo o mundo. Non tes segredos
@@ -47,6 +53,7 @@ arte_2.mp3	Que alguén avise ao museo. Ou á policía
 arte_3.mp3	Hai que ter valor para asinar isto
 letra_0.mp3	Se é que escribides como falades
 letra_1.mp3	Coñecíaselle a letra
+rango_0.mp3	Que non se vos note a envexa
 rango_1.mp3	Os que van detrás, tranquilos, que alguén ten que ir
 final_0.mp3	Última fase, e vale dobre. Agora si
 fin_0.mp3	Xa sei todo o que quería saber. Mañá cóntoo na panadaría
