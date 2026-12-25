@@ -54,6 +54,21 @@ Quen gañaría unha pelexa contra un ganso?|¿Quién ganaría una pelea contra u
 +Quen se durmirá antes das uvas?|¿Quién se dormirá antes de las uvas?|Qui s'adormirà abans dels raïms?|Nor lokartuko da mahatsak baino lehen?
 +Quen envolve os regalos con máis cinta ca papel?|¿Quién envuelve los regalos con más celo que papel?|Qui embolica els regals amb més cinta que paper?|Nork biltzen ditu opariak paper baino zelo gehiagorekin?
 +Quen é capaz de comer o último polvorón sen auga?|¿Quién es capaz de comerse el último polvorón sin agua?|Qui és capaç de menjar-se l'últim polvoró sense aigua?|Nor da gai azken hautsopila urik gabe jateko?
+Quen le as instrucións antes de montar nada?|¿Quién lee las instrucciones antes de montar nada?|Qui llegeix les instruccions abans de muntar res?|Nork irakurtzen ditu argibideak ezer muntatu aurretik?
+Quen faría amizade cun ladrón mentres lle rouba?|¿Quién haría amistad con un ladrón mientras le roba?|Qui faria amistat amb un lladre mentre li roba?|Nork egingo luke lapur batekin adiskidetasuna lapurtzen dion bitartean?
+Quen ten un caixón cheo de cables de ninguén?|¿Quién tiene un cajón lleno de cables de nadie?|Qui té un calaix ple de cables de ningú?|Nork dauka inorenak ez diren kablez beteriko tiradera bat?
+Quen pediría o mesmo prato en todos os restaurantes do mundo?|¿Quién pediría el mismo plato en todos los restaurantes del mundo?|Qui demanaria el mateix plat a tots els restaurants del món?|Nork eskatuko luke plater bera munduko jatetxe guztietan?
+Quen saúda os cans antes ca os donos?|¿Quién saluda a los perros antes que a los dueños?|Qui saluda els gossos abans que els amos?|Nork agurtzen ditu txakurrak jabeak baino lehen?
+Quen acabaría cantando nun autobús cheo de descoñecidos?|¿Quién acabaría cantando en un autobús lleno de desconocidos?|Qui acabaria cantant en un autobús ple de desconeguts?|Nork amaituko luke abesten ezezagunez beteriko autobus batean?
+Quen colga un cadro torto e di que é o estilo?|¿Quién cuelga un cuadro torcido y dice que es el estilo?|Qui penja un quadre tort i diu que és l'estil?|Nork zintzilikatzen du koadro bat oker eta estiloa dela dio?
+Quen sería a mellor compaña para quedar atrapado nun ascensor?|¿Quién sería la mejor compañía para quedarse encerrado en un ascensor?|Qui seria la millor companyia per quedar-se tancat en un ascensor?|Nor litzateke lagunik onena igogailu batean harrapatuta geratzeko?
+Quen garda as sobras e nunca máis se sabe delas?|¿Quién guarda las sobras y nunca más se sabe de ellas?|Qui guarda les sobres i mai més se'n sap res?|Nork gordetzen ditu hondarrak eta ez da haien berririk gehiago izaten?
+Quen se faría pasar por guía nun museo e coaría?|¿Quién se haría pasar por guía en un museo y colaría?|Qui es faria passar per guia en un museu i colaria?|Nork egingo luke museo bateko gidarena eta inor ez litzateke konturatuko?
+*Quen empeza tres series á vez e non remata ningunha?|¿Quién empieza tres series a la vez y no termina ninguna?|Qui comença tres sèries alhora i no n'acaba cap?|Nork hasten ditu hiru telesail batera eta ez du bat ere amaitzen?
+*Quen manda audios de catro minutos?|¿Quién manda audios de cuatro minutos?|Qui envia àudios de quatre minuts?|Nork bidaltzen ditu lau minutuko audioak?
+*Quen propón o plan e logo non vai?|¿Quién propone el plan y luego no va?|Qui proposa el pla i després no hi va?|Nork proposatzen du plana eta gero ez da joaten?
+*A quen chamarías ás catro da mañá?|¿A quién llamarías a las cuatro de la mañana?|A qui trucaries a les quatre de la matinada?|Nori deituko zenioke goizeko lauretan?
+*Quen lembra o que dixeches hai cinco anos, coa data?|¿Quién recuerda lo que dijiste hace cinco años, con la fecha?|Qui recorda el que vas dir fa cinc anys, amb la data?|Nork gogoratzen du duela bost urte esan zenuena, data eta guzti?
 `),
 parella:bank(`
 Que dúas persoas atracarían un banco e escaparían?|¿Qué dos personas atracarían un banco y escaparían?|Quines dues persones atracarien un banc i s'escaparien?|Zein bi pertsonak lapurtuko lukete banku bat eta ihes egin?
@@ -74,6 +89,12 @@ Que dúas persoas se perderían nun centro comercial?|¿Qué dos personas se per
 Quen escribiría a medias unha telenovela?|¿Quiénes escribirían a medias una telenovela?|Qui escriuria a mitges una telenovel·la?|Zein bik idatziko lukete telenobela bat erdibana?
 *Que dúas persoas se entenden só cunha mirada?|¿Qué dos personas se entienden con solo una mirada?|Quines dues persones s'entenen només amb una mirada?|Zein bik ulertzen dute elkar begirada batekin?
 *Quen se botaría a culpa mutuamente ata o xuízo final?|¿Quiénes se echarían la culpa hasta el juicio final?|Qui es donaria la culpa fins al judici final?|Zein bik egotziko liokete errua elkarri azken judiziora arte?
+Que dúas persoas aguantarían unha semana nun faro?|¿Qué dos personas aguantarían una semana en un faro?|Quines dues persones aguantarien una setmana en un far?|Zein bi pertsonak iraungo lukete astebete itsasargi batean?
+Que dúas persoas cambiarían de vida por un mes?|¿Qué dos personas se cambiarían la vida por un mes?|Quines dues persones es canviarien la vida durant un mes?|Zein bi pertsonak trukatuko lukete bizitza hilabetez?
+Quen abriría unha academia de algo que non sabe facer?|¿Quiénes abrirían una academia de algo que no saben hacer?|Qui obriria una acadèmia d'una cosa que no sap fer?|Nortzuek irekiko lukete egiten ez dakiten zerbaiten akademia bat?
+Que dúas persoas resolverían un crime antes ca a policía?|¿Qué dos personas resolverían un crimen antes que la policía?|Quines dues persones resoldrien un crim abans que la policia?|Zein bi pertsonak argituko lukete krimen bat poliziak baino lehen?
+Que dúas persoas farían a mellor sobremesa de seis horas?|¿Qué dos personas harían la mejor sobremesa de seis horas?|Quines dues persones farien la millor sobretaula de sis hores?|Zein bi pertsonak egingo lukete sei orduko mahai-ondorik onena?
+*Que dúas persoas empezan falando do tempo e acaban arranxando o mundo?|¿Qué dos personas empiezan hablando del tiempo y acaban arreglando el mundo?|Quines dues persones comencen parlant del temps i acaben arreglant el món?|Zein bi pertsona hasten dira eguraldiaz hizketan eta mundua konpontzen amaitzen dute?
 `),
 dilema:bank(`
 Praia / Monte|Playa / Monte|Platja / Muntanya|Hondartza / Mendia
@@ -106,6 +127,17 @@ Coller o teléfono descoñecido / Deixalo soar|Coger el número desconocido / De
 *Un xefe amigo / Un amigo xefe|Un jefe amigo / Un amigo jefe|Un cap amic / Un amic cap|Lagun den nagusia / Nagusi den laguna
 +Papá Noel / Reis Magos|Papá Noel / Reyes Magos|Pare Noel / Reis Mags|Olentzero / Errege Magoak
 +Turrón brando / Turrón duro|Turrón blando / Turrón duro|Torró tou / Torró dur|Turroi biguna / Turroi gogorra
+Falar con todos os animais / Falar todas as linguas mortas|Hablar con todos los animales / Hablar todas las lenguas muertas|Parlar amb tots els animals / Parlar totes les llengües mortes|Animalia guztiekin hitz egin / Hizkuntza hil guztiak hitz egin
+Comer só doce / Comer só salgado|Comer solo dulce / Comer solo salado|Menjar només dolç / Menjar només salat|Gozoa bakarrik jan / Gazia bakarrik jan
+Vivir nun barco / Vivir nunha árbore|Vivir en un barco / Vivir en un árbol|Viure en un vaixell / Viure en un arbre|Itsasontzi batean bizi / Zuhaitz batean bizi
+Perder as chaves / Perder o móbil|Perder las llaves / Perder el móvil|Perdre les claus / Perdre el mòbil|Giltzak galdu / Mugikorra galdu
+Un verán sen mar / Un inverno sen manta|Un verano sin mar / Un invierno sin manta|Un estiu sense mar / Un hivern sense manta|Itsasorik gabeko uda / Mantarik gabeko negua
+Non volver fregar / Non volver tender a roupa|No volver a fregar / No volver a tender la ropa|No tornar a rentar plats / No tornar a estendre la roba|Berriro ontzirik ez garbitu / Berriro arroparik ez zabaldu
+Festa sorpresa / Que ninguén o lembre|Fiesta sorpresa / Que nadie se acuerde|Festa sorpresa / Que ningú se'n recordi|Ezusteko festa / Inork ez gogoratzea
+Ser o máis listo da sala / Ser o máis gracioso|Ser la persona más lista de la sala / Ser la más graciosa|Ser la persona més llesta de la sala / Ser la més graciosa|Gelako azkarrena izan / Gelako barregarriena izan
+Cear cun descoñecido / Cear só|Cenar con un desconocido / Cenar a solas|Sopar amb un desconegut / Sopar tot sol|Ezezagun batekin afaldu / Bakarrik afaldu
+*Confesar unha mentira vella / Levala á tumba|Confesar una mentira vieja / Llevársela a la tumba|Confessar una mentida vella / Endur-se-la a la tomba|Gezur zahar bat aitortu / Hilobira eraman
+*Que lle revisen o móbil / Que lle revisen a conta do banco|Que le revisen el móvil / Que le revisen la cuenta del banco|Que li mirin el mòbil / Que li mirin el compte del banc|Mugikorra begiratzea / Bankuko kontua begiratzea
 `),
 escala:bank(`
 Canta puntualidade ten?|¿Cuánta puntualidad tiene?|Quanta puntualitat té?|Zenbateko puntualtasuna du?
@@ -131,6 +163,14 @@ Que tal garda un segredo?|¿Qué tal guarda un secreto?|Com guarda un secret?|Ze
 *Canto finxe estar ocupado ou ocupada?|¿Cuánto finge estar liado o liada?|Quant fingeix que té feina?|Zenbat itxuratzen du lanpetuta dagoela?
 *Que tal acepta perder a este xogo?|¿Qué tal acepta perder a este juego?|Com accepta perdre en aquest joc?|Zer moduz hartzen du joko honetan galtzea?
 +Canto espírito de Nadal ten?|¿Cuánto espíritu navideño tiene?|Quant esperit nadalenc té?|Zenbateko Gabon-espiritua du?
+Canto se fía da súa intuición?|¿Cuánto se fía de su intuición?|Quant es refia de la seva intuïció?|Zenbat fidatzen da bere senaz?
+Que tal se orienta nunha cidade nova?|¿Qué tal se orienta en una ciudad nueva?|Com s'orienta en una ciutat nova?|Nola orientatzen da hiri berri batean?
+Canto lle custa pagar a conta sen mirala?|¿Cuánto le cuesta pagar la cuenta sin mirarla?|Quant li costa pagar el compte sense mirar-lo?|Zenbat kostatzen zaio kontua begiratu gabe ordaintzea?
+Canto drama fai cando ten catarro?|¿Cuánto drama hace cuando tiene catarro?|Quin drama fa quan té un refredat?|Zenbat drama egiten du katarroa duenean?
+Que tal improvisa unha desculpa?|¿Qué tal improvisa una excusa?|Com improvisa una excusa?|Nola inprobisatzen du aitzakia bat?
+Canto lle gusta que lle canten o aniversario?|¿Cuánto le gusta que le canten el cumpleaños?|Quant li agrada que li cantin l'aniversari?|Zenbat gustatzen zaio zorionak abestea?
+*Canto tarda en contestar as mensaxes incómodas?|¿Cuánto tarda en contestar los mensajes incómodos?|Quant triga a respondre els missatges incòmodes?|Zenbat berandutzen da mezu deserosoei erantzuten?
+*Canto lle molesta que lle toquen a comida?|¿Cuánto le molesta que le toquen la comida?|Quant li molesta que li toquin el menjar?|Zenbat gogaitzen du janaria ukitzeak?
 `),
 cantos:bank(`
 Chorei vendo unha película de debuxos|He llorado viendo una película de dibujos|He plorat veient una pel·lícula de dibuixos|Negar egin dut marrazki bizidunekin
@@ -160,6 +200,16 @@ Crucei de beirarrúa para non saudar|He cruzado de acera para no saludar|He canv
 *Busquei en internet a alguén desta sala|He buscado en internet a alguien de esta sala|He buscat a internet algú d'aquesta sala|Gela honetako norbait bilatu dut interneten
 *Fixen trampas neste xogo ou pensei en facelas|He hecho trampas en este juego o lo he pensado|He fet trampes en aquest joc o ho he pensat|Tranpa egin dut joko honetan edo pentsatu dut
 +Xa sei un regalo que me van facer|Ya sé un regalo que me van a hacer|Ja sé un regal que em faran|Badakit egingo didaten opari bat
+Falei cun electrodoméstico esta semana|He hablado con un electrodoméstico esta semana|He parlat amb un electrodomèstic aquesta setmana|Etxetresna elektriko batekin hitz egin dut aste honetan
+Teño unha camiseta de máis de dez anos que non penso tirar|Tengo una camiseta de más de diez años que no pienso tirar|Tinc una samarreta de més de deu anys que no penso llençar|Hamar urte baino gehiagoko kamiseta bat daukat eta ez dut botako
+Busquei os meus síntomas en internet e diagnostiqueime algo terrible|He buscado mis síntomas en internet y me he diagnosticado algo terrible|He buscat els meus símptomes a internet i m'he diagnosticat una cosa terrible|Nire sintomak interneten bilatu eta zerbait izugarria diagnostikatu diot nire buruari
+Empurrei unha porta que puña "tirar"|He empujado una puerta que ponía "tirar"|He empès una porta que deia "estireu"|"Tiratu" zioen ate bati bultza egin diot
+Chamei a alguén por outro nome e seguín coma se nada|He llamado a alguien por otro nombre y he seguido como si nada|He dit algú per un altre nom i he continuat com si res|Norbaiti beste izen batez deitu eta ezer gertatu ez balitz bezala jarraitu dut
+Merquei un libro só pola portada|He comprado un libro solo por la portada|He comprat un llibre només per la portada|Liburu bat azalagatik bakarrik erosi dut
+Teño máis de tres alarmas para erguerme|Tengo más de tres alarmas para levantarme|Tinc més de tres alarmes per llevar-me|Hiru alarma baino gehiago ditut jaikitzeko
+Coñecín a alguén desta sala hai menos dun ano|He conocido a alguien de esta sala hace menos de un año|He conegut algú d'aquesta sala fa menys d'un any|Gela honetako norbait duela urtebete baino gutxiago ezagutu dut
+*Fixen como que non vía unha chamada desta xente|He hecho como que no veía una llamada de esta gente|He fet com si no veiés una trucada d'aquesta gent|Jende honen dei bat ikusi ez banu bezala egin dut
+*Souben un segredo de alguén de aquí e non dixen nada|He sabido un secreto de alguien de aquí y no he dicho nada|He sabut un secret d'algú d'aquí i no he dit res|Hemengo norbaiten sekretu bat jakin dut eta ez dut ezer esan
 `),
 autor:bank(`
 Algo que nunca lle dirías a túa nai|Algo que nunca le dirías a tu madre|Una cosa que mai no diries a la teva mare|Zure amari inoiz esango ez zeniokeen zerbait
@@ -181,6 +231,13 @@ O que nunca falta na túa neveira|Lo que nunca falta en tu nevera|El que mai no 
 Unha cousa que fas mellor ca ninguén desta sala|Algo que haces mejor que nadie en esta sala|Una cosa que fas millor que ningú en aquesta sala|Gela honetan inork baino hobeto egiten duzun zerbait
 Que lle preguntarías ao teu can, ao teu gato ou á túa planta?|¿Qué le preguntarías a tu perro, a tu gato o a tu planta?|Què preguntaries al teu gos, al teu gat o a la teva planta?|Zer galdetuko zenioke zure txakurrari, katuari edo landareari?
 +O teu desexo para o ano novo, sen poñerte sentimental|Tu deseo para el año nuevo, sin ponerte sentimental|El teu desig per a l'any nou, sense posar-te sentimental|Urte berrirako zure nahia, sentimental jarri gabe
+Que farías cun día enteiro sen que ninguén te buscase?|¿Qué harías con un día entero sin que nadie te buscase?|Què faries amb un dia sencer sense que ningú et busqués?|Zer egingo zenuke egun osoan inor zure bila ibili gabe?
+Un cheiro que che lembra a túa infancia|Un olor que te recuerda a tu infancia|Una olor que et recorda la teva infantesa|Haurtzaroa gogorarazten dizun usain bat
+Algo que todo o mundo adora e ti non entendes|Algo que todo el mundo adora y tú no entiendes|Una cosa que tothom adora i tu no entens|Mundu guztiak maite duen eta zuk ulertzen ez duzun zerbait
+O mellor sitio do mundo para botar a sesta|El mejor sitio del mundo para echar la siesta|El millor lloc del món per fer la migdiada|Munduko tokirik onena siesta egiteko
+Se tiveses un bar, como se chamaría?|Si tuvieras un bar, ¿cómo se llamaría?|Si tinguessis un bar, com es diria?|Taberna bat bazenu, nola deituko litzateke?
+O que che diría o teu eu de dez anos se te vise hoxe|Lo que te diría tu yo de diez años si te viese hoy|El que et diria el teu jo de deu anys si et veiés avui|Zure hamar urteko niak esango lizukeena gaur ikusiko bazintu
+*O que mellor che cae desta xente|Lo que mejor te cae de esta gente|El que més t'agrada d'aquesta gent|Jende honetatik gehien gustatzen zaizuna
 `),
 trola:bank(`
 Unha comida que non soporta|Una comida que no soporta|Un menjar que no suporta|Jasaten ez duen janari bat
@@ -208,6 +265,13 @@ O que faría se lle quedase un día de vacacións eterno|Lo que haría en un dí
 *A maior vergoña que pasou en público|La mayor vergüenza que ha pasado en público|La vergonya més gran que ha passat en públic|Jendaurrean pasatu duen lotsarik handiena
 *Algo que rompeu e nunca confesou|Algo que rompió y nunca confesó|Una cosa que va trencar i mai no va confessar|Hautsi eta inoiz aitortu ez zuen zerbait
 +O peor regalo que lle fixeron|El peor regalo que le han hecho|El pitjor regal que li han fet|Egin dioten oparirik txarrena
+O primeiro concerto ao que foi|El primer concierto al que fue|El primer concert on va anar|Joan zen lehen kontzertua
+O que sempre leva no peto ou no bolso|Lo que siempre lleva en el bolsillo o en el bolso|El que sempre porta a la butxaca o a la bossa|Poltsikoan edo poltsan beti daramana
+A comida que mellor lle sae|La comida que mejor le sale|El menjar que li surt millor|Ondoen ateratzen zaion janaria
+O nome do seu primeiro peluche ou mascota|El nombre de su primer peluche o mascota|El nom del seu primer peluix o mascota|Bere lehen pelutxearen edo maskotaren izena
+Unha palabra que non sabe escribir á primeira|Una palabra que no sabe escribir a la primera|Una paraula que no sap escriure a la primera|Lehenengoan idazten ez dakien hitz bat
+A quen lle pediría un autógrafo|A quién le pediría un autógrafo|A qui demanaria un autògraf|Nori eskatuko liokeen autografoa
+*A última mentira piadosa que dixo|La última mentira piadosa que ha dicho|L'última mentida pietosa que ha dit|Esan duen azken gezur errukitsua
 `),
 titular:bank(`
 O titular do xornal de mañá sobre esta persoa|El titular del periódico de mañana sobre esta persona|El titular del diari de demà sobre aquesta persona|Biharko egunkariko titularra pertsona honi buruz
@@ -227,6 +291,12 @@ O aviso que debería vir con esta persoa|La advertencia con la que debería veni
 O seu contrasinal, se fose unha frase|Su contraseña, si fuera una frase|La seva contrasenya, si fos una frase|Bere pasahitza, esaldi bat balitz
 O que dirían del ou dela os seus veciños no telexornal|Lo que dirían sus vecinos en el telediario|El que en dirien els veïns al telenotícies|Bizilagunek albistegian esango luketena
 O título da canción que lle dedicarían|El título de la canción que le dedicarían|El títol de la cançó que li dedicarien|Eskainiko lioketen abestiaren izenburua
+A frase que diría ao ser detido por algo que si fixo|La frase que diría al detenerle por algo que sí hizo|La frase que diria quan el detinguessin per una cosa que sí que ha fet|Egin duen zerbaitengatik atxilotzean esango lukeen esaldia
+O nome científico da súa especie|El nombre científico de su especie|El nom científic de la seva espècie|Bere espeziearen izen zientifikoa
+O que pon na placa da praza que leva o seu nome|Lo que pone en la placa de la plaza que lleva su nombre|El que diu la placa de la plaça que porta el seu nom|Bere izena daraman plazako plakan jartzen duena
+O refrán que inventou sen querer|El refrán que inventó sin querer|El refrany que es va inventar sense voler|Nahi gabe asmatu zuen esaera zaharra
+O curso que daría na universidade|El curso que daría en la universidad|El curs que faria a la universitat|Unibertsitatean emango lukeen ikastaroa
+O que diría o seu can (ou a súa planta) se falase|Lo que diría su perro (o su planta) si hablase|El que diria el seu gos (o la seva planta) si parlés|Bere txakurrak (edo landareak) esango lukeena hitz egingo balu
 `),
 cara:bank(`
 A túa cara na foto do DNI|Tu cara en la foto del DNI|La teva cara a la foto del DNI|Zure aurpegia NANaren argazkian
@@ -249,6 +319,13 @@ Vilán que explica o seu plan|Villano que explica su plan|Dolent que explica el 
 Bebé que proba o limón por primeira vez|Bebé que prueba el limón por primera vez|Nadó que tasta la llimona per primer cop|Limoia lehen aldiz dastatzen duen haurtxoa
 Modelo de perfume que non sabe onde está|Modelo de perfume que no sabe dónde está|Model de perfum que no sap on és|Non dagoen ez dakien lurrin-modeloa
 +Recibes o quinto par de calcetíns|Recibes el quinto par de calcetines|Reps el cinquè parell de mitjons|Bosgarren galtzerdi parea jaso duzu
+O fotógrafo di "natural" e non che sae|El fotógrafo dice "natural" y no te sale|El fotògraf diu "natural" i no et surt|Argazkilariak "natural" dio eta ez zaizu ateratzen
+Acabas de ver o prezo|Acabas de ver el precio|Acabes de veure el preu|Prezioa ikusi berri duzu
+Pomba que atopou unha pataca frita|Paloma que ha encontrado una patata frita|Colom que ha trobat una patata fregida|Patata frijitu bat aurkitu duen usoa
+Cantan o teu aniversario e non sabes onde mirar|Te cantan el cumpleaños y no sabes dónde mirar|Et canten l'aniversari i no saps on mirar|Zorionak abesten dizute eta ez dakizu nora begiratu
+Heroína ou heroe da última escena|Heroína o héroe de la última escena|Heroïna o heroi de l'última escena|Azken eszenako heroia
+Píllante coa man na caixa das galletas|Te pillan con la mano en la caja de galletas|T'enxampen amb la mà a la capsa de galetes|Gaileta-kutxan eskua sartuta harrapatu zaituzte
+Alguén que acaba de perder o xuízo no tribunal|Alguien que acaba de perder el juicio en el tribunal|Algú que acaba de perdre el judici al tribunal|Epaiketa galdu berri duen abokatua
 `),
 pinta:bank(`
 Convérteo en vilán ou vilá de ópera|Conviértelo en villano o villana de ópera|Converteix-lo en dolent o dolenta d'òpera|Bihurtu operako gaizkile
@@ -268,6 +345,11 @@ Santo ou santa cos seus milagres|Santo o santa con sus milagros|Sant o santa amb
 Mestura de persoa e verdura|Mezcla de persona y verdura|Barreja de persona i verdura|Pertsona eta barazki nahasketa
 Selo de correos dun país inventado|Sello de correos de un país inventado|Segell de correus d'un país inventat|Asmatutako herrialde bateko posta-zigilua
 +Convérteo en adorno de Nadal|Conviértelo en adorno de Navidad|Converteix-lo en adorn de Nadal|Bihurtu Gabonetako apaingarri
+Figura dun retablo barroco|Figura de un retablo barroco|Figura d'un retaule barroc|Erretaula barroko bateko irudia
+Personaxe de debuxos dos anos 30|Personaje de dibujos de los años 30|Personatge de dibuixos dels anys 30|30eko hamarkadako marrazki bizidunetako pertsonaia
+O cromo máis buscado do álbum|El cromo más buscado del álbum|El cromo més buscat de l'àlbum|Albumeko kromorik bilatuena
+Alguén que volve dunha festa medieval|Alguien que vuelve de una fiesta medieval|Algú que torna d'una festa medieval|Erdi Aroko festa batetik datorren norbait
+Convérteo en postre|Conviértelo en postre|Converteix-lo en postres|Bihurtu postre
 `),
 relevo:bank(`
 Ponlle algo na cabeza|Ponle algo en la cabeza|Posa-li alguna cosa al cap|Jarri zerbait buruan
@@ -284,6 +366,75 @@ Pasa algo raro detrás. Debúxao|Pasa algo raro detrás. Dibújalo|Passa una cos
 Dálle un traballo novo|Dale un trabajo nuevo|Dona-li una feina nova|Eman lan berri bat
 Está chovendo algo que non é auga|Está lloviendo algo que no es agua|Plou una cosa que no és aigua|Ura ez den zerbait ari du
 Ponlle música á escena|Ponle música a la escena|Posa música a l'escena|Jarri musika eszenari
+Dálle un inimigo|Dale un enemigo|Dona-li un enemic|Eman etsai bat
+Ponlle un título a isto|Ponle un título a esto|Posa un títol a això|Jarri izenburu bat honi
+Que hai no sitio máis baleiro? Éncheo|¿Qué hay en el sitio más vacío? Llénalo|Què hi ha al lloc més buit? Omple'l|Zer dago tokirik hutsenean? Bete ezazu
+Está moi serio. Amáñao|Está muy serio. Arréglalo|Està molt seriós. Arregla-ho|Oso serio dago. Konpondu
+`),
+telepa:bank(`
+Algo que levas á praia|Algo que llevas a la playa|Una cosa que portes a la platja|Hondartzara eramaten duzun zerbait
+Unha froita|Una fruta|Una fruita|Fruta bat
+Algo que hai en todas as cociñas|Algo que hay en todas las cocinas|Una cosa que hi ha a totes les cuines|Sukalde guztietan dagoen zerbait
+Un animal que dá medo|Un animal que da miedo|Un animal que fa por|Beldurra ematen duen animalia bat
+Unha cidade para perderse|Una ciudad para perderse|Una ciutat per perdre-s'hi|Galtzeko hiri bat
+Algo que se perde sempre|Algo que se pierde siempre|Una cosa que es perd sempre|Beti galtzen den zerbait
+Un instrumento de música|Un instrumento de música|Un instrument de música|Musika-tresna bat
+O primeiro que fas ao erguerte|Lo primero que haces al levantarte|El primer que fas en llevar-te|Jaikitzean egiten duzun lehen gauza
+Unha cor|Un color|Un color|Kolore bat
+Algo que cheira ben|Algo que huele bien|Una cosa que fa bona olor|Usain ona duen zerbait
+Un oficio perigoso|Un oficio peligroso|Un ofici perillós|Lanbide arriskutsu bat
+Un personaxe de conto|Un personaje de cuento|Un personatge de conte|Ipuin bateko pertsonaia bat
+Algo que se come coas mans|Algo que se come con las manos|Una cosa que es menja amb les mans|Eskuekin jaten den zerbait
+Unha palabra que rima con amor|Una palabra que rima con amor|Una paraula que rima amb amor|"Maitasun" hitzarekin errimatzen duen hitz bat
+Algo que levarías a unha illa deserta|Algo que llevarías a una isla desierta|Una cosa que t'enduries a una illa deserta|Uharte huts batera eramango zenukeen zerbait
+Un sabor de xeado|Un sabor de helado|Un gust de gelat|Izozki-zapore bat
+Algo que fai ruído pola noite|Algo que hace ruido por la noche|Una cosa que fa soroll a la nit|Gauez zarata egiten duen zerbait
+O peor día da semana|El peor día de la semana|El pitjor dia de la setmana|Asteko egunik txarrena
+Unha persoa desta sala|Una persona de esta sala|Una persona d'aquesta sala|Gela honetako pertsona bat
+Unha palabra que defina esta mesa|Una palabra que defina esta mesa|Una paraula que defineixi aquesta taula|Mahai hau definitzen duen hitz bat
+Algo que sempre falta nunha festa|Algo que siempre falta en una fiesta|Una cosa que sempre falta en una festa|Festa batean beti falta den zerbait
+Un número do 1 ao 10|Un número del 1 al 10|Un número de l'1 al 10|1etik 10erako zenbaki bat
+*O tema do que sempre acabamos falando|El tema del que siempre acabamos hablando|El tema del qual sempre acabem parlant|Beti hizpide izaten dugun gaia
+*O que diría esta xente se chego tarde|Lo que diría esta gente si llego tarde|El que diria aquesta gent si faig tard|Jende honek esango lukeena berandu iritsiz gero
++Algo que nunca falta na mesa de Nadal|Algo que nunca falta en la mesa de Navidad|Una cosa que mai no falta a la taula de Nadal|Gabonetako mahaian inoiz falta ez den zerbait
+`),
+tieu:bank(`
+Quen dos dous aguantaría máis sen móbil?|¿Quién de los dos aguantaría más sin móvil?|Qui dels dos aguantaria més sense mòbil?|Bietatik nork iraungo luke gehiago mugikorrik gabe?
+Quen dos dous cociña mellor?|¿Quién de los dos cocina mejor?|Qui dels dos cuina millor?|Bietatik nork kozinatzen du hobeto?
+Quen dos dous choraría antes nunha película?|¿Quién de los dos lloraría antes en una película?|Qui dels dos ploraria abans en una pel·lícula?|Bietatik nork egingo luke negar lehenago film batean?
+Quen dos dous falaría máis nun ascensor?|¿Quién de los dos hablaría más en un ascensor?|Qui dels dos parlaria més en un ascensor?|Bietatik nork hitz egingo luke gehiago igogailu batean?
+Quen dos dous sobreviviría a unha noite no monte?|¿Quién de los dos sobreviviría a una noche en el monte?|Qui dels dos sobreviuria a una nit a la muntanya?|Bietatik nork biziraungo luke gau batez mendian?
+Quen dos dous pediría a segunda sobremesa?|¿Quién de los dos pediría el segundo postre?|Qui dels dos demanaria les segones postres?|Bietatik nork eskatuko luke bigarren postrea?
+Quen dos dous baila con máis perigo?|¿Quién de los dos baila con más peligro?|Qui dels dos balla amb més perill?|Bietatik nork dantzatzen du arriskutsuago?
+Quen dos dous aforraría se lle tocase a lotería?|¿Quién de los dos ahorraría si le tocase la lotería?|Qui dels dos estalviaria si li toqués la loteria?|Bietatik nork aurreztuko luke loteria egokituz gero?
+Quen dos dous chegaría antes a unha cita?|¿Quién de los dos llegaría antes a una cita?|Qui dels dos arribaria abans a una cita?|Bietatik nor iritsiko litzateke lehenago hitzordu batera?
+Quen dos dous sería mellor detective?|¿Quién de los dos sería mejor detective?|Qui dels dos seria millor detectiu?|Bietatik nor litzateke detektibe hobea?
+Quen dos dous se perdería antes?|¿Quién de los dos se perdería antes?|Qui dels dos es perdria abans?|Bietatik nor galduko litzateke lehenago?
+Quen dos dous mandaría nunha illa deserta?|¿Quién de los dos mandaría en una isla desierta?|Qui dels dos manaria en una illa deserta?|Bietatik nork aginduko luke uharte huts batean?
+Quen dos dous gaña unha discusión aínda sen ter razón?|¿Quién de los dos gana una discusión aun sin tener razón?|Qui dels dos guanya una discussió encara que no tingui raó?|Bietatik nork irabazten du eztabaida arrazoirik izan gabe ere?
+Quen dos dous ten a casa máis ordenada?|¿Quién de los dos tiene la casa más ordenada?|Qui dels dos té la casa més endreçada?|Bietatik nork du etxea txukunen?
+Quen dos dous se atrevería cun salto en paracaídas?|¿Quién de los dos se atrevería con un salto en paracaídas?|Qui dels dos s'atreviria amb un salt en paracaigudes?|Bietatik nor ausartuko litzateke jauzi egitera paraxutean?
+*Quen dos dous pide perdón primeiro?|¿Quién de los dos pide perdón primero?|Qui dels dos demana perdó primer?|Bietatik nork eskatzen du barkamena lehenengo?
+*Quen dos dous garda peor un segredo?|¿Quién de los dos guarda peor un secreto?|Qui dels dos guarda pitjor un secret?|Bietatik nork gordetzen du okerrago sekretu bat?
+*Quen dos dous sabe máis cousas do outro?|¿Quién de los dos sabe más cosas del otro?|Qui dels dos sap més coses de l'altre?|Bietatik nork daki gauza gehiago besteaz?
+*Quen dos dous marchou antes da última festa?|¿Quién de los dos se fue antes de la última fiesta?|Qui dels dos va marxar abans de l'última festa?|Bietatik nor joan zen lehenago azken festatik?
++Quen dos dous come máis turrón?|¿Quién de los dos come más turrón?|Qui dels dos menja més torrons?|Bietatik nork jaten du turroi gehiago?
+`),
+carrete:bank(`
+A última foto dun prato de comida|La última foto de un plato de comida|L'última foto d'un plat de menjar|Janari-plater baten azken argazkia
+Unha foto que non saberías explicar|Una foto que no sabrías explicar|Una foto que no sabries explicar|Azaltzen jakingo ez zenukeen argazki bat
+A foto máis bonita que fixeches este ano|La foto más bonita que has hecho este año|La foto més bonica que has fet aquest any|Aurten egin duzun argazkirik politena
+Unha foto borrosa que non quixeches borrar|Una foto borrosa que no quisiste borrar|Una foto borrosa que no vas voler esborrar|Ezabatu nahi izan ez zenuen argazki lauso bat
+Un animal que coñeces|Un animal que conoces|Un animal que coneixes|Ezagutzen duzun animalia bat
+Un sitio ao que volverías mañá|Un sitio al que volverías mañana|Un lloc on tornaries demà|Bihar bertan itzuliko zinatekeen toki bat
+Algo que fotografaches para non esquecelo|Algo que fotografiaste para no olvidarlo|Una cosa que vas fotografiar per no oblidar-la|Ez ahazteko atera zenuen argazki bat
+Un ceo|Un cielo|Un cel|Zeru bat
+A captura de pantalla máis rara que tes (e que se poida ver)|La captura de pantalla más rara que tienes (y que se pueda ver)|La captura de pantalla més estranya que tens (i que es pugui veure)|Duzun pantaila-argazkirik arraroena (eta erakutsi daitekeena)
+Unha foto na que non se vexa ningunha persoa, pero fale de ti|Una foto en la que no salga nadie, pero hable de ti|Una foto on no surti ningú, però que parli de tu|Inor agertzen ez den baina zutaz hitz egiten duen argazki bat
+Algo vello que segue contigo|Algo viejo que sigue contigo|Una cosa vella que encara tens|Oraindik zurekin duzun zerbait zahar
+A túa casa desde o recuncho que ninguén ve|Tu casa desde el rincón que nadie ve|Casa teva des del racó que ningú no veu|Zure etxea inork ikusten ez duen txokotik
+*Unha foto con alguén desta sala|Una foto con alguien de esta sala|Una foto amb algú d'aquesta sala|Gela honetako norbaitekin duzun argazki bat
++A mesa máis chea destas festas|La mesa más llena de estas fiestas|La taula més plena d'aquestes festes|Jai hauetako mahairik beteena
 `)};
 
 /* Interface: [gl, es, ca, eu] */
@@ -349,6 +500,19 @@ yourself:['Vai de ti: puntúate','Va de ti: puntúate','Va de tu: puntua\'t','Zu
 yes:['Si, eu tamén','Sí, yo también','Sí, jo també','Bai, nik ere bai'],no:['Non','No','No','Ez'],
 howmany:['Cantos diredes que si?','¿Cuántos diréis que sí?','Quants direu que sí?','Zenbatek esango duzue baietz?'],
 secret:['É anónimo: só sae o total','Es anónimo: solo sale el total','És anònim: només surt el total','Anonimoa da: guztira baino ez da agertzen'],
+guess2:['Que dirán {a} e {b}?','¿Qué dirán {a} y {b}?','Què diran {a} i {b}?','Zer esango dute {a} eta {b}(e)k?'],
+youtwo:['Vai de vós: a ver se coincidides','Va de vosotros: a ver si coincidís','Va de vosaltres: a veure si coincidiu','Zuei buruz da: ea bat zatozten'],
+noagree:['Non coinciden','No coinciden','No coincideixen','Ez datoz bat'],
+saysT:['di: {n}','dice: {n}','diu: {n}','dio: {n}'],
+telN:['Escribe o que cres que escribirán os demais','Escribe lo que crees que escribirán los demás','Escriu el que creus que escriuran els altres','Idatzi besteek idatziko dutena'],
+pickf:['Escoller foto','Elegir foto','Triar foto','Aukeratu argazkia'],
+otherf:['Outra','Otra','Una altra','Beste bat'],
+pass:['Paso','Paso','Passo','Pasatzen naiz'],
+galH:['Sae na tele. Non se garda en internet.','Sale en la tele. No se guarda en internet.','Surt a la tele. No es desa a internet.','Telebistan agertuko da. Ez da interneten gordetzen.'],
+whoseP:['De quen é esta foto?','¿De quién es esta foto?','De qui és aquesta foto?','Norena da argazki hau?'],
+learn:['O que aprendemos hoxe','Lo que hemos aprendido hoy','El que hem après avui','Gaur ikasi duguna'],
+table:['Segundo a mesa','Según la mesa','Segons la taula','Mahaiaren arabera'],
+of10:['{n} de 10','{n} de 10','{n} de 10','10etik {n}'],
 best:['Cal é a mellor?','¿Cuál es la mejor?','Quina és la millor?','Zein da onena?'],
 two:['Escolle dúas persoas','Elige dos personas','Tria dues persones','Aukeratu bi pertsona'],
 over:['Pinta enriba do que hai','Pinta encima de lo que hay','Pinta a sobre del que hi ha','Margotu dagoenaren gainean'],
@@ -412,5 +576,8 @@ titular:{n:['Dío ti','Dilo tú','Digues-ho tu','Esan zuk'],h:['Escribe a túa v
 cara:{n:['Pon esta cara','Pon esta cara','Fes aquesta cara','Jarri aurpegi hau'],h:['Todo o mundo á cámara. A tele estávos vendo.','Todo el mundo a cámara. La tele os está viendo.','Tothom a càmera. La tele us està veient.','Denok kamerara. Telebista zuei begira dago.'],bg:'#C22B6B',w:'#DA4F89'},
 pinta:{n:['Retócamo','Retócamelo','Retoca-me\'l','Ukitu bat'],h:['Tócache a foto doutra persoa. Fai o que poidas.','Te toca la foto de otra persona. Haz lo que puedas.','Et toca la foto d\'una altra persona. Fes el que puguis.','Beste baten argazkia tokatu zaizu. Egin ahal duzuna.'],bg:'#0F7A4F',w:'#22966A'},
 relevo:{n:['Pinta enriba','Pinta encima','Pinta a sobre','Margotu gainean'],h:['A foto vai pasando de man en man. A tele vai vendo.','La foto va pasando de mano en mano. La tele va mirando.','La foto passa de mà en mà. La tele ho va mirant.','Argazkia eskuz esku doa. Telebista begira.'],bg:'#A8330F',w:'#C5502B'},
-cadaver:{n:['Cadáver exquisito','Cadáver exquisito','Cadàver exquisit','Hilotz bikaina'],h:['Cabeza, corpo e pernas, cada parte dunha man.','Cabeza, cuerpo y piernas, cada parte de una mano.','Cap, cos i cames, cada part d\'una mà.','Burua, gorputza eta hankak, bakoitza esku batekoa.'],bg:'#3A2A78',w:'#54409C'}
+cadaver:{n:['Cadáver exquisito','Cadáver exquisito','Cadàver exquisit','Hilotz bikaina'],h:['Cabeza, corpo e pernas, cada parte dunha man.','Cabeza, cuerpo y piernas, cada parte de una mano.','Cap, cos i cames, cada part d\'una mà.','Burua, gorputza eta hankak, bakoitza esku batekoa.'],bg:'#3A2A78',w:'#54409C'},
+telepa:{n:['Telepatía','Telepatía','Telepatia','Telepatia'],h:['Escribide todos a mesma palabra, sen falar. Canta máis xente coincida, máis puntos.','Escribid todos la misma palabra, sin hablar. Cuanta más gente coincida, más puntos.','Escriviu tots la mateixa paraula, sense parlar. Com més gent coincideixi, més punts.','Idatzi denok hitz bera, hitz egin gabe. Zenbat eta jende gehiago bat etorri, orduan eta puntu gehiago.'],bg:'#5A2A86',w:'#7B45AD'},
+tieu:{n:['Ti ou eu','Tú o yo','Tu o jo','Zu ala ni'],h:['Dúas persoas contestan por separado. Coincidirán?','Dos personas contestan por separado. ¿Coincidirán?','Dues persones responen per separat. Coincidiran?','Bi pertsonak nork bere aldetik erantzuten dute. Bat etorriko dira?'],bg:'#8A3B12',w:'#B4561F'},
+carrete:{n:['Do meu carrete','De mi carrete','Del meu carret','Nire argazkietatik'],h:['Busca unha foto no teu móbil. Despois adiviñamos de quen é.','Busca una foto en tu móvil. Después adivinamos de quién es.','Busca una foto al teu mòbil. Després endevinem de qui és.','Bilatu argazki bat zure mugikorrean. Gero norena den asmatuko dugu.'],bg:'#1C6B4A',w:'#2F8C65'}
 };

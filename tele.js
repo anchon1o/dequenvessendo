@@ -8,14 +8,14 @@ const ancho=(n,max,one)=>{if(one)return`style="--fw:${Math.min(max,54/n-1.1).toF
 // ancho máximo para que n imaxes caiban á vez nun oco de A x H: proba con 1, 2 e 3 filas e queda coa máis grande
 const grella=(n,ar=1,H=20,ex=1.9,A=53)=>{let b=[0,1];for(let r=1;r<=3;r++){const c=Math.ceil(n/r),w=Math.min((A-(c-1)*1.1)/c,((H-(r-1)*.9)/r-.9-ex)*ar+1.24);if(w>b[0])b=[w,c]}return`style="--fw:${b[0].toFixed(2)}em;--mw:${(b[1]*(b[0]+1.1)+.3).toFixed(1)}em"`};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
-const NEED={foto:['cara','pinta','relevo'],pint:['pinta','relevo','cadaver'],text:['trola','titular','autor']};
-const DUR={quen:n=>32,parella:n=>36,dilema:n=>33,escala:n=>33,cantos:n=>38,trola:n=>92,titular:n=>80+n,autor:n=>62+28*Math.min(3,n-1),cara:n=>78+n*2.4,pinta:n=>153+n*2.4,relevo:n=>203+n*4.4,cadaver:n=>235+n*7};
+const NEED={foto:['cara','pinta','relevo','carrete'],pint:['pinta','relevo','cadaver'],text:['trola','titular','autor','telepa']};
+const DUR={telepa:n=>43,tieu:n=>34,carrete:n=>62+27*Math.min(4,n),quen:n=>32,parella:n=>36,dilema:n=>33,escala:n=>33,cantos:n=>38,trola:n=>92,titular:n=>80+n,autor:n=>62+28*Math.min(3,n-1),cara:n=>78+n*2.4,pinta:n=>153+n*2.4,relevo:n=>203+n*4.4,cadaver:n=>235+n*7};
 const SUBJ=['dilema','escala','trola'];
 
 // Reparte as fases segundo tempo, xente e opcións; cada persoa é protagonista as mesmas veces
 function planear(cfg,n){
   let ok=Object.keys(FASES).filter(k=>!(NEED.foto.includes(k)&&!cfg.foto)&&!(NEED.pint.includes(k)&&!cfg.pint)&&!(NEED.text.includes(k)&&!cfg.text)&&!(k==='parella'&&n<4));
-  const final=['pinta','cadaver','quen'].find(k=>ok.includes(k)),heavy=['cara','pinta','relevo','cadaver'],size={quen:3,parella:2,dilema:3,escala:3,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
+  const final=['pinta','cadaver','quen'].find(k=>ok.includes(k)),heavy=['cara','pinta','relevo','cadaver','carrete'],size={telepa:2,tieu:3,carrete:1,quen:3,parella:2,dilema:3,escala:3,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
   const T=cfg.min*60-100,over=k=>14+(heavy.includes(k)?0:4);
   let bag=[],pl=[{k:'cantos',n:2}],t=DUR.cantos(n)*2+over('cantos')+DUR[final](n)*(final==='quen'?3:1)+over(final);
   const slots=()=>pl.reduce((a,b)=>a+(SUBJ.includes(b.k)?b.n:0),0),falta=()=>(n-slots()%n)%n;
@@ -99,6 +99,8 @@ class Tele{
   add(id,n,j){const p=this.p(id);if(!p||!n)return;n=Math.round(n*(j?2:1)*(this.dbl?2:1));p.s+=n;p.g=(p.g||0)+n;if(j)p.gj=true}
   cero(){this.P.forEach(p=>{p.g=0;p.gj=false})}
   count(id,k,n=1){(this.stat[k]=this.stat[k]||{})[id]=(this.stat[k][id]||0)+n}
+  // o que se vai sabendo de cadaquén; sae ao final. w: canto conta (o máis persoal, primeiro)
+  sei(id,q,a,w=1){(this.sab=this.sab||{})[id]=[...(this.sab[id]||[]),{q,a,w:w+Math.random()*.9}]}
   q(k){const all=BANCO[k],u=this.used[k]=this.used[k]||[],ok=i=>(!all[i].c||this.cfg.mode==='pals')&&(!all[i].nd||NADAL)&&!!all[i].t[LG];
     if(k==='quen'&&this.own.length&&Math.random()<.7)return (this.lq={k:'x'},this.own.splice(Math.random()*this.own.length|0,1)[0]);
     let f=all.map((_,i)=>i).filter(i=>ok(i)&&!u.includes(i));const nd=f.filter(i=>all[i].nd);if(nd.length&&Math.random()<.35)f=nd;if(!f.length){this.used[k]=[];f=all.map((_,i)=>i).filter(ok)}
@@ -109,9 +111,9 @@ class Tele{
     // nunca corta a frase anterior: agarda a que remate (se entra moita xente de golpe, só saúda á última)
     if(VOZ.busy||Date.now()-(this.lc||0)<1800){this.ct=setTimeout(f,120);return}
     this.cola=false;this.lc=Date.now();const l=VOZ.line(c,name);VOZ.say(l.key,l.text);this.syp.textContent=l.text;this.sy.className='say on';clearTimeout(this.ch);this.ch=setTimeout(()=>this.sy.className='say',5500)};this.ct=setTimeout(f,ms)}
-  snap(pl,i){const o={t:Date.now(),code:this.code,lg:LG,cfg:this.cfg,pl,i,stat:this.stat,own:this.own,P:this.P.map(({id,n,c,face,fc,s,j,e,sub,r})=>({id,n,c,face,fc,s,j,e,sub,r}))};
+  snap(pl,i){const o={t:Date.now(),code:this.code,lg:LG,cfg:this.cfg,pl,i,stat:this.stat,sab:this.sab,own:this.own,P:this.P.map(({id,n,c,face,fc,s,j,e,sub,r})=>({id,n,c,face,fc,s,j,e,sub,r}))};
     if(this.demo)return;try{sessionStorage.setItem('dqvs-partida',JSON.stringify({...o,album:this.album}))}catch(e){try{sessionStorage.setItem('dqvs-partida',JSON.stringify(o))}catch(e){}}}
-  async resume(o){this.cfg=o.cfg;this.stat=o.stat;this.own=o.own||[];this.album=o.album||[];this.P=o.P.map(p=>({...p,on:false,seen:0,d:0}));this.ph='play';this.scr={k:Date.now()%1e6*100,kind:'look'};this.vz();this.bg();this.corner();this.foot();this.push();
+  async resume(o){this.cfg=o.cfg;this.stat=o.stat;this.sab=o.sab||{};this.own=o.own||[];this.album=o.album||[];this.P=o.P.map(p=>({...p,on:false,seen:0,d:0}));this.ph='play';this.scr={k:Date.now()%1e6*100,kind:'look'};this.vz();this.bg();this.corner();this.foot();this.push();
     this.show(`<div class="intro"><h1>${tx('lost')}</h1></div>`);for(let i=0;i<60&&this.on().length<this.P.length;i++)await new Promise(r=>setTimeout(r,250));if(!this.dead)this.play(o)}
   subject(){const o=mix(this.on()).sort((a,b)=>a.sub-b.sub);const p=o[0];p.sub++;return p}
   bg(k){this.cur=FASES[k]?k:'';const p=papel(FASES[k]?k:'');for(const[a,b]of[['--bg',p.cor],['--so',p.sombra],['--pap',p.url],['--pr',p.r]])this.tv.style.setProperty(a,b)}
@@ -136,7 +138,7 @@ class Tele{
     j.forEach(x=>{const t=['','','',''],i=IDIOMAS.indexOf(x.lingua);if(i<0||!BANCO[x.fase]||x.fase==='dilema'&&x.texto.split(' / ').length!==2)return;t[i]=x.texto;BANCO[x.fase].push({t,pub:1})})}catch(e){}}
   async play(o){let pl,i0=0;
     this.ph='play';this.toEnd=false;this.dbl=false;this.vz();
-    if(o){pl=o.pl;i0=o.i}else{this.album=[];this.stat={};this.P=this.P.filter(p=>p.on);this.P.forEach(p=>{p.s=0;p.j=3;p.e=1;p.sub=0;p.d=0});pl=this.plan().pl;this._pk=0;
+    if(o){pl=o.pl;i0=o.i}else{this.album=[];this.stat={};this.sab={};this.P=this.P.filter(p=>p.on);this.P.forEach(p=>{p.s=0;p.j=3;p.e=1;p.sub=0;p.d=0});pl=this.plan().pl;this._pk=0;
       this.bg();this.foot();this.corner();this.scr={k:this.scr.k+1,kind:'look'};this.push();this.show(`<div class="wallp" ${ancho(this.P.length,11)}>${this.P.map(p=>this.photo(p.id)).join('')}</div>`);this.com('inicio','',100);await this.wait(4200)}
     for(let n=i0;n<pl.length;n++){const b=pl[n];if(this.dead)return;if(this.toEnd||this.on().length<2)break;this.snap(pl,n);
       this.dbl=!!b.last;await this.intro(b.k,b.last);
@@ -159,7 +161,7 @@ class Tele{
     const a=await this.ask({f:'quen',kind:'pick',q,joker:1},22),t=this.tally(a),mx=Math.max(0,...Object.values(t).map(x=>x.length));if(!mx)return this.none();
     const w=Object.keys(t).filter(k=>t[k].length===mx);
     this.show(this.title(q)+`<div class="wallp rev" ${ancho(this.rv(on,t).length,9.4)}>${this.rv(on,t).map(p=>this.photo(p.id,{cls:w.includes(p.id)?'win':t[p.id]?'':'dim',x:`<div class="vs">${(t[p.id]||[]).map(i=>this.chip(i,a[i].j)).join('')}</div>`})).join('')}</div>`);this.sfx('rev');
-    w.forEach(k=>{t[k].forEach(i=>{this.add(i,100,a[i].j);this.count(i,'know')});this.count(k,'star')});const N=Object.keys(a).length;this.com(w.length>1?'empate':t[w[0]].length===N&&N>2?'una':'gana',this.p(w[0])?.n);await this.wait(6500)}
+    if(w.length===1)this.sei(w[0],tx('table'),q,1);w.forEach(k=>{t[k].forEach(i=>{this.add(i,100,a[i].j);this.count(i,'know')});this.count(k,'star')});const N=Object.keys(a).length;this.com(w.length>1?'empate':t[w[0]].length===N&&N>2?'una':'gana',this.p(w[0])?.n);await this.wait(6500)}
   async f_parella(){const q=this.L(this.q('parella')),on=this.on();
     this.show(this.title(q,tx('two'))+`<div class="wallp" ${ancho(on.length,9.4)}>${on.map(p=>this.photo(p.id)).join('')}</div>`);
     const a=await this.ask({f:'parella',kind:'pair',q,note:tx('two'),joker:1},26),t=this.tally(a,v=>v);if(!Object.keys(t).length)return this.none();
@@ -170,13 +172,13 @@ class Tele{
   async f_dilema(){const p=this.subject(),o=this.L(this.q('dilema')).split(' / ');
     this.show(`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><p class="ab">${tx('guess',{n:esc(p.n)})}</p><div class="ops">${o.map(x=>`<div class="op">${esc(x)}</div>`).join('')}</div></div></div>`);
     const a=await this.ask({f:'dilema',kind:'opts',q:'',say:(VOZ.pack().length?'':tx('guess',{n:p.n})+' ')+o.join(', '+['ou','o','o','edo'][LG]+' ')+'?',opts:o,who:p.id,note:tx('guess',{n:p.n}),me:tx('youpick'),joker:1},22);if(!a[p.id])return this.none();
-    const v=a[p.id].v,t=this.tally(a);let ok=0;for(const i in a)if(i!==p.id&&a[i].v===v){ok++;this.add(i,100,a[i].j);this.count(i,'know')}this.add(p.id,ok*40);this.count(p.id,'open',ok);
+    const v=a[p.id].v,t=this.tally(a);let ok=0;this.sei(p.id,o.join(' / '),o[v],2);for(const i in a)if(i!==p.id&&a[i].v===v){ok++;this.add(i,100,a[i].j);this.count(i,'know')}this.add(p.id,ok*40);this.count(p.id,'open',ok);
     this.show(`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><p class="ab">${tx('about',{n:esc(p.n)})}</p><div class="ops">${o.map((x,i)=>`<div class="op ${i===v?'win':'dim'}">${esc(x)}<div class="vs">${(t[i]||[]).filter(z=>z!==p.id).map(z=>this.chip(z,a[z].j)).join('')}</div></div>`).join('')}</div></div></div>`);this.sfx('rev');this.acerto(ok,Object.keys(a).length-1);await this.wait(6500)}
   acerto(ok,n){if(n>0&&ok===n)this.com('todos');else if(!ok)this.com('nadie')}
   async f_escala(){const p=this.subject(),q=this.L(this.q('escala'));
     this.show(this.who(p,q)+this.rule());
     const a=await this.ask({f:'escala',kind:'scale',q,who:p.id,note:tx('about',{n:p.n}),me:tx('yourself'),joker:1},22);if(!a[p.id])return this.none();
-    const v=a[p.id].v;for(const i in a)if(i!==p.id){const d=Math.abs(a[i].v-v);this.add(i,[120,50][d]||0,a[i].j);if(d<2){this.count(i,'know');this.count(p.id,'open')}if(!d)this.add(p.id,30)}
+    const v=a[p.id].v;this.sei(p.id,q,tx('of10',{n:v}),2);for(const i in a)if(i!==p.id){const d=Math.abs(a[i].v-v);this.add(i,[120,50][d]||0,a[i].j);if(d<2){this.count(i,'know');this.count(p.id,'open')}if(!d)this.add(p.id,30)}
     this.show(this.who(p,q)+this.rule(v,this.tally(a),a,p.id));this.sfx('rev');this.acerto(Object.keys(a).filter(i=>i!==p.id&&a[i].v===v).length,Object.keys(a).length-1);await this.wait(6500)}
   rule(v,t,a,me){return`<div class="rl">${[...Array(11)].map((_,i)=>`<div class="${v===i?'win':v!=null&&Math.abs(v-i)===1?'cer':''}"><b>${i}</b>${v==null?'':`<small>${v===i?'+120':Math.abs(v-i)===1?'+50':''}</small>`}<div class="vs">${((t||{})[i]||[]).filter(z=>z!==me).map(z=>this.chip(z,a[z].j)).join('')}</div></div>`).join('')}</div>`}
   async f_cantos(){const q=this.L(this.q('cantos'));this.show(obx('cantos','mid')+this.title(q,tx('secret')));
@@ -185,7 +187,7 @@ class Tele{
     this.show(this.title(q)+`<div class="cnt">${ids.map((_,i)=>`<i style="--d:${i*.25}s" class="${i<n?'y':''}"></i>`).join('')}</div><p class="big3" style="--d:${ids.length*.25}s">${tx('real',{n})}</p><div class="vs c late" style="--d:${ids.length*.25+.5}s">${ids.filter(i=>a[i].v.n===n).map(i=>this.chip(i,a[i].j)).join('')}</div>`);this.sfx('rev');this.com('conta','',ids.length*250+900);await this.wait(6500+ids.length*250)}
   async f_trola(){const p=this.subject(),q=this.L(this.q('trola'));this.show(this.who(p,q));
     const a=await this.ask({f:'trola',kind:'text',q,who:p.id,note:tx('about',{n:p.n})+'. '+tx('lie'),me:tx('truth'),max:50},50,4000);
-    const tr=(a[p.id]?.v||'').trim();if(!tr)return this.none();
+    const tr=(a[p.id]?.v||'').trim();if(!tr)return this.none();this.sei(p.id,q,tr,4);
     let L=[{x:tr,by:[],ok:1}];for(const i in a){const x=(a[i].v||'').trim();if(i===p.id||!x)continue;const e=L.find(l=>norm(l.x)===norm(x)&&norm(x));if(e){e.by.push(i);if(e.ok)this.add(i,150)}else L.push({x,by:[i]})}
     if(L.length<2)return this.none();L=mix(L);
     this.show(this.who(p,q)+`<div class="ls">${L.map(l=>`<div class="li">${esc(l.x)}</div>`).join('')}</div>`);
@@ -204,12 +206,35 @@ class Tele{
     const w=L.find((l,i)=>t[i]?.length===mx);this.com('arte');if(w)this.album.push({tx:w.x,cap:q+' · '+p.n});await this.wait(7500)}
   async f_autor(){const q=this.L(this.q('autor'));this.show(obx('autor','mid')+this.title(q));
     const a=await this.ask({f:'autor',kind:'text',q,note:tx('hide'),max:70},55,4000),L=mix(Object.keys(a).filter(i=>(a[i].v||'').trim())).slice(0,3);if(L.length<2)return this.none();
-    for(const id of L){if(this.toEnd)return;this.cero();const x=a[id].v.trim(),on=this.on();
+    for(const id of L){if(this.toEnd)return;this.cero();const x=a[id].v.trim(),on=this.on();this.sei(id,q,x,3);
       this.show(`<p class="qs">${esc(q)}</p><blockquote class="li quo">${esc(x)}</blockquote><div class="wallp" ${ancho(on.length,7)}>${on.map(p=>this.photo(p.id)).join('')}</div>`);if(!VOZ.pack().length)this.lq={k:'x'};
       const v=await this.ask({f:'autor',kind:'pick',q:'«'+x+'»',say:x+'. '+tx('wrote'),note:tx('wrote'),joker:1,only:on.filter(p=>p.id!==id).map(p=>p.id)},20),t=this.tally(v);
       const ok=(t[id]||[]).length,N=Object.keys(v).length;for(const i in v)if(v[i].v===id){this.add(i,100,v[i].j);this.count(i,'know')}else this.add(id,40);this.count(id,'open',ok);if(N-ok)this.count(id,'lie',N-ok);
       this.show(`<blockquote class="li quo">${esc(x)}</blockquote><div class="wallp rev" ${ancho(this.rv(on,t,id).length,8.6)}>${this.rv(on,t,id).map(p=>this.photo(p.id,{cls:p.id===id?'win':t[p.id]?'':'dim',x:`<div class="vs">${(t[p.id]||[]).map(i=>this.chip(i,v[i].j)).join('')}</div>`})).join('')}</div>`);this.sfx('rev');
       if(N)ok?ok===N?this.com('todos'):this.com('letra'):this.com('nadie');this.album.push({tx:x,cap:q+' · '+this.p(id)?.n});await this.wait(5500)}}
+  // Telepatía: todos escriben unha palabra; puntúa coincidir
+  async f_telepa(){const q=this.L(this.q('telepa'));this.show(obx('telepa','mid')+this.title(q,tx('telN')));
+    const a=await this.ask({f:'telepa',kind:'text',q,note:tx('telN'),max:26},28,3500),raiz=x=>norm(x.replace(/^\s*(os|as|o|a|un|unha|unhas|uns|el|la|los|las|una|unos|unas|els|les|l['’]|en|na|no)\s+/i,'')).replace(/(es|s)$/,'')||norm(x)||x.trim();
+    const G={};for(const i in a){const x=(a[i].v||'').trim();if(!x)continue;const k=raiz(x);(G[k]=G[k]||{x,by:[]}).by.push(i)}
+    const L=Object.values(G).sort((x,y)=>y.by.length-x.by.length);if(!L.length)return this.none();const mx=L[0].by.length;
+    L.forEach(l=>l.by.forEach(i=>{if(l.by.length>1){this.add(i,Math.min(250,(l.by.length-1)*60));this.count(i,'know')}}));
+    this.show(this.title(q)+`<div class="tl ${L.length>8?'p':''}">${L.map((l,i)=>`<div class="tb ${l.by.length>1?l.by.length===mx?'win':'xx':'dim1'}" style="--d:${i*.12}s;--z:${(1+Math.min(4,l.by.length-1)*.28).toFixed(2)}"><strong>${esc(l.x)}</strong><div class="vs">${l.by.map(i=>this.chip(i)).join('')}</div></div>`).join('')}</div>`);this.sfx('rev');this.com(mx>1?'telep':'notel');await this.wait(6500)}
+  // Ti ou eu: dúas persoas contestan por separado e o resto adiviña o que dirán
+  async f_tieu(){this.tn=this.tn||{};const pr=mix(this.on()).sort((a,b)=>(this.tn[a.id]||0)-(this.tn[b.id]||0)).slice(0,2);if(pr.length<2)return this.none();pr.forEach(p=>this.tn[p.id]=(this.tn[p.id]||0)+1);
+    const q=this.L(this.q('tieu')),ids=pr.map(p=>p.id),duo=(f=()=>'',c=()=>'')=>`<div class="tu">${pr.map((p,i)=>this.photo(p.id,{cls:'big '+c(p,i),r:i?3:-3,x:f(p,i)})).join('<b class="ou">'+['ou','o','o','ala'][LG]+'</b>')}</div>`;
+    this.show(this.title(q,tx('guess2',{a:esc(pr[0].n),b:esc(pr[1].n)}))+duo());
+    const a=await this.ask({f:'tieu',kind:'opts',q,opts:[pr[0].n,pr[1].n,tx('noagree')],mine:{[ids[0]]:[2],[ids[1]]:[2]},duo:ids,note:tx('guess2',{a:pr[0].n,b:pr[1].n}),me:tx('youtwo'),joker:1},22);
+    if(!a[ids[0]]||!a[ids[1]])return this.none();const x=a[ids[0]].v,y=a[ids[1]].v,ok=x===y,v=ok?x:2,t=this.tally(a),pub=k=>(t[k]||[]).filter(i=>!ids.includes(i));
+    if(ok)ids.forEach(i=>{this.add(i,100);this.count(i,'know')});pub(v).forEach(i=>{this.add(i,100,a[i].j);this.count(i,'know')});if(ok)this.sei(ids[v],pr[0].n+' + '+pr[1].n,q,1.5);
+    this.show(this.title(q)+duo((p,i)=>`<p class="di">${tx('saysT',{n:esc(pr[a[p.id].v].n)})}</p><div class="vs">${pub(i).map(z=>this.chip(z,a[z].j)).join('')}</div>`,(p,i)=>ok&&i===v?'win':'')+`<div class="op ${ok?'':'win'} nc">${tx('noagree')}<div class="vs">${pub(2).map(z=>this.chip(z,a[z].j)).join('')}</div></div>`,'g');this.sfx('rev');this.com(ok?'par':'nopar');await this.wait(6800)}
+  // Do meu carrete: cadaquén ensina unha foto do seu móbil e hai que adiviñar de quen é
+  async f_carrete(){const q=this.L(this.q('carrete'));this.show(obx('carrete','mid')+this.title(q,tx('galH')));
+    const a=await this.ask({f:'carrete',kind:'gal',q},58,7000),L=mix(Object.keys(a).filter(i=>a[i].v)).slice(0,4);if(!L.length)return this.none();
+    for(const id of L){if(this.toEnd)return;this.cero();const img=a[id].v,on=this.on(),im=await loadImg(img),R=Math.max(.6,Math.min(1.6,im.width/im.height)),W=Math.min(26,20*R),pan=(w,g)=>this.show(`<div class="cr"><div style="--iw:${W.toFixed(1)}em">${this.pic(img,{ar:R.toFixed(3),r:-1.5,cap:esc(q)})}</div><div>${g?'':`<h1 class="q">${tx('whoseP')}</h1>`}<div class="wallp" ${grella(w.length,1,g?22:16,g?3.4:1.9,26)}>${w.map(p=>this.photo(p.id,g?g(p):{})).join('')}</div></div></div>`,'c');
+      pan(on);const v=await this.ask({f:'carrete',kind:'pick',q:tx('whoseP'),note:q,joker:1,only:on.filter(p=>p.id!==id).map(p=>p.id)},20),t=this.tally(v),ok=(t[id]||[]).length,N=Object.keys(v).length;
+      for(const i in v)if(v[i].v===id){this.add(i,100,v[i].j);this.count(i,'know')}else this.add(id,40);this.count(id,'open',ok);
+      pan(this.rv(on,t,id),p=>({cls:p.id===id?'win':t[p.id]?'':'dim',x:`<div class="vs">${(t[p.id]||[]).map(i=>this.chip(i,v[i].j)).join('')}</div>`}));this.sfx('rev');
+      if(N&&ok===N)this.com('todos');else if(N&&!ok)this.com('nadie');else this.com('carre');this.album.push({img,ar:R.toFixed(3),n:ok,cap:q+' · '+this.p(id)?.n});await this.wait(6000)}}
   subjSoft(){this.so=this.so||{};const p=mix(this.on()).sort((a,b)=>(this.so[a.id]||0)-(this.so[b.id]||0))[0];this.so[p.id]=(this.so[p.id]||0)+1;return p}
   async f_cara(){const q=this.L(this.q('cara')),on=this.on();
     this.show(this.title(q)+`<p class="lv">${tx('live')}</p><div class="wallp live" ${grella(on.length,1,17.5)}>${on.map(p=>`<div data-l="${p.id}">${this.photo(p.id)}</div>`).join('')}</div>`,'g');
@@ -257,6 +282,10 @@ class Tele{
     this.scr={k:this.scr.k+1,kind:'look'};this.push();this.sfx('intro');
     this.show(`<div class="intro"><h1>${tx('end')}</h1></div>`);this.com('fin','',300);try{sessionStorage.removeItem('dqvs-partida')}catch(e){}await this.wait(4500);if(this.dead)return;
     const aw=['know','lie','art','star','open'].map(k=>[k,top(k)]).filter(x=>x[1]&&this.p(x[1]));
+    // resumo: unha cousa de cada persoa
+    const sb=o.filter(p=>this.sab?.[p.id]?.length).map(p=>[p,[...this.sab[p.id]].sort((a,b)=>b.w-a.w)[0]]);
+    if(sb.length>1){this.cero();this.show(`<h2>${tx('learn')}</h2><div class="sab n${sb.length>8?3:2} ${sb.length>6?'p':''}">${sb.map(([p,x],i)=>`<div class="sb1" style="--d:${.4+i*.5}s">${this.photo(p.id,{nn:1,r:i%2?2:-2})}<p><b>${esc(p.n)}</b><small>${esc(x.q)}</small><strong>${esc(x.a)}</strong></p></div>`).join('')}</div>`);
+      sb.forEach(([p,x])=>this.album.push({tx:x.a,cap:x.q+' · '+p.n}));this.com('apren','',200);await this.wait(5500+sb.length*1500);if(this.dead)return}
     for(const[k,id]of aw){VOZ.say('premio_'+k,tx('aw_'+k)+(VOZ.pack().length?'':': '+this.p(id).n));this.show(`<div class="duo one">${this.photo(id,{cls:'big win'})}</div><h1 class="q">${tx('aw_'+k)}</h1>`);this.sfx('rev');await this.wait(3800);if(this.dead)return}
     this.show(`<div class="pod">${[1,0,2].map(i=>o[i]?`<div class="pp p${i}">${this.photo(o[i].id,{cls:i?'':'win'})}<div style="--c:${o[i].c}"><b>${i+1}</b><em>${o[i].s}</em></div></div>`:'').join('')}</div>`);this.sfx('fan');await this.wait(8000);if(this.dead)return;
     this.ph='end';this.com('adeus');this.foot();this.push();this.corner();

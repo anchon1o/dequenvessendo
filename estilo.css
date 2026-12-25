@@ -200,3 +200,14 @@ body{position:relative;z-index:0}
 .tv:has(.stage.g) .clk{font-size:2em}.gal .ft:has([style*="1/2"]) .let{font-size:1.25em}.feet.mm .gn{font-size:1.1em}
 .corner{font-size:max(11px,min(1.5cqw,2.7cqh))}
 .stage:not(.g) .q{max-width:16.5em}.feet{z-index:2}
+
+/* Telepatía */
+.tl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.7em 1em;max-width:54em}.tb{background:#FFF6E6;color:var(--ink);border-radius:1.1em;padding:.5em 1.1em;font-size:calc(1.25em*var(--z));display:grid;gap:.25em;justify-items:center;box-shadow:.18em .22em 0 var(--so);animation:in .4s cubic-bezier(.2,1.5,.4,1) backwards var(--d)}.tb strong{font:400 1.35em/1.1 Shrikhand,serif}.tb.win{background:var(--gold)}.tb.dim1{opacity:.72}.tb .vs{font-size:calc(.85em/var(--z))}.tl.p .tb{font-size:calc(1em*var(--z))}
+/* Ti ou eu */
+.tu{display:flex;align-items:center;gap:1.6em}.tu .ft.big{width:11.5em}.tu figcaption{font-size:1.3em}.tu .ft.win{transform:rotate(var(--r)) scale(1.06)}.ou{font:400 2.6em/1 Shrikhand,serif;color:var(--gold);text-shadow:.05em .06em 0 var(--so)}.di{text-align:center;font-weight:700;font-size:1.15em;background:var(--ink);color:#fff;margin:.1em 0 .4em;border-radius:.3em}.tu .vs{min-height:1.6em}.op.nc{flex:none;font-size:1.25em;display:flex;align-items:center;gap:.8em;padding:.4em 1em}
+/* Do meu carrete */
+.cr{display:flex;align-items:center;justify-content:center;gap:2.4em;width:100%}.cr>div:first-child .ft{width:var(--iw)}.cr>div:last-child{display:grid;gap:1em;justify-items:center;flex:0 1 27em}.stage.c .q{font-size:2em}
+.gv{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}.gv img{max-width:100%;max-height:100%;object-fit:contain;border:6px solid #fff;border-radius:4px}.gv .obx{width:min(180px,28vh)}.gh{text-align:center;font-size:15px;opacity:.9}.gl .row .btn{min-height:54px}.gf{cursor:pointer}
+/* o que aprendemos */
+.sab{display:grid;gap:.7em 1.2em;width:100%;max-width:55em;grid-template-columns:1fr 1fr}.sab.n3{grid-template-columns:repeat(3,1fr)}.sb1{display:flex;align-items:center;gap:.9em;background:#FFF6E6;color:var(--ink);border-radius:.6em;padding:.45em .9em .45em .5em;box-shadow:.18em .22em 0 var(--so);animation:in .45s cubic-bezier(.2,1.4,.4,1) backwards var(--d);min-width:0}.sb1 .ft{width:6em;flex:none;padding:.35em;--e:.28em}.sb1 p{display:grid;min-width:0;line-height:1.15}.sb1 b{font-size:1em}.sb1 small{font-size:.95em;opacity:.8}.sb1 strong{font:400 1.35em/1.15 Shrikhand,serif;overflow-wrap:anywhere}.sab.p .ft{width:4.4em}.sab.p .sb1 strong{font-size:1.1em}.sab.n3 .sb1{font-size:.85em}
+.stage.g .tu .ft.big{width:10em}.stage.g .tu figcaption{font-size:1.15em}.tvin:has(.sab) .feet{display:none}.sab~*{display:none}

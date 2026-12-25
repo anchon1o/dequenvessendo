@@ -66,12 +66,12 @@ async function botPinta(img,W,H,part){const c=document.createElement('canvas');c
   return jpg(c,9e4)}
 class Bot{constructor(bus,i){this.id='bot'+i;this.i=i;this.im={};this.b=bus.phone(this.id,m=>this.msg(m));setTimeout(()=>this.b.send({t:'hi',id:this.id,n:BOTN[i],face:botCara(i)}),500+i*650)}
   msg(m){if(m.t==='img')this.im[m.key]=m.img;if(m.t!=='st'||!m.ask||m.scr.k===this.k)return;const c=m.scr;this.k=c.k;if(c.only&&!c.only.includes(this.id))return;
-    const R=n=>Math.random()*n|0,on=m.pl.filter(p=>p.on),slow=['paint','text','photo'].includes(c.kind);
+    const R=n=>Math.random()*n|0,on=m.pl.filter(p=>p.on),slow=['paint','text','photo','gal'].includes(c.kind);
     if(c.kind==='photo'||c.live){let n=0;const iv=setInterval(async()=>{if(this.k!==c.k||n++>4)return clearInterval(iv);const s=c.live?(this.w=this.w||{})[c.k]||(this.im[c.k]&&(this.w[c.k]=await botPinta(this.im[c.k],480,480))):botCara(this.i,1+Math.random()*5|0);if(s)this.b.send({t:'live',id:this.id,k:c.k,img:s})},1600+this.i*200)}
     setTimeout(async()=>{let v;const mine=c.mine?.[this.id]||[];
       if(c.kind==='pick')v=on[R(on.length)].id;if(c.kind==='pair')v=mix(on).slice(0,2).map(p=>p.id);
       if(c.kind==='opts'){const o=c.opts.map((_,i)=>i).filter(i=>!mine.includes(i));v=o[R(o.length)]}
       if(c.kind==='scale')v=R(11);if(c.kind==='count')v={y:R(2),n:R(on.length+1)};if(c.kind==='text')v=BOTT[LG][(this.i+c.k)%5];
-      if(c.kind==='photo')v=botCara(this.i,1+Math.random()*5|0);
+      if(c.kind==='gal')v=await botPinta(null,720,480,this.i%3);if(c.kind==='text'&&c.f==='telepa')v=['Toalla','Toallas','Sombrilla','A toalla'][this.i];if(c.kind==='photo')v=botCara(this.i,1+Math.random()*5|0);
       if(c.kind==='paint')v=c.strip?await botPinta(null,720,480,c.part):this.w?.[c.k]||await botPinta(this.im[c.k],480,480);
       this.b.send({t:'a',id:this.id,k:c.k,v,j:!!c.joker&&Math.random()<.15})},(slow?7000:2200)+Math.random()*(slow?5000:4000))}}

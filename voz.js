@@ -56,7 +56,24 @@ final:bank(`
 fin:bank(`
 Xa sei todo o que quería saber. Mañá cóntoo na panadaría|Ya sé todo lo que quería saber. Mañana lo cuento en la panadería|Ja sé tot el que volia saber. Demà ho explico al forn|Badakit jakin nahi nuen guztia. Bihar okindegian kontatuko dut`),
 adeus:bank(`
-Apagade a luz ao saír|Apagad la luz al salir|Apagueu el llum en sortir|Itzali argia irteterakoan`)};
+Apagade a luz ao saír|Apagad la luz al salir|Apagueu el llum en sortir|Itzali argia irteterakoan`),
+telep:bank(`
+Compartides un só cerebro, e vai xusto|Compartís un solo cerebro, y va justo|Compartiu un sol cervell, i va just|Garun bakarra duzue denentzat, eta justu dabil
+Nin postos de acordo sae así|Ni puestos de acuerdo sale así|Ni posats d'acord surt així|Adostuta ere ez litzateke horrela aterako`),
+notel:bank(`
+Cada un nun planeta distinto|Cada uno en un planeta distinto|Cadascú en un planeta diferent|Bakoitza planeta batean
+Telepatía ningunha. Chamádevos por teléfono|Telepatía ninguna. Llamaos por teléfono|Telepatia, cap. Truqueu-vos per telèfon|Telepatiarik ez. Deitu elkarri telefonoz`),
+par:bank(`
+Estes dous xa o teñen falado|Estos dos ya lo tienen hablado|Aquests dos ja ho tenen parlat|Bi hauek hitz eginda dute
+Mira que ben avidos|Mira qué bien avenidos|Mira que ben avinguts|Begira zein ondo konpontzen diren`),
+nopar:bank(`
+Isto arránxase falando. Ou non|Esto se arregla hablando. O no|Això s'arregla parlant. O no|Hau hitz eginez konpontzen da. Edo ez
+Un dos dous está mentindo, e eu sei quen|Uno de los dos está mintiendo, y yo sé quién|Un dels dos menteix, i jo sé qui|Bietako batek gezurra dio, eta badakit nork`),
+carre:bank(`
+Eu desa foto non dixen nada|Yo de esa foto no he dicho nada|Jo d'aquesta foto no he dit res|Nik argazki horretaz ez dut ezer esan
+E iso lévalo no móbil. Eu calo|Y eso lo llevas en el móvil. Yo me callo|I això ho portes al mòbil. Jo callo|Eta hori mugikorrean daramazu. Ni isilik`),
+apren:bank(`
+Isto é o que levo apuntado de vós|Esto es lo que llevo apuntado de vosotros|Això és el que tinc apuntat de vosaltres|Hau da zuei buruz idatzita daukadana`)};
 // só fala unha voz da propia lingua: nada de ler galego con voz castelá
 const LINGUA=[['gl'],['es-ES','es'],['ca'],['eu']];
 const VOZ={on:true,busy:false,n:0,

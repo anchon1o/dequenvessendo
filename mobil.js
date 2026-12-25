@@ -109,9 +109,9 @@ class Mobil{
     this.bd.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>set({[e.dataset.g]:!c[e.dataset.g]}));
     this.$('.go').onclick=()=>this.bus.send({t:'start',id:this.id});this.ownB()}
   // ---- respostas
-  q(c){const me=c.who===this.id;return`<div class="qq">${c.note||me&&c.me?`<p class="nt ${me&&c.me?'mine':''}">${esc(me&&c.me?c.me:c.note)}</p>`:''}${c.q?`<h2>${esc(c.q)}</h2>`:''}</div>`}
+  q(c){const me=c.who===this.id||c.duo?.includes(this.id);return`<div class="qq">${c.note||me&&c.me?`<p class="nt ${me&&c.me?'mine':''}">${esc(me&&c.me?c.me:c.note)}</p>`:''}${c.q?`<h2>${esc(c.q)}</h2>`:''}</div>`}
   // comodíns: dúas tarxetas co que fan escrito
-  ft(c){const p=this.me(),ok=c.joker&&c.who!==this.id,j=ok&&p.j>0,e=ok&&p.e>0;this.jk=false;
+  ft(c){const p=this.me(),ok=c.joker&&c.who!==this.id&&!c.duo?.includes(this.id),j=ok&&p.j>0,e=ok&&p.e>0;this.jk=false;
     return`<p class="spy" aria-live="polite"></p>${j||e?`<div class="cms">${j?`<button class="cm jo" aria-pressed="false">${XURO}<span><b>${tx('joker')}</b><small>${tx('jokerH')}</small></span><i>${p.j}</i></button>`:''}${e?`<button class="cm ey">${OLLO}<span><b>${tx('spyT')}</b><small>${tx('spyH')}</small></span><i>${p.e}</i></button>`:''}</div>`:''}<div class="fo"><button class="btn go" disabled>${tx('send')}</button></div>`}
   fb(get){const j=this.$('.jo'),g=this.$('.go'),y=this.$('.ey');if(y)y.onclick=()=>this.bus.send({t:'spy',id:this.id,k:this.scr.k});if(j)j.onclick=()=>{this.jk=!this.jk;j.classList.toggle('on',this.jk);j.setAttribute('aria-pressed',this.jk);j.querySelector('i').textContent=this.me().j-(this.jk?1:0)};g.onclick=()=>this.send(get(),this.jk);this.rdy=ok=>{g.disabled=!ok;this.auto=ok?()=>this.send(get(),this.jk):null}}
   k_pick(c,two){this.bd.className='bd an';const pl=this.s.pl.filter(p=>p.on);let v=[];
@@ -134,6 +134,11 @@ class Mobil{
   k_text(c){this.bd.className='bd an tx';this.bd.innerHTML=this.q(c)+`<textarea id="ta" maxlength="${c.max||60}" rows="3"></textarea><div class="fo"><button class="btn go" disabled>${tx('send')}</button></div>`;
     const t=this.$('#ta');this.fb(()=>t.value.trim());if(this.un===c.k&&this.last?.k===c.k){t.value=this.last.v;this.rdy(true)}t.oninput=()=>this.rdy(t.value.trim().length>0);t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(t.value.trim())this.send(t.value.trim())}}}
   k_photo(c,modo=0){this.stop();if(this.bk!==c.k){this.bor=null;this.bk=c.k}this.bd.className='bd '+(modo?'pn':'ca');this.bd.innerHTML=this.q(c)+`<div class="bar">${this.tabs(modo)}</div><div class="zo"></div>`;this.tabw(m=>this.k_photo(c,m));const f=v=>this.send(v);modo?this.lenzo(f,true):this.cam(f,true)}
+  // unha foto do carrete do móbil, sen recortar
+  k_gal(c){this.bd.className='bd gl';let v=null;this.bd.innerHTML=this.q(c)+`<div class="gv">${obx('carrete')}</div><p class="gh">${tx('galH')}</p><div class="row"><label class="btn alt gf"><span>${tx('pickf')}</span><input type="file" accept="image/*" hidden></label><button class="btn go" disabled>${tx('send')}</button></div><button class="btn lnk ps">${tx('pass')}</button>`;
+    const g=this.$('.go');g.onclick=()=>{if(v)this.send(v)};this.$('.ps').onclick=()=>this.send(null);
+    this.$('.gf input').onchange=async e=>{const f=e.target.files[0];if(!f)return;const o=URL.createObjectURL(f);let i;try{i=await loadImg(o)}catch(x){URL.revokeObjectURL(o);return}URL.revokeObjectURL(o);if(this.scr!==c)return;
+      const k=Math.min(1,900/Math.max(i.naturalWidth,i.naturalHeight)),t=document.createElement('canvas');t.width=Math.round(i.naturalWidth*k);t.height=Math.round(i.naturalHeight*k);t.getContext('2d').drawImage(i,0,0,t.width,t.height);v=jpg(t,1.1e5);this.$('.gv').innerHTML=`<img src="${v}" alt="">`;this.$('.gf span').textContent=tx('otherf');g.disabled=false;this.auto=()=>this.send(v)}}
   k_paint(c){const need=Array.isArray(c.needs)&&c.needs.includes(this.id),im=this.imgs[c.k];if(need&&!im){this.wimg=Date.now();return this.wait(tx('loading'))}
     this.wimg=0;this.bd.className='bd pn';this.bd.innerHTML=this.q(c)+(c.strip&&im?`<img class="tail" src="${im}" alt="">`:'')+`<div class="pnt ${c.strip?'st':''}"></div><button class="btn go">${tx('done')}</button>`;
     this.pt=new Pintar(this.$('.pnt'),{h:c.strip?480:720,base:this.un===c.k&&this.last?.k===c.k?this.last.v:c.strip?null:im,guide:c.strip&&c.part<2});

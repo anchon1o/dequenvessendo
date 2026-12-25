@@ -10,6 +10,9 @@ fase_cara.mp3	Fes aquesta cara. Tothom a càmera. La tele us està veient.
 fase_pinta.mp3	Retoca-me'l. Et toca la foto d'una altra persona. Fes el que puguis.
 fase_relevo.mp3	Pinta a sobre. La foto passa de mà en mà. La tele ho va mirant.
 fase_cadaver.mp3	Cadàver exquisit. Cap, cos i cames, cada part d'una mà.
+fase_telepa.mp3	Telepatia. Escriviu tots la mateixa paraula, sense parlar. Com més gent coincideixi, més punts.
+fase_tieu.mp3	Tu o jo. Dues persones responen per separat. Coincidiran?
+fase_carrete.mp3	Del meu carret. Busca una foto al teu mòbil. Després endevinem de qui és.
 parte_0.mp3	Dibuixa el cap
 parte_1.mp3	Dibuixa el cos
 parte_2.mp3	Dibuixa les cames
@@ -51,6 +54,17 @@ rango_1.mp3	Els de darrere, tranquils, que algú hi ha d'anar
 final_0.mp3	Última fase, i val doble. Ara sí
 fin_0.mp3	Ja sé tot el que volia saber. Demà ho explico al forn
 adeus_0.mp3	Apagueu el llum en sortir
+telep_0.mp3	Compartiu un sol cervell, i va just
+telep_1.mp3	Ni posats d'acord surt així
+notel_0.mp3	Cadascú en un planeta diferent
+notel_1.mp3	Telepatia, cap. Truqueu-vos per telèfon
+par_0.mp3	Aquests dos ja ho tenen parlat
+par_1.mp3	Mira que ben avinguts
+nopar_0.mp3	Això s'arregla parlant. O no
+nopar_1.mp3	Un dels dos menteix, i jo sé qui
+carre_0.mp3	Jo d'aquesta foto no he dit res
+carre_1.mp3	I això ho portes al mòbil. Jo callo
+apren_0.mp3	Això és el que tinc apuntat de vosaltres
 quen_0.mp3	Qui d'aquí fa cara d'arribar sempre tard?
 quen_1.mp3	Qui sobreviuria més temps en una illa deserta?
 quen_2.mp3	Qui cauria primer en una pel·lícula de terror?
@@ -97,6 +111,21 @@ quen_42.mp3	Qui va repetir més vegades a l'últim sopar?
 quen_43.mp3	Qui s'adormirà abans dels raïms?
 quen_44.mp3	Qui embolica els regals amb més cinta que paper?
 quen_45.mp3	Qui és capaç de menjar-se l'últim polvoró sense aigua?
+quen_46.mp3	Qui llegeix les instruccions abans de muntar res?
+quen_47.mp3	Qui faria amistat amb un lladre mentre li roba?
+quen_48.mp3	Qui té un calaix ple de cables de ningú?
+quen_49.mp3	Qui demanaria el mateix plat a tots els restaurants del món?
+quen_50.mp3	Qui saluda els gossos abans que els amos?
+quen_51.mp3	Qui acabaria cantant en un autobús ple de desconeguts?
+quen_52.mp3	Qui penja un quadre tort i diu que és l'estil?
+quen_53.mp3	Qui seria la millor companyia per quedar-se tancat en un ascensor?
+quen_54.mp3	Qui guarda les sobres i mai més se'n sap res?
+quen_55.mp3	Qui es faria passar per guia en un museu i colaria?
+quen_56.mp3	Qui comença tres sèries alhora i no n'acaba cap?
+quen_57.mp3	Qui envia àudios de quatre minuts?
+quen_58.mp3	Qui proposa el pla i després no hi va?
+quen_59.mp3	A qui trucaries a les quatre de la matinada?
+quen_60.mp3	Qui recorda el que vas dir fa cinc anys, amb la data?
 parella_0.mp3	Quines dues persones atracarien un banc i s'escaparien?
 parella_1.mp3	Quines dues persones muntarien un bar plegades?
 parella_2.mp3	Qui acabaria discutint en un viatge llarg en cotxe?
@@ -115,6 +144,12 @@ parella_14.mp3	Quines dues persones es perdrien en un centre comercial?
 parella_15.mp3	Qui escriuria a mitges una telenovel·la?
 parella_16.mp3	Quines dues persones s'entenen només amb una mirada?
 parella_17.mp3	Qui es donaria la culpa fins al judici final?
+parella_18.mp3	Quines dues persones aguantarien una setmana en un far?
+parella_19.mp3	Quines dues persones es canviarien la vida durant un mes?
+parella_20.mp3	Qui obriria una acadèmia d'una cosa que no sap fer?
+parella_21.mp3	Quines dues persones resoldrien un crim abans que la policia?
+parella_22.mp3	Quines dues persones farien la millor sobretaula de sis hores?
+parella_23.mp3	Quines dues persones comencen parlant del temps i acaben arreglant el món?
 dilema_0.mp3	Platja, o Muntanya
 dilema_1.mp3	Matinar, o Anar a dormir tard
 dilema_2.mp3	Truita amb ceba, o Truita sense ceba
@@ -145,6 +180,17 @@ dilema_26.mp3	Llegir el diari de la parella, o Que li llegeixin el seu
 dilema_27.mp3	Un cap amic, o Un amic cap
 dilema_28.mp3	Pare Noel, o Reis Mags
 dilema_29.mp3	Torró tou, o Torró dur
+dilema_30.mp3	Parlar amb tots els animals, o Parlar totes les llengües mortes
+dilema_31.mp3	Menjar només dolç, o Menjar només salat
+dilema_32.mp3	Viure en un vaixell, o Viure en un arbre
+dilema_33.mp3	Perdre les claus, o Perdre el mòbil
+dilema_34.mp3	Un estiu sense mar, o Un hivern sense manta
+dilema_35.mp3	No tornar a rentar plats, o No tornar a estendre la roba
+dilema_36.mp3	Festa sorpresa, o Que ningú se'n recordi
+dilema_37.mp3	Ser la persona més llesta de la sala, o Ser la més graciosa
+dilema_38.mp3	Sopar amb un desconegut, o Sopar tot sol
+dilema_39.mp3	Confessar una mentida vella, o Endur-se-la a la tomba
+dilema_40.mp3	Que li mirin el mòbil, o Que li mirin el compte del banc
 escala_0.mp3	Quanta puntualitat té?
 escala_1.mp3	Quant li agrada cuinar?
 escala_2.mp3	Quanta por li fan les aranyes?
@@ -168,6 +214,14 @@ escala_19.mp3	Com guarda un secret?
 escala_20.mp3	Quant fingeix que té feina?
 escala_21.mp3	Com accepta perdre en aquest joc?
 escala_22.mp3	Quant esperit nadalenc té?
+escala_23.mp3	Quant es refia de la seva intuïció?
+escala_24.mp3	Com s'orienta en una ciutat nova?
+escala_25.mp3	Quant li costa pagar el compte sense mirar-lo?
+escala_26.mp3	Quin drama fa quan té un refredat?
+escala_27.mp3	Com improvisa una excusa?
+escala_28.mp3	Quant li agrada que li cantin l'aniversari?
+escala_29.mp3	Quant triga a respondre els missatges incòmodes?
+escala_30.mp3	Quant li molesta que li toquin el menjar?
 cantos_0.mp3	He plorat veient una pel·lícula de dibuixos
 cantos_1.mp3	He copiat en un examen
 cantos_2.mp3	He parlat en veu alta sense ningú a casa aquesta setmana
@@ -195,6 +249,16 @@ cantos_23.mp3	He comprat un regal a última hora i he dit que feia mesos que hi 
 cantos_24.mp3	He buscat a internet algú d'aquesta sala
 cantos_25.mp3	He fet trampes en aquest joc o ho he pensat
 cantos_26.mp3	Ja sé un regal que em faran
+cantos_27.mp3	He parlat amb un electrodomèstic aquesta setmana
+cantos_28.mp3	Tinc una samarreta de més de deu anys que no penso llençar
+cantos_29.mp3	He buscat els meus símptomes a internet i m'he diagnosticat una cosa terrible
+cantos_30.mp3	He empès una porta que deia "estireu"
+cantos_31.mp3	He dit algú per un altre nom i he continuat com si res
+cantos_32.mp3	He comprat un llibre només per la portada
+cantos_33.mp3	Tinc més de tres alarmes per llevar-me
+cantos_34.mp3	He conegut algú d'aquesta sala fa menys d'un any
+cantos_35.mp3	He fet com si no veiés una trucada d'aquesta gent
+cantos_36.mp3	He sabut un secret d'algú d'aquí i no he dit res
 autor_0.mp3	Una cosa que mai no diries a la teva mare
 autor_1.mp3	El millor consell que t'han donat
 autor_2.mp3	Què faries si fossis invisible una hora?
@@ -214,6 +278,13 @@ autor_15.mp3	El que mai no falta a la teva nevera
 autor_16.mp3	Una cosa que fas millor que ningú en aquesta sala
 autor_17.mp3	Què preguntaries al teu gos, al teu gat o a la teva planta?
 autor_18.mp3	El teu desig per a l'any nou, sense posar-te sentimental
+autor_19.mp3	Què faries amb un dia sencer sense que ningú et busqués?
+autor_20.mp3	Una olor que et recorda la teva infantesa
+autor_21.mp3	Una cosa que tothom adora i tu no entens
+autor_22.mp3	El millor lloc del món per fer la migdiada
+autor_23.mp3	Si tinguessis un bar, com es diria?
+autor_24.mp3	El que et diria el teu jo de deu anys si et veiés avui
+autor_25.mp3	El que més t'agrada d'aquesta gent
 trola_0.mp3	Un menjar que no suporta
 trola_1.mp3	El que volia ser de petit/a
 trola_2.mp3	La cançó que escolta d'amagat
@@ -239,6 +310,13 @@ trola_21.mp3	El que faria en un dia de vacances etern
 trola_22.mp3	La vergonya més gran que ha passat en públic
 trola_23.mp3	Una cosa que va trencar i mai no va confessar
 trola_24.mp3	El pitjor regal que li han fet
+trola_25.mp3	El primer concert on va anar
+trola_26.mp3	El que sempre porta a la butxaca o a la bossa
+trola_27.mp3	El menjar que li surt millor
+trola_28.mp3	El nom del seu primer peluix o mascota
+trola_29.mp3	Una paraula que no sap escriure a la primera
+trola_30.mp3	A qui demanaria un autògraf
+trola_31.mp3	L'última mentida pietosa que ha dit
 titular_0.mp3	El titular del diari de demà sobre aquesta persona
 titular_1.mp3	El títol de la seva autobiografia
 titular_2.mp3	El que diu la seva bústia de veu
@@ -256,6 +334,12 @@ titular_13.mp3	L'advertència amb què hauria de venir aquesta persona
 titular_14.mp3	La seva contrasenya, si fos una frase
 titular_15.mp3	El que en dirien els veïns al telenotícies
 titular_16.mp3	El títol de la cançó que li dedicarien
+titular_17.mp3	La frase que diria quan el detinguessin per una cosa que sí que ha fet
+titular_18.mp3	El nom científic de la seva espècie
+titular_19.mp3	El que diu la placa de la plaça que porta el seu nom
+titular_20.mp3	El refrany que es va inventar sense voler
+titular_21.mp3	El curs que faria a la universitat
+titular_22.mp3	El que diria el seu gos (o la seva planta) si parlés
 cara_0.mp3	La teva cara a la foto del DNI
 cara_1.mp3	Acabes de trepitjar una cosa mullada amb mitjons
 cara_2.mp3	Tastes la sopa i crema, però hi ha visita
@@ -276,6 +360,13 @@ cara_16.mp3	Dolent que explica el seu pla
 cara_17.mp3	Nadó que tasta la llimona per primer cop
 cara_18.mp3	Model de perfum que no sap on és
 cara_19.mp3	Reps el cinquè parell de mitjons
+cara_20.mp3	El fotògraf diu "natural" i no et surt
+cara_21.mp3	Acabes de veure el preu
+cara_22.mp3	Colom que ha trobat una patata fregida
+cara_23.mp3	Et canten l'aniversari i no saps on mirar
+cara_24.mp3	Heroïna o heroi de l'última escena
+cara_25.mp3	T'enxampen amb la mà a la capsa de galetes
+cara_26.mp3	Algú que acaba de perdre el judici al tribunal
 pinta_0.mp3	Converteix-lo en dolent o dolenta d'òpera
 pinta_1.mp3	Cinquanta anys després
 pinta_2.mp3	Així va sortir de la perruqueria
@@ -293,6 +384,11 @@ pinta_13.mp3	Sant o santa amb els seus miracles
 pinta_14.mp3	Barreja de persona i verdura
 pinta_15.mp3	Segell de correus d'un país inventat
 pinta_16.mp3	Converteix-lo en adorn de Nadal
+pinta_17.mp3	Figura d'un retaule barroc
+pinta_18.mp3	Personatge de dibuixos dels anys 30
+pinta_19.mp3	El cromo més buscat de l'àlbum
+pinta_20.mp3	Algú que torna d'una festa medieval
+pinta_21.mp3	Converteix-lo en postres
 relevo_0.mp3	Posa-li alguna cosa al cap
 relevo_1.mp3	Afegeix-hi un animal
 relevo_2.mp3	Canvia el fons: on és?
@@ -307,3 +403,66 @@ relevo_10.mp3	Passa una cosa estranya al darrere. Dibuixa-la
 relevo_11.mp3	Dona-li una feina nova
 relevo_12.mp3	Plou una cosa que no és aigua
 relevo_13.mp3	Posa música a l'escena
+relevo_14.mp3	Dona-li un enemic
+relevo_15.mp3	Posa un títol a això
+relevo_16.mp3	Què hi ha al lloc més buit? Omple'l
+relevo_17.mp3	Està molt seriós. Arregla-ho
+telepa_0.mp3	Una cosa que portes a la platja
+telepa_1.mp3	Una fruita
+telepa_2.mp3	Una cosa que hi ha a totes les cuines
+telepa_3.mp3	Un animal que fa por
+telepa_4.mp3	Una ciutat per perdre-s'hi
+telepa_5.mp3	Una cosa que es perd sempre
+telepa_6.mp3	Un instrument de música
+telepa_7.mp3	El primer que fas en llevar-te
+telepa_8.mp3	Un color
+telepa_9.mp3	Una cosa que fa bona olor
+telepa_10.mp3	Un ofici perillós
+telepa_11.mp3	Un personatge de conte
+telepa_12.mp3	Una cosa que es menja amb les mans
+telepa_13.mp3	Una paraula que rima amb amor
+telepa_14.mp3	Una cosa que t'enduries a una illa deserta
+telepa_15.mp3	Un gust de gelat
+telepa_16.mp3	Una cosa que fa soroll a la nit
+telepa_17.mp3	El pitjor dia de la setmana
+telepa_18.mp3	Una persona d'aquesta sala
+telepa_19.mp3	Una paraula que defineixi aquesta taula
+telepa_20.mp3	Una cosa que sempre falta en una festa
+telepa_21.mp3	Un número de l'1 al 10
+telepa_22.mp3	El tema del qual sempre acabem parlant
+telepa_23.mp3	El que diria aquesta gent si faig tard
+telepa_24.mp3	Una cosa que mai no falta a la taula de Nadal
+tieu_0.mp3	Qui dels dos aguantaria més sense mòbil?
+tieu_1.mp3	Qui dels dos cuina millor?
+tieu_2.mp3	Qui dels dos ploraria abans en una pel·lícula?
+tieu_3.mp3	Qui dels dos parlaria més en un ascensor?
+tieu_4.mp3	Qui dels dos sobreviuria a una nit a la muntanya?
+tieu_5.mp3	Qui dels dos demanaria les segones postres?
+tieu_6.mp3	Qui dels dos balla amb més perill?
+tieu_7.mp3	Qui dels dos estalviaria si li toqués la loteria?
+tieu_8.mp3	Qui dels dos arribaria abans a una cita?
+tieu_9.mp3	Qui dels dos seria millor detectiu?
+tieu_10.mp3	Qui dels dos es perdria abans?
+tieu_11.mp3	Qui dels dos manaria en una illa deserta?
+tieu_12.mp3	Qui dels dos guanya una discussió encara que no tingui raó?
+tieu_13.mp3	Qui dels dos té la casa més endreçada?
+tieu_14.mp3	Qui dels dos s'atreviria amb un salt en paracaigudes?
+tieu_15.mp3	Qui dels dos demana perdó primer?
+tieu_16.mp3	Qui dels dos guarda pitjor un secret?
+tieu_17.mp3	Qui dels dos sap més coses de l'altre?
+tieu_18.mp3	Qui dels dos va marxar abans de l'última festa?
+tieu_19.mp3	Qui dels dos menja més torrons?
+carrete_0.mp3	L'última foto d'un plat de menjar
+carrete_1.mp3	Una foto que no sabries explicar
+carrete_2.mp3	La foto més bonica que has fet aquest any
+carrete_3.mp3	Una foto borrosa que no vas voler esborrar
+carrete_4.mp3	Un animal que coneixes
+carrete_5.mp3	Un lloc on tornaries demà
+carrete_6.mp3	Una cosa que vas fotografiar per no oblidar-la
+carrete_7.mp3	Un cel
+carrete_8.mp3	La captura de pantalla més estranya que tens (i que es pugui veure)
+carrete_9.mp3	Una foto on no surti ningú, però que parli de tu
+carrete_10.mp3	Una cosa vella que encara tens
+carrete_11.mp3	Casa teva des del racó que ningú no veu
+carrete_12.mp3	Una foto amb algú d'aquesta sala
+carrete_13.mp3	La taula més plena d'aquestes festes

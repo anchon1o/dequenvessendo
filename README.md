@@ -54,3 +54,11 @@ Las preguntas de `datos.js` que empiezan por `+` solo salen del 15 de diciembre 
 - `voz.js`: la presentadora y sus comentarios.
 - `rede.js`: conexión. Con `?local=1` funciona entre pestañas del mismo navegador, sin internet.
 - `proba.js`: jugadores de mentira.
+
+## Cabina (gravar as voces)
+
+En `/cabina/` hai unha app para gravar frases co móbil: escóllese a lista, gravas unha a unha, gardas varias tomas e descargas un `.zip` cos mp3 xa nomeados. As gravacións quedan no móbil (IndexedDB), nada en Supabase.
+
+Para poñer as gravacións no xogo: descomprimir o `.zip` e subir os mp3 a `voces/gl` (ou `es`, `ca`, `eu`) en GitHub, substituíndo os que hai. En `ca` e `eu` hai que engadir ademais os nomes en `voces/voces.js`.
+
+Para usala con outra app: que esa app teña un `voces/guion-gl.txt` cunha liña por frase (`nome.mp3`, tabulador, texto) e engadir un bloque en `cabina/listas.js`. Tamén vale abrir `/cabina/?lista=ENDEREZO_DO_TXT&nome=NOME`.
