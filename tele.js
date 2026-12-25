@@ -5,9 +5,11 @@ const mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[
 const rot=()=>(Math.random()*7-3.5).toFixed(1);
 // ancho das fotos segundo cantas son; a partir de 7 van en dúas filas parellas
 const ancho=(n,max,one)=>{if(one)return`style="--fw:${Math.min(max,54/n-1.1).toFixed(1)}em"`;const w=n<=6?Math.min(max,54/n-1.2):Math.min(max*.62,6.2);return`style="--fw:${w.toFixed(1)}em;--mw:${n<=6?60:(Math.ceil(n/2)*(w+1.15)+.5).toFixed(1)}em" data-n="${n>6?2:1}"`};
+// ancho máximo para que n imaxes caiban á vez nun oco de A x H: proba con 1, 2 e 3 filas e queda coa máis grande
+const grella=(n,ar=1,H=20,ex=1.9,A=53)=>{let b=[0,1];for(let r=1;r<=3;r++){const c=Math.ceil(n/r),w=Math.min((A-(c-1)*1.1)/c,((H-(r-1)*.9)/r-.9-ex)*ar+1.24);if(w>b[0])b=[w,c]}return`style="--fw:${b[0].toFixed(2)}em;--mw:${(b[1]*(b[0]+1.1)+.3).toFixed(1)}em"`};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
 const NEED={foto:['cara','pinta','relevo'],pint:['pinta','relevo','cadaver'],text:['trola','titular','autor']};
-const DUR={quen:n=>32,parella:n=>36,dilema:n=>33,escala:n=>33,cantos:n=>38,trola:n=>92,titular:n=>80+n,autor:n=>62+28*Math.min(3,n-1),cara:n=>75,pinta:n=>150,relevo:n=>200+n*2,cadaver:n=>235+n*7};
+const DUR={quen:n=>32,parella:n=>36,dilema:n=>33,escala:n=>33,cantos:n=>38,trola:n=>92,titular:n=>80+n,autor:n=>62+28*Math.min(3,n-1),cara:n=>78+n*2.4,pinta:n=>153+n*2.4,relevo:n=>203+n*4.4,cadaver:n=>235+n*7};
 const SUBJ=['dilema','escala','trola'];
 
 // Reparte as fases segundo tempo, xente e opcións; cada persoa é protagonista as mesmas veces
@@ -38,10 +40,10 @@ class Tele{
   constructor(root,mkbus,code,o={}){
     Object.assign(this,{root,code,demo:!!o.demo,P:[],ph:'lobby',scr:{k:0},ans:{},used:{},own:[],album:[],stat:{},cfg:{min:15,mode:'ice',foto:true,pint:true,text:true,voz:true},left:0});
     try{this.used=JSON.parse(localStorage.getItem('dqvs-usadas'))||{}}catch(e){}
-    root.innerHTML=`<div class="tv"><div class="tvin"><div class="stage"></div><div class="feet"></div></div><div class="corner"></div><div class="fx"></div><div class="say"><p aria-live="polite"></p>${VECINA()}</div></div>`;
+    root.innerHTML=`<div class="tv"><div class="tvin"><div class="stage"></div><div class="feet"></div></div><div class="corner"></div><div class="say"><p aria-live="polite"></p>${VECINA()}</div></div>`;
     this.st=root.querySelector('.stage');this.feet=root.querySelector('.feet');this.cor=root.querySelector('.corner');this.tv=root.querySelector('.tv');
     this.bus=mkbus(m=>this.msg(m),on=>{this.net=on;if(this.ph==='lobby')this.lobby()});
-    this.fx=root.querySelector('.fx');this.sy=root.querySelector('.say');this.syp=root.querySelector('.say p');this.lobby();this.props();this.iv=setInterval(()=>this.tick(),250);
+    this.sy=root.querySelector('.say');this.syp=root.querySelector('.say p');this.lobby();this.props();this.iv=setInterval(()=>this.tick(),250);
     this.sala=o.lang;}
   L(q){return q.t[LG]}
   p(id){return this.P.find(x=>x.id===id)}
@@ -60,11 +62,10 @@ class Tele{
       this.push();if(this.ph==='lobby')this.lobby();else this.foot()}
     else if(!p)return;
     else if(m.t==='ping'){if(m.k!==this.scr.k)this.push()}
-    else if(m.t==='need'){const i=this.scr.imgs?.[m.id];if(i)this.bus.to(m.id,{t:'img',key:this.scr.k,img:i})}
+    else if(m.t==='need'){const i=this.scr.imgs?.[m.id];if(i)this.bus.to(m.id,{t:'img',key:this.scr.k,img:i});if(this.th&&this.scr.th)this.th.forEach((x,i)=>this.bus.to(m.id,{t:'th',k:this.scr.k,i,img:x}))}
     else if(m.t==='a'){if(m.k!==this.scr.k||!this.asking||this.ans[m.id])return;this.ans[m.id]={v:m.v,j:!!m.j&&p.j>0};if(m.j&&p.j>0)p.j--;this.sfx('pop');this.foot();this.push()}
     else if(m.t==='un'){const a=this.ans[m.id];if(a&&this.asking&&m.k===this.scr.k){if(a.j)p.j++;delete this.ans[m.id];this.foot();this.push()}}
     else if(m.t==='live'){if(m.k===this.scr.k&&this.onlive)this.onlive(m.id,m.img)}
-    else if(m.t==='r')this.react(p,m.v)
     else if(m.t==='spy'){if(!this.asking||m.k!==this.scr.k||!p.e||!this.scr.joker)return;const c={};for(const i in this.ans)if(i!==this.scr.who){let v=this.ans[i].v;if(this.scr.kind==='count')v=v.n;(Array.isArray(v)?v:[v]).forEach(x=>c[x]=(c[x]||0)+1)}
       const r=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,3).map(x=>[this.scr.kind==='opts'?this.scr.opts[x]:/pick|pair/.test(this.scr.kind)?this.p(x)?.n:x,c[x]]);if(r.length)p.e--;this.bus.to(m.id,{t:'spy',k:m.k,r})}
     else if(m.t==='own'){if(m.q)this.own.push({c:false,t:Array(4).fill(String(m.q).slice(0,90)),id:m.id})}
@@ -75,7 +76,7 @@ class Tele{
       if(m.t==='pause'){this.paused=!this.paused;this.tv.classList.toggle('paused',this.paused);if(this.paused)VOZ.stop();this.push()}
       if(m.t==='skip'){this.skip=true}
       if(m.t==='end'){this.toEnd=true;this.skip=true}}}
-  pub(){const s=this.scr;return{t:'st',lang:LG,ph:this.ph,vip:this.P.find(x=>x.on)?.id,voz:VOZ.hai(),cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,j:p.j,e:p.e,on:p.on})),
+  pub(){const s=this.scr;return{t:'st',lang:LG,ph:this.ph,vip:this.P.find(x=>x.on)?.id,voz:VOZ.hai(),cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,g:this.asking?0:p.g||0,j:p.j,e:p.e,on:p.on})),
     plan:this.ph==='lobby'&&this.on().length>2?(({pl,min,turns})=>({b:pl.length,min,turns}))(this.plan()):null,
     scr:{...s,imgs:undefined,needs:s.imgs?Object.keys(s.imgs):0},left:this.asking?this.left:0,done:Object.keys(this.ans),ask:!!this.asking}}
   plan(){const k=JSON.stringify([this.cfg,this.on().length]);if(this._pk!==k){this._pk=k;this._pl=planear(this.cfg,this.on().length)}return this._pl}
@@ -87,24 +88,27 @@ class Tele{
     if(this.asking&&!this.paused){this.left-=d;const s=Math.ceil(this.left/1000);const el=this.cor.querySelector('.clk');
       if(el){el.textContent=Math.max(0,s);el.classList.toggle('hot',s<=5);if(s!==this.ls&&s<=5&&s>0)this.sfx('tic')}if(s===9&&s!==this.ls&&this.secs>25&&!VOZ.busy)this.com('presa');this.ls=s}}
   // ---- guión
-  wait(ms){this.wt=ms;return new Promise(r=>{const i=setInterval(()=>{if(this.wt<=0&&!(VOZ.busy&&this.wt--> -60)||this.skip||this.dead){if(this.skip)VOZ.stop();this.skip=this.toEnd||false;clearInterval(i);r()}},80)})}
+  wait(ms){this.wt=ms;this.foot();this.push();return new Promise(r=>{const i=setInterval(()=>{if(this.wt<=0&&!((VOZ.busy||this.cola)&&this.wt--> -75)||this.skip||this.dead){if(this.skip)VOZ.stop();this.skip=this.toEnd||false;clearInterval(i);r()}},80)})}
   ask(spec,secs,grace=1800){ // pregunta aos móbiles e agarda por todos ou polo reloxo
     if(this.toEnd)return Promise.resolve({});
     this.ans={};this.scr={k:(this.scr.k||0)+1,o:this.cur,...spec};this.left=secs*1000;this.secs=secs;this.sy.className='say';if(this.lq){VOZ.say(this.lq.k,spec.say||(spec.who&&!VOZ.pack().length?tx('about',{n:this.p(spec.who).n})+'. ':'')+(spec.q||''));this.lq=null}this.asking=true;this.skip=false;this.foot();this.corner(true);this.push();
     if(spec.imgs)for(const id in spec.imgs)this.bus.to(id,{t:'img',key:this.scr.k,img:spec.imgs[id]});
     const need=()=>this.on().filter(p=>!spec.only||spec.only.includes(p.id));
     return new Promise(r=>{const i=setInterval(()=>{
-      if(need().every(p=>this.ans[p.id])||this.left<-grace||this.skip||this.dead){clearInterval(i);this.skip=this.toEnd||false;this.asking=false;this.onlive=null;this.scr={k:this.scr.k+1,kind:'look',o:this.cur};this.corner();this.push();const a=this.ans;this.ans={};this.foot();r(a)}},120)})}
-  add(id,n,j){const p=this.p(id);if(!p||!n)return;n=Math.round(n*(j?2:1)*(this.dbl?2:1));p.s+=n;p.d=(p.d||0)+n}
+      if(need().every(p=>this.ans[p.id])&&!(VOZ.busy&&secs*1000-this.left<9000)||this.left<-grace||this.skip||this.dead){clearInterval(i);this.skip=this.toEnd||false;this.asking=false;this.onlive=null;this.scr={k:this.scr.k+1,kind:'look',o:this.cur};this.corner();this.push();const a=this.ans;this.ans={};this.foot();r(a)}},120)})}
+  add(id,n,j){const p=this.p(id);if(!p||!n)return;n=Math.round(n*(j?2:1)*(this.dbl?2:1));p.s+=n;p.g=(p.g||0)+n;if(j)p.gj=true}
+  cero(){this.P.forEach(p=>{p.g=0;p.gj=false})}
   count(id,k,n=1){(this.stat[k]=this.stat[k]||{})[id]=(this.stat[k][id]||0)+n}
   q(k){const all=BANCO[k],u=this.used[k]=this.used[k]||[],ok=i=>(!all[i].c||this.cfg.mode==='pals')&&(!all[i].nd||NADAL)&&!!all[i].t[LG];
     if(k==='quen'&&this.own.length&&Math.random()<.7)return (this.lq={k:'x'},this.own.splice(Math.random()*this.own.length|0,1)[0]);
     let f=all.map((_,i)=>i).filter(i=>ok(i)&&!u.includes(i));const nd=f.filter(i=>all[i].nd);if(nd.length&&Math.random()<.35)f=nd;if(!f.length){this.used[k]=[];f=all.map((_,i)=>i).filter(ok)}
     const i=f[Math.random()*f.length|0];this.used[k].push(i);this.lq={k:all[i].pub?'x':k+'_'+i};try{localStorage.setItem('dqvs-usadas',JSON.stringify(this.used))}catch(e){}return all[i]}
   vz(){VOZ.on=!this.mute&&this.cfg.voz}
-  // comentario da presentadora: óese e sae escrito
-  com(c,name,ms=700){clearTimeout(this.ct);this.ct=setTimeout(()=>{if(this.dead||this.paused)return;const l=VOZ.line(c,name);VOZ.say(l.key,l.text);this.syp.textContent=l.text;this.sy.className='say on';clearTimeout(this.ch);this.ch=setTimeout(()=>this.sy.className='say',5500)},ms)}
-  react(p,v){if(!REAC[v]||this.fx.children.length>40)return;const e=document.createElement('div');e.className='rx';e.style.cssText=`left:${8+Math.random()*84}%;--c:${p.c};--s:${(Math.random()*16-8).toFixed(1)}em`;e.innerHTML=`${REAC[v]}<span>${esc(p.n)}</span>`;this.fx.append(e);setTimeout(()=>e.remove(),2600)}
+  // comentario da presentadora: óese e sae escrito; vai en cola
+  com(c,name,ms=700){clearTimeout(this.ct);const t0=Date.now(),ph=this.ph;this.cola=true;const f=()=>{if(this.dead||this.paused||this.asking&&c!=='presa'||Date.now()-t0>9000||this.skip&&c!=='fin'){this.cola=false;return}
+    // nunca corta a frase anterior: agarda a que remate (se entra moita xente de golpe, só saúda á última)
+    if(VOZ.busy||Date.now()-(this.lc||0)<1800){this.ct=setTimeout(f,120);return}
+    this.cola=false;this.lc=Date.now();const l=VOZ.line(c,name);VOZ.say(l.key,l.text);this.syp.textContent=l.text;this.sy.className='say on';clearTimeout(this.ch);this.ch=setTimeout(()=>this.sy.className='say',5500)};this.ct=setTimeout(f,ms)}
   snap(pl,i){const o={t:Date.now(),code:this.code,lg:LG,cfg:this.cfg,pl,i,stat:this.stat,own:this.own,P:this.P.map(({id,n,c,face,fc,s,j,e,sub,r})=>({id,n,c,face,fc,s,j,e,sub,r}))};
     if(this.demo)return;try{sessionStorage.setItem('dqvs-partida',JSON.stringify({...o,album:this.album}))}catch(e){try{sessionStorage.setItem('dqvs-partida',JSON.stringify(o))}catch(e){}}}
   async resume(o){this.cfg=o.cfg;this.stat=o.stat;this.own=o.own||[];this.album=o.album||[];this.P=o.P.map(p=>({...p,on:false,seen:0,d:0}));this.ph='play';this.scr={k:Date.now()%1e6*100,kind:'look'};this.vz();this.bg();this.corner();this.foot();this.push();
@@ -113,11 +117,11 @@ class Tele{
   bg(k){this.cur=FASES[k]?k:'';const p=papel(FASES[k]?k:'');for(const[a,b]of[['--bg',p.cor],['--so',p.sombra],['--pap',p.url],['--pr',p.r]])this.tv.style.setProperty(a,b)}
   show(h,cls=''){this.st.className='stage '+cls;this.st.innerHTML=h}
   photo(id,o={}){const p=this.p(id);if(!p)return'';return`<figure class="ft ${o.cls||''}" style="--r:${o.r??p.r}deg;--c:${p.c}"><div class="im">${p.face?`<img src="${p.face}" alt="">`:`<b class="ini">${esc(p.n[0]||'?')}</b>`}</div>${o.nn?'':`<figcaption>${esc(p.n)}</figcaption>`}${o.x||''}</figure>`}
-  chip(id,j){const p=this.p(id);return p?`<span class="chip${j?' jk':''}" style="--c:${p.c}">${esc(p.n)}${j?' x2':''}</span>`:''}
+  chip(id,j){const p=this.p(id);return p?`<span class="chip${j?' jk':''}" style="--c:${p.c}">${j?XURO:''}${esc(p.n)}</span>`:''}
   pic(src,o={}){return`<figure class="ft pic ${o.cls||''}" style="--r:${o.r??rot()}deg;--c:#fff"><div class="im" ${o.ar?`style="aspect-ratio:${o.ar}"`:''}>${src?`<img src="${src}" alt="">`:''}</div>${o.l?`<b class="let">${o.l}</b>`:''}${o.cap?`<figcaption>${o.cap}</figcaption>`:''}${o.x||''}</figure>`}
   who(p,q){return`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><p class="ab">${tx('about',{n:esc(p.n)})}</p><h1>${esc(q)}</h1></div></div>`}
   foot(){if(this.ph==='lobby'||this.ph==='end'){this.feet.innerHTML='';return}
-    this.feet.classList.toggle('mm',this.P.length>8);this.feet.innerHTML=this.P.map(p=>`<div class="fp ${this.ans[p.id]?'ok':''} ${p.on?'':'off'}" style="--c:${p.c}">${p.face?`<img src="${p.face}" alt="">`:`<b>${esc(p.n[0])}</b>`}<span>${esc(p.n)}</span></div>`).join('')}
+    this.feet.classList.toggle('mm',this.P.length>8);this.feet.innerHTML=this.P.map(p=>`<div class="fp ${this.ans[p.id]?'ok':''} ${p.on?'':'off'}" style="--c:${p.c}">${p.face?`<img src="${p.face}" alt="">`:`<b>${esc(p.n[0])}</b>`}${p.g&&!this.asking?`<em class="gn">${p.gj?XURO:''}+${p.g}</em>`:''}<span>${esc(p.n)}</span></div>`).join('')}
   corner(clk){const j=this.ph==='lobby'||this.demo?'':`<span class="cc ${this.P.length>8?'mm':''}"><i>${esc(location.host)}</i> <b>${this.code}</b></span>`;
     this.cor.innerHTML=j+(clk?`<span class="clk">${Math.ceil(this.left/1000)}</span>`:'')+`<button class="mu" aria-label="son">${this.mute?'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.500"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>'}</button>`;
     this.cor.querySelector('.mu').onclick=()=>{this.mute=!this.mute;this.vz();if(this.mute)VOZ.stop();this.corner(this.asking)}}
@@ -136,13 +140,13 @@ class Tele{
       this.bg();this.foot();this.corner();this.scr={k:this.scr.k+1,kind:'look'};this.push();this.show(`<div class="wallp" ${ancho(this.P.length,11)}>${this.P.map(p=>this.photo(p.id)).join('')}</div>`);this.com('inicio','',100);await this.wait(4200)}
     for(let n=i0;n<pl.length;n++){const b=pl[n];if(this.dead)return;if(this.toEnd||this.on().length<2)break;this.snap(pl,n);
       this.dbl=!!b.last;await this.intro(b.k,b.last);
-      for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++)await this['f_'+b.k]();
+      for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++){this.cero();await this['f_'+b.k]()}
       this.scr={k:this.scr.k+1,kind:'look'};
       if(!b.last&&!this.toEnd&&n%2===1)await this.rank()}
     if(!this.dead)await this.fin()}
-  async intro(k,last){this.bg(k);const f=FASES[k];this.scr={k:this.scr.k+1,kind:'look',f:k};this.foot();this.corner();this.push();this.sfx('intro');
+  async intro(k,last){this.cero();this.bg(k);const f=FASES[k];this.scr={k:this.scr.k+1,kind:'look',f:k};this.foot();this.corner();this.push();this.sfx('intro');
     this.show(`<div class="intro fa">${obx(k)}<div><h1>${f.n[LG]}</h1><p>${f.h[LG]}</p>${last?`<p class="lst">${tx('last')}</p>`:''}</div></div>`);VOZ.say('fase_'+k,(f.n[LG]+'. '+f.h[LG]).replace('?.','?'));await this.wait(4500);if(last){this.com('final','',0);await this.wait(3000)}}
-  async rank(){this.bg();const o=[...this.P].sort((a,b)=>b.s-a.s),mx=Math.max(1,o[0].s);this.sfx('intro');
+  async rank(){this.cero();this.bg();const o=[...this.P].sort((a,b)=>b.s-a.s),mx=Math.max(1,o[0].s);this.sfx('intro');
     this.show(`<h2>${tx('rank')}</h2><div class="rk">${o.map(p=>`<div class="rr" style="--c:${p.c}">${this.photo(p.id,{nn:1,r:0})}<b>${esc(p.n)}</b><i style="width:${8+p.s/mx*62}%"></i><em>${p.s}</em></div>`).join('')}</div>`);this.P.forEach(p=>p.d=0);this.com('rango',o[0].n);await this.wait(6500)}
   // con moita xente, no resultado saen só as persoas votadas
   rv(on,t,k){return on.length<7?on:on.filter(p=>t[p.id]||p.id===k)}
@@ -172,9 +176,9 @@ class Tele{
   async f_escala(){const p=this.subject(),q=this.L(this.q('escala'));
     this.show(this.who(p,q)+this.rule());
     const a=await this.ask({f:'escala',kind:'scale',q,who:p.id,note:tx('about',{n:p.n}),me:tx('yourself'),joker:1},22);if(!a[p.id])return this.none();
-    const v=a[p.id].v;for(const i in a)if(i!==p.id){const d=Math.abs(a[i].v-v);this.add(i,[120,80,40][d]||0,a[i].j);if(d<2){this.count(i,'know');this.count(p.id,'open')}if(!d)this.add(p.id,30)}
+    const v=a[p.id].v;for(const i in a)if(i!==p.id){const d=Math.abs(a[i].v-v);this.add(i,[120,50][d]||0,a[i].j);if(d<2){this.count(i,'know');this.count(p.id,'open')}if(!d)this.add(p.id,30)}
     this.show(this.who(p,q)+this.rule(v,this.tally(a),a,p.id));this.sfx('rev');this.acerto(Object.keys(a).filter(i=>i!==p.id&&a[i].v===v).length,Object.keys(a).length-1);await this.wait(6500)}
-  rule(v,t,a,me){return`<div class="rl">${[...Array(11)].map((_,i)=>`<div class="${v===i?'win':''}"><b>${i}</b><div class="vs">${((t||{})[i]||[]).filter(z=>z!==me).map(z=>this.chip(z,a[z].j)).join('')}</div></div>`).join('')}</div>`}
+  rule(v,t,a,me){return`<div class="rl">${[...Array(11)].map((_,i)=>`<div class="${v===i?'win':v!=null&&Math.abs(v-i)===1?'cer':''}"><b>${i}</b>${v==null?'':`<small>${v===i?'+120':Math.abs(v-i)===1?'+50':''}</small>`}<div class="vs">${((t||{})[i]||[]).filter(z=>z!==me).map(z=>this.chip(z,a[z].j)).join('')}</div></div>`).join('')}</div>`}
   async f_cantos(){const q=this.L(this.q('cantos'));this.show(obx('cantos','mid')+this.title(q,tx('secret')));
     const a=await this.ask({f:'cantos',kind:'count',q,joker:1},28),ids=Object.keys(a);if(!ids.length)return this.none();
     const n=ids.filter(i=>a[i].v.y).length;ids.forEach(i=>{const d=Math.abs(a[i].v.n-n);this.add(i,d===0?120:d===1?50:0,a[i].j);if(!d)this.count(i,'know')});
@@ -200,7 +204,7 @@ class Tele{
     const w=L.find((l,i)=>t[i]?.length===mx);this.com('arte');if(w)this.album.push({tx:w.x,cap:q+' · '+p.n});await this.wait(7500)}
   async f_autor(){const q=this.L(this.q('autor'));this.show(obx('autor','mid')+this.title(q));
     const a=await this.ask({f:'autor',kind:'text',q,note:tx('hide'),max:70},55,4000),L=mix(Object.keys(a).filter(i=>(a[i].v||'').trim())).slice(0,3);if(L.length<2)return this.none();
-    for(const id of L){if(this.toEnd)return;const x=a[id].v.trim(),on=this.on();
+    for(const id of L){if(this.toEnd)return;this.cero();const x=a[id].v.trim(),on=this.on();
       this.show(`<p class="qs">${esc(q)}</p><blockquote class="li quo">${esc(x)}</blockquote><div class="wallp" ${ancho(on.length,7)}>${on.map(p=>this.photo(p.id)).join('')}</div>`);if(!VOZ.pack().length)this.lq={k:'x'};
       const v=await this.ask({f:'autor',kind:'pick',q:'«'+x+'»',say:x+'. '+tx('wrote'),note:tx('wrote'),joker:1,only:on.filter(p=>p.id!==id).map(p=>p.id)},20),t=this.tally(v);
       const ok=(t[id]||[]).length,N=Object.keys(v).length;for(const i in v)if(v[i].v===id){this.add(i,100,v[i].j);this.count(i,'know')}else this.add(id,40);this.count(id,'open',ok);if(N-ok)this.count(id,'lie',N-ok);
@@ -208,17 +212,24 @@ class Tele{
       if(N)ok?ok===N?this.com('todos'):this.com('letra'):this.com('nadie');this.album.push({tx:x,cap:q+' · '+this.p(id)?.n});await this.wait(5500)}}
   subjSoft(){this.so=this.so||{};const p=mix(this.on()).sort((a,b)=>(this.so[a.id]||0)-(this.so[b.id]||0))[0];this.so[p.id]=(this.so[p.id]||0)+1;return p}
   async f_cara(){const q=this.L(this.q('cara')),on=this.on();
-    this.show(this.title(q)+`<p class="lv">${tx('live')}</p><div class="wallp live" ${ancho(on.length,11.5)}>${on.map(p=>`<div data-l="${p.id}">${this.photo(p.id)}</div>`).join('')}</div>`);
+    this.show(this.title(q)+`<p class="lv">${tx('live')}</p><div class="wallp live" ${grella(on.length,1,17.5)}>${on.map(p=>`<div data-l="${p.id}">${this.photo(p.id)}</div>`).join('')}</div>`,'g');
     const pr=this.ask({f:'cara',kind:'photo',q},24,6000);this.onlive=(id,img)=>{const e=this.st.querySelector(`[data-l="${id}"] .im`);if(e)e.innerHTML=`<img src="${img}" alt="">`};
     const a=await pr;await this.gallery(q,Object.keys(a).filter(i=>a[i].v).map(i=>({by:[i],img:a[i].v,cap:q})),true)}
   // vota entre imaxes; names: vese de quen é cada unha antes de votar
   // grupo: debuxos feitos entre varios; aí pódese votar calquera, tamén os que levan parte túa
-  async gallery(q,G,names,grupo){if(G.length<2)return this.none();if(!names)G=mix(G);const Lt=i=>String.fromCharCode(65+i);
-    this.show(this.title(q)+`<div class="wallp gal" ${ancho(G.length,G[0].ar?9.5:13,G[0].ar)}>${G.map((g,i)=>this.pic(g.img,{l:Lt(i),ar:g.ar,cap:names?this.nm(g.by[0]):g.t?esc(g.t):'',r:g.ar?0:undefined})).join('')}</div>`);this.sfx('rev');
-    const mine={};if(!grupo)G.forEach((g,i)=>g.by.forEach(b=>(mine[b]=mine[b]||[]).push(i)));for(const b in mine)if(mine[b].length>=G.length)mine[b]=[];
-    const v=await this.ask({f:'gal',kind:'opts',let:1,q,opts:G.map((g,i)=>names?this.p(g.by[0])?.n||'?':g.t||''),mine,note:tx('best')},28),t=this.tally(v),mx=Math.max(0,...Object.values(t).map(x=>x.length));
+  // antes de votar, cada imaxe sae soa e en grande o mesmo tempo; despois todas xuntas, tan grandes como caiban. No móbil vótase vendo as imaxes
+  async gallery(q,G,names,grupo,vistas){if(G.length<2)return this.none();if(!names)G=mix(G);const n=G.length,ar=G[0].ar,AR=ar?.5:1,Lt=i=>String.fromCharCode(65+i),cap=g=>names?this.nm(g.by[0]):g.t?esc(g.t):'';
+    if(!vistas)for(let i=0;i<n&&!this.toEnd&&!this.skip;i++){const g=G[i];this.show(`<div class="solo">${this.pic(g.img,{l:Lt(i),ar,cap:cap(g),r:i%2?1.2:-1.2})}<p class="cta">${G.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</p></div>`);this.sfx('pop');await this.wait(n>7?1900:2400)}
+    if(this.toEnd)return;
+    this.show(this.title(q)+`<div class="wallp gal" ${grella(n,AR,20,cap(G[0])?1.9:.4)}>${G.map((g,i)=>this.pic(g.img,{l:Lt(i),ar,cap:cap(g),r:0})).join('')}</div>`,'g');this.sfx('rev');
+    const mine={};if(!grupo)G.forEach((g,i)=>g.by.forEach(b=>(mine[b]=mine[b]||[]).push(i)));for(const b in mine)if(mine[b].length>=n)mine[b]=[];
+    const pr=this.ask({f:'gal',kind:'opts',let:1,th:n,ar:ar?.5:1,q,opts:G.map((g,i)=>names?this.p(g.by[0])?.n||'?':g.t||''),mine,note:tx('best')},30),k=this.scr.k;
+    this.th=[];G.forEach(async(g,i)=>{const x=await peq(g.img,ar?190:300);if(this.scr.k===k){this.th[i]=x;this.bus.all({t:'th',k,i,img:x})}});
+    const v=await pr;this.th=null;const t=this.tally(v),mx=Math.max(0,...Object.values(t).map(x=>x.length)),filas=Math.max(1,...Object.values(t).map(x=>Math.ceil(x.length/2)));
     G.forEach((g,i)=>g.by.forEach(b=>{const n=(t[i]||[]).length;this.add(b,n*(g.by.length>1?50:80));this.count(b,'art',n)}));
-    this.show(this.title(q)+`<div class="wallp gal" ${ancho(G.length,G[0].ar?9.5:13,G[0].ar)}>${G.map((g,i)=>this.pic(g.img,{ar:g.ar,r:g.ar?0:undefined,cls:mx&&t[i]?.length===mx?'win':'',cap:g.by.map(b=>this.nm(b)).join(' + '),x:`<div class="vs">${(t[i]||[]).map(z=>this.chip(z)).join('')}</div>`})).join('')}</div>`);this.sfx('rev');
+    // no resultado, con moitas imaxes, saen só as máis votadas (ata 6) para que se vexan ben
+    const R=n>6&&mx?G.map((_,i)=>i).filter(i=>t[i]).sort((a,b)=>t[b].length-t[a].length).slice(0,6).sort((a,b)=>a-b):G.map((_,i)=>i);
+    this.show(this.title(q)+`<div class="wallp gal" ${grella(Math.max(3,R.length),AR,20,1.9+Math.min(3,filas)*1.5)}>${R.map(i=>[G[i],i]).map(([g,i])=>this.pic(g.img,{ar,r:0,cls:mx&&t[i]?.length===mx?'win':'',cap:g.by.map(b=>this.nm(b)).join(' + '),x:`<div class="vs">${(t[i]||[]).map(z=>this.chip(z)).join('')}</div>`})).join('')}</div>`,'g');this.sfx('rev');
     G.forEach((g,i)=>this.album.push({img:g.img,ar:g.ar,n:(t[i]||[]).length,cap:g.cap+' · '+g.by.map(b=>this.p(b)?.n).join(' + ')}));this.com('arte');await this.wait(8000)}
   async faceOf(p){return p.face||(p.gen=p.gen||iniFace(p))}
   async f_pinta(){const q=this.L(this.q('pinta')),on=mix(this.on()),imgs={},tg={};for(let i=0;i<on.length;i++){const o=on[(i+1)%on.length];tg[on[i].id]=o;imgs[on[i].id]=await this.faceOf(o)}
@@ -228,7 +239,7 @@ class Tele{
   async f_relevo(){const on=mix(this.on()),n=on.length,sh=[];for(const p of on)sh.push({p,img:await this.faceOf(p),by:[]});
     const R=Math.min(3,n-1);for(let r=0;r<R&&!this.toEnd;r++){const q=this.L(this.q('relevo')),imgs={},m={};
       on.forEach((p,i)=>{const s=sh[(i+r+1)%n];m[p.id]=s;imgs[p.id]=s.img});
-      this.show(this.title(q)+`<p class="lv">${tx('live')}</p><div class="wallp live" ${ancho(sh.length,11.5)}>${sh.map((s,i)=>`<div data-s="${i}">${this.pic(s.img,{r:s.p.r,cap:this.nm(s.p.id)})}</div>`).join('')}</div>`);
+      this.show(this.title(q)+`<p class="lv">${tx('live')}</p><div class="wallp live" ${grella(sh.length,1,17.5)}>${sh.map((s,i)=>`<div data-s="${i}">${this.pic(s.img,{r:s.p.r,cap:this.nm(s.p.id)})}</div>`).join('')}</div>`,'g');
       const pr=this.ask({f:'relevo',kind:'paint',q,note:tx('over'),imgs,live:1},50,9000);
       this.onlive=(id,img)=>{const e=this.st.querySelector(`[data-s="${sh.indexOf(m[id])}"] img`);if(e)e.src=img};
       const a=await pr;for(const id in a)if(a[id].v&&m[id]){m[id].img=a[id].v;m[id].by.push(id)}}
@@ -241,7 +252,7 @@ class Tele{
       for(const id in a)if(a[id].v&&m[id]){m[id].s[r]=a[id].v;m[id].by.push(id)}}
     const G=[];for(const c of C)if(c.by.length){const w=await join3(c.s);G.push({by:[...new Set(c.by)],img:w,ar:'1/2',cap:name});}
     for(const g of G){if(this.toEnd)break;this.show(`<div class="unr">${this.pic(g.img,{ar:'1/2',r:0,cls:'roll'})}</div>`);this.sfx('roll');await this.wait(5200)}
-    if(this.toEnd)return;await this.gallery(name,G,false,true)}
+    if(this.toEnd)return;await this.gallery(name,G,false,true,true)}
   async fin(){this.toEnd=false;this.skip=false;this.dbl=false;this.bg();const o=[...this.P].sort((a,b)=>b.s-a.s),top=k=>{const s=this.stat[k]||{},b=Object.keys(s).sort((x,y)=>s[y]-s[x])[0];return b&&s[b]?b:null};
     this.scr={k:this.scr.k+1,kind:'look'};this.push();this.sfx('intro');
     this.show(`<div class="intro"><h1>${tx('end')}</h1></div>`);this.com('fin','',300);try{sessionStorage.removeItem('dqvs-partida')}catch(e){}await this.wait(4500);if(this.dead)return;
@@ -264,6 +275,7 @@ class Tele{
   kill(){this.dead=true;VOZ.stop();clearInterval(this.iv);this.bus.off()}
 }
 // imaxes auxiliares
+async function peq(src,W){const i=await loadImg(src),c=document.createElement('canvas');c.width=W;c.height=Math.round(W*i.height/i.width);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.drawImage(i,0,0,W,c.height);return c.toDataURL('image/jpeg',.68)}
 async function mini(src,W){const i=await loadImg(src);return square(i,i.width,i.height,W).toDataURL('image/jpeg',.7)}
 function iniFace(p){const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');x.fillStyle=p.c;x.fillRect(0,0,480,480);x.fillStyle='#2B1140';x.font='300px Shrikhand,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(p.n[0]||'?',240,262);return c.toDataURL('image/jpeg',.8)}
 async function tail(s){const i=await loadImg(s),c=document.createElement('canvas'),h=Math.round(i.height*.075);c.width=i.width;c.height=h;c.getContext('2d').drawImage(i,0,i.height-h,i.width,h,0,0,i.width,h);return c.toDataURL('image/jpeg',.8)}

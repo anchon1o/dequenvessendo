@@ -1,5 +1,6 @@
 const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
-const REAC=['😂','👏','😱','🔥','🙈'];
+const XURO='<svg class="xu" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#2B1140" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V13M23 25V8M30 26V11M36 28V18M16 27v7q0 8 10 8t10-9v-6M15 34L8 26"/></g><g fill="none" stroke="#F2BC94" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V13M23 25V8M30 26V11M36 28V18M15 34L8 26"/><path d="M17 28v6q0 7 9 7t9-8v-5M24 30v5"/></g></svg>';
+const OLLO='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24q21-27 42 0-21 27-42 0z" fill="#fff"/><circle cx="24" cy="24" r="9" fill="#C22B6B"/><circle cx="24" cy="24" r="4" fill="#2B1140"/></svg>';
 /* O móbil: pinta o que a tele lle pide. Só se redebuxa cando cambia a pregunta. */
 class Mobil{
   constructor(root,mkbus,id,o={}){Object.assign(this,{root,id,demo:!!o.demo,onout:o.onout,faces:{},imgs:{},n:'',face:null,s:null});
@@ -63,6 +64,7 @@ class Mobil{
   msg(m){if(this.dead||!m)return;
     if(m.t==='faces'){Object.assign(this.faces,m.f);for(const i in m.f)this.bd.querySelectorAll(`[data-f="${i}"]`).forEach(e=>e.innerHTML=`<img src="${m.f[i]}" alt="">`)}
     else if(m.t==='img'){this.imgs={[m.key]:m.img};if(this.wimg&&this.scr?.k===m.key)this.render(true)}
+    else if(m.t==='th'){if(this.ths?.k!==m.k)this.ths={k:m.k,l:[]};this.ths.l[m.i]=m.img;if(this.scr?.k===m.k){const e=this.bd.querySelector(`.os [data-i="${m.i}"] .th`);if(e)e.innerHTML=`<img src="${m.img}" alt="">`}}
     else if(m.t==='spy'){const e=this.$('.spy');if(e&&this.scr?.k===m.k){e.textContent=m.r.length?tx('spy1')+' '+m.r.map(x=>x[0]+' '+x[1]).join(', '):tx('spy0');if(m.r.length)this.$('.ey')?.remove()}}
     else if(m.t==='full'){this.in=false;this.join()}
     else if(m.t==='st'){this.ls=Date.now();this.s=m;if(m.lang!==LG&&!this.demo)setLG(m.lang);if(!this.in)return;
@@ -72,19 +74,22 @@ class Mobil{
   tick(){const n=Date.now();if(this.in&&n-(this.lpg||0)>9000){this.lpg=n;this.bus.send({t:'ping',id:this.id,k:this.scr?.k},1);this.lost()}
     if(!this.s||!this.in)return;const c=this.hd.querySelector('.clk'),pa=this.s.pa;if(pa)this.end+=250;const l=Math.max(0,Math.ceil((this.end-n)/1000));if(c){c.textContent=this.s.ask?l:'';c.classList.toggle('hot',l<=5)}
     if(this.s.ask&&!pa&&!this.snt&&this.end-n<150&&this.auto){const a=this.auto;this.auto=null;a()}
+    if(this.wimg&&this.scr?.th&&this.ths?.k===this.scr.k&&this.ths.l.filter(Boolean).length>=this.scr.th)this.wimg=0;
     if(this.wimg&&n-this.wimg>2500){this.wimg=n;this.bus.send({t:'need',id:this.id})}
     if(this.lvf&&n-(this.ll||0)>1500){const i=this.lvf();if(i)this.live(i)}}
   head(){const p=this.me(),v=this.s.vip===this.id&&this.s.ph==='play';this.hd.innerHTML=`<span class="av" data-f="${this.id}">${this.fimg(this.id)}</span><b>${esc(p.n)}</b><em>${this.s.ph==='play'?p.s:''}</em><span class="clk"></span>${v?`<button class="vip" aria-label="menú"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500"/></svg></button>`:''}`;
     if(v)this.hd.querySelector('.vip').onclick=()=>{let m=this.mo.querySelector('.menu');if(m){m.remove();return}m=document.createElement('div');m.className='menu';m.innerHTML=[['pause',this.s.pa?'resume':'pause'],['skip','skip'],['end','endg']].map(([a,k])=>`<button class="btn alt" data-a="${a}">${tx(k)}</button>`).join('');m.onclick=e=>{if(e.target.dataset.a)this.bus.send({t:e.target.dataset.a,id:this.id});m.remove()};this.mo.append(m)}}
   fimg(id){const p=this.s?.pl.find(x=>x.id===id);return this.faces[id]?`<img src="${this.faces[id]}" alt="">`:`<b class="ini" style="background:${p?.c}">${esc(p?.n[0]||'?')}</b>`}
-  wait(t,sub,k,cb){this.bd.className='bd wt';this.bd.innerHTML=`<div>${k&&OBX[k]?obx(k):''}<h2>${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${cb?`<button class="btn alt ch">${tx('change')}</button>`:''}</div>${this.s?.ph==='play'&&this.in?`<div class="re" role="group" aria-label="${tx('react')}">${REAC.map((r,i)=>`<button data-r="${i}">${r}</button>`).join('')}</div>`:''}`;
-    if(cb)this.$('.ch').onclick=cb;const r=this.$('.re');if(r)r.onclick=e=>{const v=e.target.dataset.r;if(v==null||Date.now()-(this.rt||0)<450)return;this.rt=Date.now();this.bus.send({t:'r',id:this.id,v:+v},1);try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}}
+  wait(t,sub,k,cb){this.bd.className='bd wt';this.bd.innerHTML=`<div>${k&&OBX[k]?obx(k):''}<h2>${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${cb?`<button class="btn alt ch">${tx('change')}</button>`:''}</div><p class="gan" aria-live="polite"></p>`;this.gan();
+    if(cb)this.$('.ch').onclick=cb}
+  // o que gañaches nesta rolda
+  gan(){const e=this.$('.gan'),p=this.me();if(!e||!p)return;const g=this.s.ask?0:p.g;if(e.dataset.g==g)return;e.dataset.g=g;e.textContent=g?'+'+g:''}
   send(v,j){this.stop();this.snt=true;const k=this.scr.k,f=async()=>{const ok=await this.bus.send({t:'a',id:this.id,k,v,j});if(!ok&&this.scr.k===k)f()};f();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}this.last={k,v};this.un=null;this.enviado()}
   enviado(){const c=this.scr;this.wait(tx('sent'),tx('look'),FASES[c.f]?c.f:c.o,()=>{this.bus.send({t:'un',id:this.id,k:c.k});this.un=c.k;this.snt=false;this.render(true)})}
   render(force){const S=this.s,c=S.scr;this.col();
     if(S.ph==='lobby'||S.ph==='end'){const vip=S.vip===this.id,k='L'+S.ph+vip+LG+JSON.stringify([S.cfg,S.voz,S.plan,S.pl.filter(p=>p.on).length]);if(k===this.key)return;
       if(document.activeElement?.id==='oq'){return}this.key=k;this.scr=null;this.volta=null;this.fondo();this.head();return vip?this.vip():this.lob()}
-    const key='P'+c.k;if(key===this.key&&!force){const p=this.me(),e=this.hd.querySelector('em');if(e)e.textContent=p.s;return}
+    const key='P'+c.k;if(key===this.key&&!force){const p=this.me(),e=this.hd.querySelector('em');if(e)e.textContent=p.s;this.gan();return}
     this.stop();this.key=key;this.scr=c;this.wimg=0;const m=this.mo.querySelector('.menu');if(m)m.remove();this.head();
     this.snt=S.done.includes(this.id)&&this.un!==c.k;
     const f=FASES[c.f],ob=f?c.f:c.o;this.fondo(ob);this.volta=null;
@@ -105,17 +110,24 @@ class Mobil{
     this.$('.go').onclick=()=>this.bus.send({t:'start',id:this.id});this.ownB()}
   // ---- respostas
   q(c){const me=c.who===this.id;return`<div class="qq">${c.note||me&&c.me?`<p class="nt ${me&&c.me?'mine':''}">${esc(me&&c.me?c.me:c.note)}</p>`:''}${c.q?`<h2>${esc(c.q)}</h2>`:''}</div>`}
-  ft(c){const j=c.joker&&c.who!==this.id&&this.me().j>0;this.jk=false;const e=c.joker&&c.who!==this.id&&this.me().e>0;return`<p class="spy" aria-live="polite"></p><div class="fo">${j?`<button class="jo" aria-pressed="false" title="${tx('jokerH')}">x2 <small>${'●'.repeat(this.me().j)}</small></button>`:''}${e?`<button class="jo ey" aria-label="${tx('spy')}" title="${tx('spy')}"><svg viewBox="0 0 48 48"><path d="M3 24q21-27 42 0-21 27-42 0z" fill="#fff"/><circle cx="24" cy="24" r="9" fill="#C22B6B"/><circle cx="24" cy="24" r="4" fill="#2B1140"/></svg></button>`:''}<button class="btn go" disabled>${tx('send')}</button></div>`}
-  fb(get){const j=this.$('.jo:not(.ey)'),g=this.$('.go'),y=this.$('.ey');if(y)y.onclick=()=>this.bus.send({t:'spy',id:this.id,k:this.scr.k});if(j)j.onclick=()=>{this.jk=!this.jk;j.classList.toggle('on',this.jk);j.setAttribute('aria-pressed',this.jk)};g.onclick=()=>this.send(get(),this.jk);this.rdy=ok=>{g.disabled=!ok;this.auto=ok?()=>this.send(get(),this.jk):null}}
+  // comodíns: dúas tarxetas co que fan escrito
+  ft(c){const p=this.me(),ok=c.joker&&c.who!==this.id,j=ok&&p.j>0,e=ok&&p.e>0;this.jk=false;
+    return`<p class="spy" aria-live="polite"></p>${j||e?`<div class="cms">${j?`<button class="cm jo" aria-pressed="false">${XURO}<span><b>${tx('joker')}</b><small>${tx('jokerH')}</small></span><i>${p.j}</i></button>`:''}${e?`<button class="cm ey">${OLLO}<span><b>${tx('spyT')}</b><small>${tx('spyH')}</small></span><i>${p.e}</i></button>`:''}</div>`:''}<div class="fo"><button class="btn go" disabled>${tx('send')}</button></div>`}
+  fb(get){const j=this.$('.jo'),g=this.$('.go'),y=this.$('.ey');if(y)y.onclick=()=>this.bus.send({t:'spy',id:this.id,k:this.scr.k});if(j)j.onclick=()=>{this.jk=!this.jk;j.classList.toggle('on',this.jk);j.setAttribute('aria-pressed',this.jk);j.querySelector('i').textContent=this.me().j-(this.jk?1:0)};g.onclick=()=>this.send(get(),this.jk);this.rdy=ok=>{g.disabled=!ok;this.auto=ok?()=>this.send(get(),this.jk):null}}
   k_pick(c,two){this.bd.className='bd an';const pl=this.s.pl.filter(p=>p.on);let v=[];
     this.bd.innerHTML=this.q(c)+`<div class="fs ${pl.length>8?'x':''}">${pl.map(p=>`<button data-i="${p.id}" style="--c:${p.c}"><span data-f="${p.id}">${this.fimg(p.id)}</span>${esc(p.n)}</button>`).join('')}</div>`+this.ft(c);
     this.fb(()=>two?v:v[0]);this.$('.fs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;if(two){v=v.includes(i)?v.filter(x=>x!==i):[...v,i].slice(-2)}else v=[i];this.bd.querySelectorAll('.fs button').forEach(x=>x.classList.toggle('on',v.includes(x.dataset.i)));this.rdy(v.length===(two?2:1))}}
   k_pair(c){this.k_pick(c,true)}
-  k_opts(c){this.bd.className='bd an';let v=null;const mine=c.mine?.[this.id]||[];
-    this.bd.innerHTML=this.q(c)+`<div class="os ${c.let?'lt':''} ${c.opts.length>4&&!c.let?'sm':''}">${c.opts.map((o,i)=>`<button data-i="${i}" ${mine.includes(i)?'disabled':''}>${c.let?`<b>${String.fromCharCode(65+i)}</b>`:''}${esc(o)}</button>`).join('')}</div>`+this.ft(c);
-    this.fb(()=>v);this.$('.os').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;v=+b.dataset.i;this.bd.querySelectorAll('.os button').forEach(x=>x.classList.toggle('on',x===b));this.rdy(true)}}
+  k_opts(c){this.bd.className='bd an';let v=null;const mine=c.mine?.[this.id]||[],T=c.th?(this.ths?.k===c.k?this.ths.l:[]):null,LUPA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg>';
+    this.bd.innerHTML=this.q(c)+`<div class="os ${T?'fo2 n'+(c.ar<1?c.th>8?5:c.th>3?4:3:c.th>9?4:c.th===4||c.th<3?2:3):c.let?'lt':''} ${c.opts.length>4&&!c.let?'sm':''}">${c.opts.map((o,i)=>T?`<div class="${mine.includes(i)?'no':''}"><button data-i="${i}" ${mine.includes(i)?'disabled':''} aria-label="${String.fromCharCode(65+i)} ${esc(o)}"><span class="th" style="aspect-ratio:${c.ar}">${T[i]?`<img src="${T[i]}" alt="">`:''}</span><b>${String.fromCharCode(65+i)}</b>${mine.includes(i)?`<em>${tx('mine2')}</em>`:''}</button><button class="lu" data-z="${i}" aria-label="+">${LUPA}</button></div>`:`<button data-i="${i}" ${mine.includes(i)?'disabled':''}>${c.let?`<b>${String.fromCharCode(65+i)}</b>`:''}${esc(o)}</button>`).join('')}</div>`+this.ft(c);
+    if(T&&T.filter(Boolean).length<c.th)this.wimg=Date.now();
+    this.fb(()=>v);this.$('.os').onclick=e=>{const z=e.target.closest('[data-z]');if(z){const x=this.ths?.k===c.k&&this.ths.l[z.dataset.z];if(!x)return;const d=document.createElement('button');d.className='gr';d.innerHTML=`<img src="${x}" alt="">`;d.onclick=()=>d.remove();this.bd.append(d);return}
+      const b=e.target.closest('button');if(!b||b.disabled)return;v=+b.dataset.i;this.bd.querySelectorAll('.os [data-i]').forEach(x=>x.classList.toggle('on',x===b));this.rdy(true)}}
   nums(a,b){return`<div class="ns">${[...Array(b-a+1)].map((_,i)=>`<button data-n="${a+i}">${a+i}</button>`).join('')}</div>`}
-  k_scale(c){this.bd.className='bd an';let v;this.bd.innerHTML=this.q(c)+this.nums(0,10)+this.ft(c);this.fb(()=>v);this.$('.ns').onclick=e=>{const b=e.target.closest('button');if(!b)return;v=+b.dataset.n;this.bd.querySelectorAll('.ns button').forEach(x=>x.classList.toggle('on',x===b));this.rdy(true)}}
+  k_scale(c){this.bd.className='bd an';let v;const de=[...Array(11)].map((_,i)=>`<button data-n="${i}" tabindex="-1">${i}</button>`).join('');
+    this.bd.innerHTML=this.q(c)+`<div class="sld"><output>?</output><div class="rg"><input type="range" min="0" max="10" step="1" value="5" aria-label="0-10"><div class="de">${de}</div></div><p><span>${tx('min0')}</span><span>${tx('max10')}</span></p></div>`+this.ft(c);this.fb(()=>v);
+    const r=this.$('.sld input'),o=this.$('.sld output'),S=this.$('.sld'),u=()=>{if(v!==+r.value){v=+r.value;try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}}o.textContent=v;S.classList.add('on');S.style.setProperty('--v',v);this.bd.querySelectorAll('.de button').forEach((b,i)=>b.classList.toggle('on',i===v));this.rdy(true)};
+    r.oninput=u;r.onpointerup=u;r.onkeyup=e=>{if(e.key.startsWith('Arrow'))u()};this.$('.de').onclick=e=>{const n=e.target.dataset.n;if(n!=null){r.value=n;u()}};if(this.un===c.k&&this.last?.k===c.k){r.value=this.last.v;u()}}
   k_count(c){this.bd.className='bd an';let y=null,n=null;const N=this.s.pl.filter(p=>p.on).length;
     this.bd.innerHTML=this.q(c)+`<div class="seg two yn"><button data-y="1">${tx('yes')}</button><button data-y="0">${tx('no')}</button></div><h3>${tx('howmany')}</h3>`+this.nums(0,N)+this.ft(c);this.fb(()=>({y,n}));
     this.bd.addEventListener('click',this.cl=e=>{const b=e.target.closest('[data-y],[data-n]');if(!b||this.scr!==c)return;const k=b.dataset.y!=null?'y':'n';if(k==='y')y=+b.dataset.y;else n=+b.dataset.n;this.bd.querySelectorAll(`[data-${k}]`).forEach(x=>x.classList.toggle('on',x===b));this.rdy(y!=null&&n!=null)})}

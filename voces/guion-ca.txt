@@ -1,7 +1,7 @@
 fase_quen.mp3	Qui d'aquí…? Vota una persona. Puntues si coincideixes amb la majoria.
 fase_parella.mp3	Tal faràs, tal trobaràs. Tria dues persones. Puntues per cada una que encertis.
 fase_dilema.mp3	Què tria? Una persona tria en secret. La resta endevina.
-fase_escala.mp3	Del 0 al 10. Quina nota es posa? Com més a prop, més punts.
+fase_escala.mp3	Del 0 al 10. Quina nota es posa? Si l'encertes, premi. Si et quedes a un punt, alguna cosa et cau.
 fase_cantos.mp3	Quants som? Confessa en anònim i endevina quants com tu.
 fase_trola.mp3	La trola. Una resposta és veritat. Les altres són conte.
 fase_autor.mp3	Qui ho ha escrit? Respon en secret. Després cal endevinar de qui és cada resposta.

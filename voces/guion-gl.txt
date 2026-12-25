@@ -1,7 +1,7 @@
 fase_quen.mp3	Quen de aquí…? Vota a unha persoa. Puntúas se coincides coa maioría.
 fase_parella.mp3	Tal para cal. Escolle dúas persoas. Puntúas por cada unha que acertes.
 fase_dilema.mp3	Que escolle? Unha persoa escolle en segredo. O resto adiviña.
-fase_escala.mp3	Do 0 ao 10. Que nota se pon? Canto máis cerca, máis puntos.
+fase_escala.mp3	Do 0 ao 10. Que nota se pon? Se acertas, premio. Se quedas a un punto, algo che cae.
 fase_cantos.mp3	Cantos somos? Confesa en anónimo e adiviña cantos coma ti.
 fase_trola.mp3	A trola. Unha resposta é verdade. As demais son conto.
 fase_autor.mp3	Quen o escribiu? Contesta en segredo. Despois hai que adiviñar de quen é cada resposta.

@@ -1,7 +1,7 @@
 fase_quen.mp3	Nor hemendik…? Aukeratu pertsona bat. Gehiengoarekin bat etorriz gero, puntuak.
 fase_parella.mp3	Nor norekin. Aukeratu bi pertsona. Asmatutako bakoitzeko puntuak.
 fase_dilema.mp3	Zer aukeratzen du? Batek isilpean aukeratzen du. Besteek asmatu.
-fase_escala.mp3	0tik 10era. Zer nota jartzen dio bere buruari? Zenbat eta hurbilago, puntu gehiago.
+fase_escala.mp3	0tik 10era. Zer nota jartzen dio bere buruari? Asmatuz gero, saria. Puntu batera geratuz gero, zerbait.
 fase_cantos.mp3	Zenbat gara? Aitortu anonimoki eta asmatu zenbat.
 fase_trola.mp3	Gezurra. Erantzun bat egia da. Besteak ipuinak.
 fase_autor.mp3	Nork idatzi du? Erantzun isilpean. Gero asmatu norena den erantzun bakoitza.
