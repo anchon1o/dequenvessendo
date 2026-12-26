@@ -14,7 +14,7 @@ class Mobil{
     this.sair=o.sair;this.join()}
   $(s){return this.bd.querySelector(s)}
   hi(){return this.bus.send({t:'hi',id:this.id,n:this.n,face:this.face})}
-  fondo(k){const p=papel(FASES[k]?k:'');this.mo.style.setProperty('--bg',p.cor);this.mo.style.setProperty('--so',p.sombra);this.mo.style.setProperty('--pap',p.url);this.mo.style.setProperty('--pr',p.r)}
+  fondo(k){const p=papel(k);this.mo.style.setProperty('--bg',p.cor);this.mo.style.setProperty('--so',p.sombra);this.mo.style.setProperty('--pap',p.url);this.mo.style.setProperty('--pr',p.r)}
   me(){return this.s?.pl.find(p=>p.id===this.id)}
   col(){this.mo.style.setProperty('--c',this.me()?.c||'#F7C331')}
   // ---- entrada
@@ -68,6 +68,7 @@ class Mobil{
     else if(m.t==='img'){this.imgs={[m.key]:m.img};if(this.wimg&&this.scr?.k===m.key)this.render(true)}
     else if(m.t==='th'){if(this.ths?.k!==m.k)this.ths={k:m.k,l:[]};this.ths.l[m.i]=m.img;if(this.scr?.k===m.k){const e=this.bd.querySelector(`.os [data-i="${m.i}"] .th`);if(e)e.innerHTML=`<img src="${m.img}" alt="">`}}
     else if(m.t==='spy'){const e=this.$('.spy');if(e&&this.scr?.k===m.k){e.textContent=m.r.length?tx('spy1')+' '+m.r.map(x=>x[0]+' '+x[1]).join(', '):tx('spy0');if(m.r.length)this.$('.ey')?.remove()}}
+    else if(m.t==='mis')this.misGot(m.m);
     else if(m.t==='full'){this.in=false;this.join()}
     else if(m.t==='st'){this.ls=Date.now();this.s=m;if(m.lang!==LG&&!this.demo)setLG(m.lang);if(!this.in)return;
       if(!this.me()){if(Date.now()-(this.lh||0)>3000){this.lh=Date.now();this.hi()}return}
@@ -79,7 +80,7 @@ class Mobil{
     if(this.wimg&&this.scr?.th&&this.ths?.k===this.scr.k&&this.ths.l.filter(Boolean).length>=this.scr.th)this.wimg=0;
     if(this.wimg&&n-this.wimg>2500){this.wimg=n;this.bus.send({t:'need',id:this.id})}
     if(this.lvf&&n-(this.ll||0)>1500){const i=this.lvf();if(i)this.live(i)}}
-  head(){const p=this.me(),v=this.s.vip===this.id&&this.s.ph==='play';this.hd.innerHTML=`<span class="av" data-f="${this.id}">${this.fimg(this.id)}</span><b>${esc(p.n)}</b><em>${this.s.ph==='play'?p.s:''}</em><span class="clk"></span>${v?`<button class="vip" aria-label="menú"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500"/></svg></button>`:''}`;
+  head(){const p=this.me(),v=this.s.vip===this.id&&this.s.ph==='play';this.hd.innerHTML=`<span class="av" data-f="${this.id}">${this.fimg(this.id)}</span><b>${esc(p.n)}</b><em>${this.s.ph==='play'?p.s:''}</em><span class="clk"></span>${this.mi&&this.s.ph==='play'?`<button class="ms" aria-label="${tx('misT')}">${obx('mision')}</button>`:''}${v?`<button class="vip" aria-label="menú"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500"/></svg></button>`:''}`;this.misHd();
     if(v)this.hd.querySelector('.vip').onclick=()=>{let m=this.mo.querySelector('.menu');if(m){m.remove();return}m=document.createElement('div');m.className='menu';m.innerHTML=[['pause',this.s.pa?'resume':'pause'],['skip','skip'],['end','endg']].map(([a,k])=>`<button class="btn alt" data-a="${a}">${tx(k)}</button>`).join('');m.onclick=e=>{if(e.target.dataset.a)this.bus.send({t:e.target.dataset.a,id:this.id});m.remove()};this.mo.append(m)}}
   fimg(id){const p=this.s?.pl.find(x=>x.id===id);return this.faces[id]?`<img src="${this.faces[id]}" alt="">`:`<b class="ini" style="background:${p?.c}">${esc(p?.n[0]||'?')}</b>`}
   wait(t,sub,k,cb){this.bd.className='bd wt';this.bd.innerHTML=`<div>${k&&OBX[k]?obx(k):''}<h2>${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${cb?`<button class="btn alt ch">${tx('change')}</button>`:''}</div><p class="gan" aria-live="polite"></p>`;this.gan();
@@ -92,7 +93,7 @@ class Mobil{
     if(S.ph==='lobby'||S.ph==='end'){const vip=S.vip===this.id,k='L'+S.ph+vip+LG+JSON.stringify([S.cfg,S.voz,S.plan,S.pl.filter(p=>p.on).length]);if(k===this.key)return;
       if(document.activeElement?.id==='oq'){return}this.key=k;this.scr=null;this.volta=null;this.fondo();this.head();return vip?this.vip():this.lob()}
     const key='P'+c.k;if(key===this.key&&!force){const p=this.me(),e=this.hd.querySelector('em');if(e)e.textContent=p.s;this.gan();return}
-    this.stop();this.key=key;this.scr=c;this.wimg=0;const m=this.mo.querySelector('.menu');if(m)m.remove();this.head();
+    this.stop();this.key=key;this.scr=c;this.wimg=0;const m=this.mo.querySelector('.menu');if(m)m.remove();if(S.ask&&!(c.only&&!c.only.includes(this.id)))this.mo.querySelector('.msh')?.remove();this.head();this.misAbr();
     this.snt=S.done.includes(this.id)&&this.un!==c.k;
     const f=FASES[c.f],ob=f?c.f:c.o;this.fondo(ob);this.volta=null;
     if(this.snt&&S.ask)return this.enviado();
@@ -104,7 +105,7 @@ class Mobil{
   vip(){const S=this.s,c=S.cfg,n=S.pl.filter(p=>p.on).length,set=o=>this.bus.send({t:'cfg',id:this.id,cfg:o}),b=(k,v,t)=>`<button data-k="${k}" data-v="${v}" class="${String(c[k])===String(v)?'on':''}">${t}</button>`;
     this.bd.className='bd vp';this.bd.innerHTML=`<h3>${tx('time')}</h3><div class="seg">${[10,15,30,45,60].map(m=>b('min',m,m+' min')).join('')}</div>
       <div class="seg two">${b('mode','ice',tx('ice'))}${b('mode','pals',tx('pals'))}</div>
-      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['mic','iMic'],['act','iAct'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
+      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['mic','iMic'],['act','iAct'],['mis','iMis'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
       <p class="pln">${n<3?tx('need3'):S.plan?tx('plan',{b:S.plan.b,m:S.plan.min})+(S.plan.turns?'. '+tx('turns',{k:S.plan.turns===1?tx('once'):tx('times',{n:S.plan.turns})}):''):''}</p>
       <button class="btn go" ${n<3?'disabled':''}>${tx(S.ph==='end'?'again':'start')}</button>${this.ownH()}`;
     this.bd.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>set({[e.dataset.k]:e.dataset.k==='min'?+e.dataset.v:e.dataset.v}));
@@ -127,14 +128,14 @@ class Mobil{
       const b=e.target.closest('button');if(!b||b.disabled)return;v=+b.dataset.i;this.bd.querySelectorAll('.os [data-i]').forEach(x=>x.classList.toggle('on',x===b));this.rdy(true)}}
   nums(a,b){return`<div class="ns">${[...Array(b-a+1)].map((_,i)=>`<button data-n="${a+i}">${a+i}</button>`).join('')}</div>`}
   k_scale(c){this.bd.className='bd an';let v;const de=[...Array(11)].map((_,i)=>`<button data-n="${i}" tabindex="-1">${i}</button>`).join('');
-    this.bd.innerHTML=this.q(c)+`<div class="sld"><output>?</output><div class="rg"><input type="range" min="0" max="10" step="1" value="5" aria-label="0-10"><div class="de">${de}</div></div><p><span>${tx('min0')}</span><span>${tx('max10')}</span></p></div>`+this.ft(c);this.fb(()=>v);
+    this.bd.innerHTML=this.q(c)+`<div class="sld"><output>?</output><div class="rg"><input type="range" min="0" max="10" step="1" value="5" aria-label="0-10"><div class="de">${de}</div></div><p><span>${c.ends?esc(c.ends[0]):tx('min0')}</span><span>${c.ends?esc(c.ends[1]):tx('max10')}</span></p></div>`+this.ft(c);this.fb(()=>v);
     const r=this.$('.sld input'),o=this.$('.sld output'),S=this.$('.sld'),u=()=>{if(v!==+r.value){v=+r.value;try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}}o.textContent=v;S.classList.add('on');S.style.setProperty('--v',v);this.bd.querySelectorAll('.de button').forEach((b,i)=>b.classList.toggle('on',i===v));this.rdy(true)};
     r.oninput=u;r.onpointerup=u;r.onkeyup=e=>{if(e.key.startsWith('Arrow'))u()};this.$('.de').onclick=e=>{const n=e.target.dataset.n;if(n!=null){r.value=n;u()}};if(this.un===c.k&&this.last?.k===c.k){r.value=this.last.v;u()}}
   k_count(c){this.bd.className='bd an';let y=null,n=null;const N=this.s.pl.filter(p=>p.on).length;
     this.bd.innerHTML=this.q(c)+`<div class="seg two yn"><button data-y="1">${tx('yes')}</button><button data-y="0">${tx('no')}</button></div><h3>${tx('howmany')}</h3>`+this.nums(0,N)+this.ft(c);this.fb(()=>({y,n}));
     this.bd.addEventListener('click',this.cl=e=>{const b=e.target.closest('[data-y],[data-n]');if(!b||this.scr!==c)return;const k=b.dataset.y!=null?'y':'n';if(k==='y')y=+b.dataset.y;else n=+b.dataset.n;this.bd.querySelectorAll(`[data-${k}]`).forEach(x=>x.classList.toggle('on',x===b));this.rdy(y!=null&&n!=null)})}
-  k_text(c){this.bd.className='bd an tx';this.bd.innerHTML=this.q(c)+`<textarea id="ta" maxlength="${c.max||60}" rows="3"></textarea><div class="fo"><button class="btn go" disabled>${tx('send')}</button></div>`;
-    const t=this.$('#ta');this.fb(()=>t.value.trim());if(this.un===c.k&&this.last?.k===c.k){t.value=this.last.v;this.rdy(true)}t.oninput=()=>this.rdy(t.value.trim().length>0);t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(t.value.trim())this.send(t.value.trim())}}}
+  k_text(c){this.bd.className='bd an tx';const mk=c.marca?.[this.id];this.bd.innerHTML=this.q(c)+(mk!=null?`<div class="mka"><div>${[...Array(11)].map((_,i)=>`<i class="${i===mk?'on':''}">${i===mk?i:''}</i>`).join('')}</div><p><span>${esc(c.ends[0])}</span><span>${esc(c.ends[1])}</span></p></div>`:'')+`<textarea id="ta" maxlength="${c.max||60}" rows="3"></textarea><div class="fo"><button class="btn go" disabled>${tx('send')}</button></div>`;
+    const t=this.$('#ta');this.fb(()=>t.value.trim());if(this.un===c.k&&this.last?.k===c.k){t.value=this.last.v;this.rdy(true)}t.oninput=()=>{if(c.one)t.value=t.value.replace(/\s+/g,'');this.rdy(t.value.trim().length>0)};t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(t.value.trim())this.send(t.value.trim())}}}
   k_photo(c,modo=0){this.stop();if(this.bk!==c.k){this.bor=null;this.bk=c.k}this.bd.className='bd '+(modo?'pn':'ca');this.bd.innerHTML=this.q(c)+`<div class="bar">${this.tabs(modo)}</div><div class="zo"></div>`;this.tabw(m=>this.k_photo(c,m));const f=v=>this.send(v);modo?this.lenzo(f,true):this.cam(f,true)}
   // unha foto do carrete do móbil, sen recortar
   k_gal(c){this.bd.className='bd gl';let v=null;this.bd.innerHTML=this.q(c)+`<div class="gv">${obx('carrete')}</div><p class="gh">${tx('galH')}</p><div class="row"><label class="btn alt gf"><span>${tx('pickf')}</span><input type="file" accept="image/*" hidden></label><button class="btn go" disabled>${tx('send')}</button></div><button class="btn lnk ps">${tx('pass')}</button>`;

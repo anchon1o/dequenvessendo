@@ -615,6 +615,120 @@ O videoxogo máis barato do mundo|El videojuego más barato del mundo|El videojo
 Un tenor cun pé atrapado na porta|Un tenor con un pie pillado en la puerta|Un tenor amb un peu enxampat a la porta|Oina atean harrapatuta duen tenor bat
 Unha lavadora no centrifugado|Una lavadora en el centrifugado|Una rentadora centrifugant|Garbigailu bat zentrifugatzen
 Un monstro que ten cóxegas|Un monstruo que tiene cosquillas|Un monstre que té pessigolles|Kilimak dituen munstro bat
+`),
+punto:bank(`
+Cutre / Elegante|Cutre / Elegante|Cutre / Elegant|Kaskarra / Dotorea
+Aburrido / Emocionante|Aburrido / Emocionante|Avorrit / Emocionant|Aspergarria / Zirraragarria
+Cheira mal / Cheira ben|Huele mal / Huele bien|Fa mala olor / Fa bona olor|Usain txarra / Usain ona
+Seguro / Perigoso|Seguro / Peligroso|Segur / Perillós|Segurua / Arriskutsua
+Barato / Caro|Barato / Caro|Barat / Car|Merkea / Garestia
+Fácil / Imposible|Fácil / Imposible|Fàcil / Impossible|Erraza / Ezinezkoa
+Dá pena / Dá envexa|Da pena / Da envidia|Fa pena / Fa enveja|Pena ematen du / Inbidia ematen du
+Inútil / Imprescindible|Inútil / Imprescindible|Inútil / Imprescindible|Alferrikakoa / Ezinbestekoa
+Discreto / Escandaloso|Discreto / Escandaloso|Discret / Escandalós|Diskretua / Eskandalagarria
+Antigo / Moderno|Antiguo / Moderno|Antic / Modern|Zaharra / Modernoa
+Para un martes / Para unha voda|Para un martes / Para una boda|Per a un dimarts / Per a un casament|Astearte baterako / Ezkontza baterako
+Mala idea / Boa idea|Mala idea / Buena idea|Mala idea / Bona idea|Ideia txarra / Ideia ona
+Silencioso / Ruidoso|Silencioso / Ruidoso|Silenciós / Sorollós|Isila / Zaratatsua
+Perdoable / Imperdoable|Perdonable / Imperdonable|Perdonable / Imperdonable|Barkagarria / Barkaezina
+Lento / Rápido|Lento / Rápido|Lent / Ràpid|Motela / Azkarra
+Romántico / Nada romántico|Romántico / Nada romántico|Romàntic / Gens romàntic|Erromantikoa / Batere erromantikoa ez
+Normal / Raro raro|Normal / Raro raro|Normal / Estrany estrany|Normala / Oso arraroa
+Sobrevalorado / Infravalorado|Sobrevalorado / Infravalorado|Sobrevalorat / Infravalorat|Gainbaloratua / Gutxietsia
+Pecado pequeno / Pecado mortal|Pecado pequeño / Pecado mortal|Pecat petit / Pecat mortal|Bekatu txikia / Bekatu mortala
+Cóntallo a todos / Lévao á tumba|Cuéntaselo a todos / Llévatelo a la tumba|Explica-ho a tothom / Emporta-t'ho a la tomba|Kontatu denei / Eraman hilobira
+Dura pouco / Dura para sempre|Dura poco / Dura para siempre|Dura poc / Dura per sempre|Gutxi irauten du / Betiko irauten du
+Dá risa / Dá medo|Da risa / Da miedo|Fa riure / Fa por|Barregarria / Beldurgarria
+Comida triste / Comida de festa|Comida triste / Comida de fiesta|Menjar trist / Menjar de festa|Janari tristea / Jaiko janaria
+Non o faría nunca / Fágoo cada semana|No lo haría nunca / Lo hago cada semana|No ho faria mai / Ho faig cada setmana|Ez nuke inoiz egingo / Astero egiten dut
+*Moi noso / Nada noso|Muy nuestro / Nada nuestro|Molt nostre / Gens nostre|Oso gurea / Batere gurea ez
++Mal regalo / Bo regalo|Mal regalo / Buen regalo|Mal regal / Bon regal|Opari txarra / Opari ona
+`),
+partir:bank(`
+Daríanche un millón de euros, pero…|Te darían un millón de euros, pero…|Et donarien un milió d'euros, però…|Milioi bat euro emango lizukete, baina…
+Terías casa gratis para sempre, pero…|Tendrías casa gratis para siempre, pero…|Tindries casa gratis per sempre, però…|Etxea doan izango zenuke betiko, baina…
+Podes voar, pero só…|Puedes volar, pero solo…|Pots volar, però només…|Hegan egin dezakezu, baina bakarrik…
+Coñeces ao amor da túa vida, pero…|Conoces al amor de tu vida, pero…|Coneixes l'amor de la teva vida, però…|Zure bizitzako maitasuna ezagutzen duzu, baina…
+Non volves traballar nunca, pero…|No vuelves a trabajar nunca, pero…|No tornes a treballar mai més, però…|Ez duzu berriro lanik egingo, baina…
+Vives ata os 150 anos, pero…|Vives hasta los 150 años, pero…|Vius fins als 150 anys, però…|150 urte arte biziko zara, baina…
+Comes todo o que queiras sen engordar, pero…|Comes todo lo que quieras sin engordar, pero…|Menges tot el que vulguis sense engreixar-te, però…|Nahi duzun guztia jaten duzu loditu gabe, baina…
+Es a persoa máis famosa do país, pero…|Eres la persona más famosa del país, pero…|Ets la persona més famosa del país, però…|Herrialdeko pertsonarik ospetsuena zara, baina…
+Podes falar cos animais, pero…|Puedes hablar con los animales, pero…|Pots parlar amb els animals, però…|Animaliekin hitz egin dezakezu, baina…
+Invítante a unha viaxe á Lúa, pero…|Te invitan a un viaje a la Luna, pero…|Et conviden a un viatge a la Lluna, però…|Ilargira bidaia bat eskaintzen dizute, baina…
+Toda a xente que coñeces fai o que lle digas, pero…|Toda la gente que conoces hace lo que le digas, pero…|Tota la gent que coneixes fa el que li dius, però…|Ezagutzen duzun jende guztiak zuk esandakoa egiten du, baina…
+Volves ter vinte anos, pero…|Vuelves a tener veinte años, pero…|Tornes a tenir vint anys, però…|Berriro hogei urte dituzu, baina…
+Sabes tocar calquera instrumento, pero…|Sabes tocar cualquier instrumento, pero…|Saps tocar qualsevol instrument, però…|Edozein instrumentu jotzen dakizu, baina…
+Nunca máis tes que durmir, pero…|Nunca más tienes que dormir, pero…|No has de dormir mai més, però…|Ez duzu berriro lo egin beharrik, baina…
+Regálanche un restaurante, pero…|Te regalan un restaurante, pero…|Et regalen un restaurant, però…|Jatetxe bat oparitzen dizute, baina…
+Podes ver o futuro, pero só…|Puedes ver el futuro, pero solo…|Pots veure el futur, però només…|Etorkizuna ikus dezakezu, baina bakarrik…
+Tes un mes máis de vacacións, pero…|Tienes un mes más de vacaciones, pero…|Tens un mes més de vacances, però…|Hilabete gehiago duzu oporretan, baina…
+O teu can vivirá cen anos, pero…|Tu perro vivirá cien años, pero…|El teu gos viurà cent anys, però…|Zure txakurra ehun urte biziko da, baina…
+Quedas co coche dos teus soños, pero…|Te quedas con el coche de tus sueños, pero…|Et quedes amb el cotxe dels teus somnis, però…|Zure ametsetako autoa duzu, baina…
+Es invisible cando queiras, pero…|Eres invisible cuando quieras, pero…|Ets invisible quan vulguis, però…|Ikusezin izan zaitezke nahi duzunean, baina…
+*Marchamos todos xuntos de viaxe, pero…|Nos vamos todos juntos de viaje, pero…|Marxem tots junts de viatge, però…|Denok elkarrekin bidaiatzen dugu, baina…
++Tócache o Gordo de Nadal, pero…|Te toca el Gordo de Navidad, pero…|Et toca la Grossa de Nadal, però…|Gabonetako Sari Nagusia tokatzen zaizu, baina…
+`),
+palabra:bank(`
+O Camiño de Santiago|El Camino de Santiago|El Camí de Sant Jaume|Donejakue bidea
+Unha voda|Una boda|Un casament|Ezkontza bat
+A sesta|La siesta|La migdiada|Siesta
+O primeiro bico|El primer beso|El primer petó|Lehen musua
+Un luns pola mañá|Un lunes por la mañana|Un dilluns al matí|Astelehen goiza
+A casa dos avós|La casa de los abuelos|La casa dels avis|Aitona-amonen etxea
+Un karaoke|Un karaoke|Un karaoke|Karaoke bat
+O grupo de WhatsApp da familia|El grupo de WhatsApp de la familia|El grup de WhatsApp de la família|Familiako WhatsApp taldea
+Perder o avión|Perder el avión|Perdre l'avió|Hegazkina galtzea
+A veciña|La vecina|La veïna|Auzokoa
+Unha mudanza|Una mudanza|Una mudança|Etxe-aldaketa
+O dentista|El dentista|El dentista|Dentista
+Unha verbena de verán|Una verbena de verano|Una revetlla d'estiu|Udako berbena
+A resaca|La resaca|La ressaca|Biharamuna
+O carné de conducir|El carné de conducir|El carnet de conduir|Gidabaimena
+Unha acampada con choiva|Una acampada con lluvia|Una acampada amb pluja|Kanpaldia euripean
+O exame final|El examen final|L'examen final|Azken azterketa
+A lotería|La lotería|La loteria|Loteria
+Un tupper da nai|Un táper de la madre|Una carmanyola de la mare|Amaren tupperra
+Unha película de medo|Una película de miedo|Una pel·lícula de por|Beldurrezko film bat
+O recreo|El recreo|El pati|Jolasaldia
+Unha ópera|Una ópera|Una òpera|Opera bat
+O despertador|El despertador|El despertador|Iratzargailua
+Unha entrevista de traballo|Una entrevista de trabajo|Una entrevista de feina|Lan-elkarrizketa
+*A primeira vez que nos vimos|La primera vez que nos vimos|La primera vegada que ens vam veure|Elkar ikusi genuen lehen aldia
+*A nosa peor cea|Nuestra peor cena|El nostre pitjor sopar|Gure afaririk txarrena
+*A viaxe que nunca fixemos|El viaje que nunca hicimos|El viatge que no vam fer mai|Inoiz egin ez dugun bidaia
+*O segredo que xa sabe todo o mundo|El secreto que ya sabe todo el mundo|El secret que ja sap tothom|Denek dakiten sekretua
++A cabalgata de Reis|La cabalgata de Reyes|La cavalcada de Reis|Erregeen kabalkada
++As uvas|Las uvas|El raïm de Cap d'Any|Mahatsak
+`),
+mision:bank(`
+Que alguén diga «caldo»|Que alguien diga «caldo»|Que algú digui «brou»|Norbaitek «salda» esatea
+Que alguén che traia algo de beber|Que alguien te traiga algo de beber|Que algú et porti alguna cosa per beure|Norbaitek zerbait edateko ekartzea
+Que alguén che dea a razón tres veces|Que alguien te dé la razón tres veces|Que algú et doni la raó tres vegades|Norbaitek hiru aldiz arrazoia ematea
+Que alguén cante unhas notas|Que alguien cante unas notas|Que algú canti unes notes|Norbaitek nota batzuk abestea
+Que alguén mire debaixo da mesa ou do sofá|Que alguien mire debajo de la mesa o del sofá|Que algú miri sota la taula o el sofà|Norbaitek mahai edo sofa azpira begiratzea
+Que alguén che ensine unha foto do móbil|Que alguien te enseñe una foto del móvil|Que algú t'ensenyi una foto del mòbil|Norbaitek mugikorreko argazki bat erakustea
+Que alguén conte algo da súa infancia|Que alguien cuente algo de su infancia|Que algú expliqui alguna cosa de la seva infància|Norbaitek haurtzaroko zerbait kontatzea
+Que alguén che pregunte se estás ben|Que alguien te pregunte si estás bien|Que algú et pregunti si estàs bé|Norbaitek ondo zauden galdetzea
+Que alguén imite a outra persoa|Que alguien imite a otra persona|Que algú imiti una altra persona|Norbaitek beste bat imitatzea
+Que alguén fale do tempo que fai|Que alguien hable del tiempo que hace|Que algú parli del temps que fa|Norbaitek eguraldiaz hitz egitea
+Que alguén che choque a man|Que alguien te choque la mano|Que algú et xoqui la mà|Norbaitek zuri eskua jotzea
+Que alguén diga unha palabra noutro idioma|Que alguien diga una palabra en otro idioma|Que algú digui una paraula en un altre idioma|Norbaitek beste hizkuntza batean hitz bat esatea
+Que alguén cambie de sitio|Que alguien cambie de sitio|Que algú canviï de lloc|Norbait lekuz aldatzea
+Que alguén mencione unha película vella|Que alguien mencione una película vieja|Que algú esmenti una pel·lícula vella|Norbaitek film zahar bat aipatzea
+Que alguén che faga un eloxio|Que alguien te haga un cumplido|Que algú et faci un compliment|Norbaitek zuri lausengu bat egitea
+Que alguén discuta sobre a tortilla|Que alguien discuta sobre la tortilla|Que algú discuteixi sobre la truita|Norbaitek tortillari buruz eztabaidatzea
+Que alguén mire a hora porque ti o dis|Que alguien mire la hora porque tú lo dices|Que algú miri l'hora perquè tu ho dius|Norbaitek ordua begiratzea zuk esanda
+Que alguén nomee un animal|Que alguien nombre un animal|Que algú anomeni un animal|Norbaitek animalia bat aipatzea
+Que alguén se erga por algo que inventaches|Que alguien se levante por algo que te has inventado|Que algú s'aixequi per una cosa que t'has inventat|Norbait altxatzea zuk asmatutako zerbaitengatik
+Que alguén che pida perdón|Que alguien te pida perdón|Que algú et demani perdó|Norbaitek zuri barkamena eskatzea
+Que alguén faga un ruído de animal|Que alguien haga un ruido de animal|Que algú faci un soroll d'animal|Norbaitek animalia baten hotsa egitea
+Que alguén explique unha receita|Que alguien explique una receta|Que algú expliqui una recepta|Norbaitek errezeta bat azaltzea
+Que alguén repita algo que dixeches ti|Que alguien repita algo que has dicho tú|Que algú repeteixi una cosa que has dit tu|Norbaitek zuk esandako zerbait errepikatzea
+Que alguén diga «non me acordo»|Que alguien diga «no me acuerdo»|Que algú digui «no me'n recordo»|Norbaitek «ez naiz gogoratzen» esatea
+*Que alguén saque unha historia vella do grupo|Que alguien saque una historia vieja del grupo|Que algú tregui una història vella del grup|Norbaitek taldeko istorio zahar bat ateratzea
+*Que alguén defenda a unha persoa que non está|Que alguien defienda a una persona que no está|Que algú defensi una persona que no hi és|Norbaitek hemen ez dagoen bat defendatzea
++Que alguén fale do que lle trouxeron os Reis ou Papá Noel|Que alguien hable de lo que le trajeron los Reyes o Papá Noel|Que algú parli del que li van portar els Reis o el Pare Noel|Norbaitek Erregeek edo Olentzerok ekarritakoaz hitz egitea
++Que alguén tararee unha panxoliña|Que alguien tararee un villancico|Que algú taral·legi una nadala|Norbaitek gabon-kanta bat ahopean abestea
 `)};
 
 /* Interface: [gl, es, ca, eu] */
@@ -700,6 +814,29 @@ telB:['Cal rematou mellor?','¿Cuál ha acabado mejor?','Quin ha acabat millor?'
 certa:['Certa','Cierta','Certa','Egia'],falsa:['Falsa','Falsa','Falsa','Gezurra'],cal:['Cal é a mentira?','¿Cuál es la mentira?','Quina és la mentida?','Zein da gezurra?'],
 grava:['Toca e fai o son','Toca y haz el sonido','Toca i fes el so','Ukitu eta egin soinua'],gravando:['Gravando…','Grabando…','Gravant…','Grabatzen…'],oir:['Escoitar','Escuchar','Escoltar','Entzun'],
 nomic:['Sen permiso de micrófono','Sin permiso de micrófono','Sense permís de micròfon','Mikrofonorako baimenik gabe'],mellorS:['Cal soou mellor?','¿Cuál ha sonado mejor?','Quin ha sonat millor?','Zeinek egin du hobeto?'],
+iMis:['Misións','Misiones','Missions','Misioak'],
+punW:['Que pista poñerías xusto nese punto?','¿Qué pista pondrías justo en ese punto?','Quina pista posaries just en aquest punt?','Zer pista jarriko zenuke puntu horretan bertan?'],
+punN:['Escribe algo que estea xusto aí. Se é dalguén da mesa, mellor','Escribe algo que esté justo ahí. Si es de alguien de la mesa, mejor','Escriu alguna cosa que estigui just aquí. Si és d\'algú de la taula, millor','Idatzi puntu horretan dagoen zerbait. Mahaiko norbaitena bada, hobe'],
+punD:['Onde o puxo {n}?','¿Dónde lo ha puesto {n}?','On ho ha posat {n}?','Non jarri du {n}(e)k?'],
+parW:['Remata a frase para dividir a mesa pola metade','Acaba la frase para dividir la mesa por la mitad','Acaba la frase per dividir la taula per la meitat','Amaitu esaldia mahaia erditik zatitzeko'],
+parV:['E ti, aceptarías?','Y tú, ¿aceptarías?','I tu, ho acceptaries?','Eta zuk, onartuko zenuke?'],parS:['Si','Sí','Sí','Bai'],parN:['Non','No','No','Ez'],
+palT:['Unha soa palabra para {n}','Una sola palabra para {n}','Una sola paraula per a {n}','Hitz bakar bat {n}(r)entzat'],
+palR:['As pistas repetidas bórranse','Las pistas repetidas se borran','Les pistes repetides s\'esborren','Errepikatutako pistak ezabatu egiten dira'],
+palN:['Unha soa palabra. Se alguén pon a mesma, bórranse as dúas','Una sola palabra. Si alguien pone la misma, se borran las dos','Una sola paraula. Si algú posa la mateixa, s\'esborren totes dues','Hitz bakar bat. Beste batek bera jartzen badu, biak ezabatzen dira'],
+palQ:['{n} ten que adiviñar a esta persoa','{n} tiene que adivinar a esta persona','{n} ha d\'endevinar aquesta persona','{n}(e)k pertsona hau asmatu behar du'],palX:['{n} ten que adiviñar isto','{n} tiene que adivinar esto','{n} ha d\'endevinar això','{n}(e)k hau asmatu behar du'],
+palP:['As túas pistas, {n}','Tus pistas, {n}','Les teves pistes, {n}','Zure pistak, {n}'],palB:['Repetida','Repetida','Repetida','Errepikatua'],
+palQ2:['De quen falan?','¿De quién hablan?','De qui parlen?','Noretaz ari dira?'],palX2:['De que falan?','¿De qué hablan?','De què parlen?','Zertaz ari dira?'],
+palS:['Era «{x}»!','¡Era «{x}»!','Era «{x}»!','«{x}» zen!'],palF:['Era «{x}»','Era «{x}»','Era «{x}»','«{x}» zen'],palD:['{n} dixo «{x}»','{n} ha dicho «{x}»','{n} ha dit «{x}»','{n}(e)k «{x}» esan du'],
+misT:['A misión secreta','La misión secreta','La missió secreta','Misio sekretua'],
+misH:['Está no sobre do teu móbil. Cúmprea antes do final, sen que se note.','Está en el sobre de tu móvil. Cúmplela antes del final, sin que se note.','És al sobre del teu mòbil. Compleix-la abans del final, sense que es noti.','Zure mugikorreko gutun-azalean dago. Bete amaiera baino lehen, inor konturatu gabe.'],
+misI:['Cando alguén caia, dío aquí. Non pode ser pedíndollo.','Cuando alguien caiga, dilo aquí. No vale pedírselo.','Quan algú hi caigui, digues-ho aquí. No val demanar-l\'hi.','Norbait erortzen denean, esan hemen. Ez du balio eskatzeak.'],
+misO:['Xa caeu alguén','Ya ha caído alguien','Ja hi ha caigut algú','Norbait erori da'],misM:['Cambiar de misión (só unha vez)','Cambiar de misión (solo una vez)','Canviar de missió (només una vegada)','Misioa aldatu (behin bakarrik)'],
+misW:['Quen caeu?','¿Quién ha caído?','Qui hi ha caigut?','Nor erori da?'],misD:['Feito: caeu {n}','Hecho: ha caído {n}','Fet: hi ha caigut {n}','Eginda: {n} erori da'],misU:['Desfacer','Deshacer','Desfer','Desegin'],misZ:['Pechar','Cerrar','Tancar','Itxi'],
+misR:['As misións secretas','Las misiones secretas','Les missions secretes','Misio sekretuak'],misC:['{n} persoas din que a cumpriron','{n} personas dicen que la han cumplido','{n} persones diuen que l\'han complert','{n} lagunek bete dutela diote'],misC1:['Unha persoa di que a cumpriu','Una persona dice que la ha cumplido','Una persona diu que l\'ha complert','Lagun batek bete duela dio'],
+misQ:['De quen era esta misión?','¿De quién era esta misión?','De qui era aquesta missió?','Norena zen misio hau?'],misE:['Era de {a}, e caeu {b}','Era de {a}, y cayó {b}','Era de {a}, i hi va caure {b}','{a}(r)ena zen, eta {b} erori zen'],misE1:['Caeu {b}','Cayó {b}','Hi va caure {b}','{b} erori zen'],
+misK:['{n}, é verdade?','{n}, ¿es verdad?','{n}, és veritat?','{n}, egia da?'],misSi:['Caín, si','Caí, sí','Hi vaig caure, sí','Erori nintzen, bai'],misNo:['Iso non pasou','Eso no pasó','Això no va passar','Hori ez zen gertatu'],
+misG:['Cumprida, e case ninguén o viu','Cumplida, y casi nadie lo vio','Complerta, i gairebé ningú ho va veure','Beteta, eta ia inork ez zuen ikusi'],misP:['Cumprida, pero notóuselle','Cumplida, pero se le notó','Complerta, però se li va notar','Beteta, baina nabaritu zitzaion'],misX:['Non vale: a mesa ten memoria','No vale: la mesa tiene memoria','No val: la taula té memòria','Ez du balio: mahaiak memoria du'],
+misL:['Isto era o que andaba cada quen','En esto andaba cada cual','En això anava cadascú','Honetan zebilen bakoitza'],misN:['Quedou sen facer','Se quedó sin hacer','Va quedar sense fer','Egin gabe geratu zen'],misS:['Misións cumpridas: {n} de {m}','Misiones cumplidas: {n} de {m}','Missions complertes: {n} de {m}','Betetako misioak: {m}(e)tik {n}'],
 iMic:['Micrófono','Micrófono','Micròfon','Mikrofonoa'],iAct:['Retos','Retos','Reptes','Erronkak'],
 ev:['A veciña mete o fuciño','La vecina mete las narices','La veïna hi fica el nas','Auzokoak sudurra sartzen du'],
 ev_dobre:['Esta fase vale dobre','Esta fase vale doble','Aquesta fase val doble','Fase honek bikoitza balio du'],
@@ -797,6 +934,9 @@ reto:{n:['A que non te atreves','A que no te atreves','A que no t\'hi atreveixes
 telef:{n:['Teléfono estragado','Teléfono escacharrado','Telèfon espatllat','Telefono hondatua'],h:['Escribe unha frase. Outra persoa debúxaa. Outra di o que ve. A ver como remata.','Escribe una frase. Otra persona la dibuja. Otra dice lo que ve. A ver cómo acaba.','Escriu una frase. Una altra persona la dibuixa. Una altra diu què hi veu. A veure com acaba.','Idatzi esaldi bat. Beste batek marraztuko du. Beste batek ikusten duena esango du. Ea nola amaitzen den.'],bg:'#0D6B63',w:'#1F8E84'},
 tres:{n:['Dúas certas e unha falsa','Dos ciertas y una falsa','Dues certes i una falsa','Bi egia eta gezur bat'],h:['Conta tres cousas de ti. Unha ten que ser mentira.','Cuenta tres cosas de ti. Una tiene que ser mentira.','Explica tres coses de tu. Una ha de ser mentida.','Kontatu zutaz hiru gauza. Batek gezurra izan behar du.'],bg:'#7A5410',w:'#A1731F'},
 son:{n:['Faino coa boca','Hazlo con la boca','Fes-ho amb la boca','Egin ahoarekin'],h:['Tes catro segundos e o micrófono. Imita o son que toque e gaña o voto da mesa.','Tienes cuatro segundos y el micrófono. Imita el sonido que toque y gana el voto de la mesa.','Tens quatre segons i el micròfon. Imita el so que toqui i guanya el vot de la taula.','Lau segundo eta mikrofonoa dituzu. Imitatu tokatzen den soinua eta irabazi mahaiaren botoa.'],bg:'#9C3A74',w:'#C05A97'},
+punto:{n:['En que punto?','¿En qué punto?','En quin punt?','Zein puntutan?'],h:['Dá unha pista que estea xusto no teu punto secreto. O resto ten que atopalo.','Da una pista que esté justo en tu punto secreto. El resto tiene que encontrarlo.','Dona una pista que estigui just al teu punt secret. La resta l\'ha de trobar.','Eman zure puntu sekretuan dagoen pista bat. Besteek aurkitu behar dute.'],bg:'#1B5E8C',w:'#2F7FB3'},
+partir:{n:['Partir a mesa','Partir la mesa','Partir la taula','Mahaia zatitu'],h:['Remata a frase. Gañas máis canto máis igualados queden os sis e os nons.','Acaba la frase. Ganas más cuanto más igualados queden los síes y los noes.','Acaba la frase. Guanyes més com més igualats quedin els sís i els nos.','Amaitu esaldia. Zenbat eta berdinago baiak eta ezak, orduan eta gehiago irabazi.'],bg:'#7A2E12',w:'#A34A22'},
+palabra:{n:['Unha soa palabra','Una sola palabra','Una sola paraula','Hitz bakar bat'],h:['Unha persoa adiviña coas pistas do resto. As pistas repetidas bórranse.','Una persona adivina con las pistas del resto. Las pistas repetidas se borran.','Una persona endevina amb les pistes de la resta. Les pistes repetides s\'esborren.','Batek besteen pistekin asmatzen du. Errepikatutako pistak ezabatu egiten dira.'],bg:'#3E6B1F',w:'#5C9132'},
 telepa:{n:['Telepatía','Telepatía','Telepatia','Telepatia'],h:['Escribide todos a mesma palabra, sen falar. Canta máis xente coincida, máis puntos.','Escribid todos la misma palabra, sin hablar. Cuanta más gente coincida, más puntos.','Escriviu tots la mateixa paraula, sense parlar. Com més gent coincideixi, més punts.','Idatzi denok hitz bera, hitz egin gabe. Zenbat eta jende gehiago bat etorri, orduan eta puntu gehiago.'],bg:'#5A2A86',w:'#7B45AD'},
 tieu:{n:['Ti ou eu','Tú o yo','Tu o jo','Zu ala ni'],h:['Dúas persoas contestan por separado. Coincidirán?','Dos personas contestan por separado. ¿Coincidirán?','Dues persones responen per separat. Coincidiran?','Bi pertsonak nork bere aldetik erantzuten dute. Bat etorriko dira?'],bg:'#8A3B12',w:'#B4561F'},
 carrete:{n:['Do meu carrete','De mi carrete','Del meu carret','Nire argazkietatik'],h:['Busca unha foto no teu móbil. Despois adiviñamos de quen é.','Busca una foto en tu móvil. Después adivinamos de quién es.','Busca una foto al teu mòbil. Després endevinem de qui és.','Bilatu argazki bat zure mugikorrean. Gero norena den asmatuko dugu.'],bg:'#1C6B4A',w:'#2F8C65'}

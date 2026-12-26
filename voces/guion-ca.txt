@@ -16,6 +16,9 @@ fase_reto.mp3	A que no t'hi atreveixes. Una persona té un repte. La resta apost
 fase_telef.mp3	Telèfon espatllat. Escriu una frase. Una altra persona la dibuixa. Una altra diu què hi veu. A veure com acaba.
 fase_tres.mp3	Dues certes i una falsa. Explica tres coses de tu. Una ha de ser mentida.
 fase_son.mp3	Fes-ho amb la boca. Tens quatre segons i el micròfon. Imita el so que toqui i guanya el vot de la taula.
+fase_punto.mp3	En quin punt? Dona una pista que estigui just al teu punt secret. La resta l'ha de trobar.
+fase_partir.mp3	Partir la taula. Acaba la frase. Guanyes més com més igualats quedin els sís i els nos.
+fase_palabra.mp3	Una sola paraula. Una persona endevina amb les pistes de la resta. Les pistes repetides s'esborren.
 fase_telepa.mp3	Telepatia. Escriviu tots la mateixa paraula, sense parlar. Com més gent coincideixi, més punts.
 fase_tieu.mp3	Tu o jo. Dues persones responen per separat. Coincidiran?
 fase_carrete.mp3	Del meu carret. Busca una foto al teu mòbil. Després endevinem de qui és.
@@ -88,6 +91,21 @@ sorpresa_1.mp3	Això estava massa tranquil per al meu gust
 ego_0.mp3	Aquí hi ha qui es vota sol. No dic noms, que ja es veuen
 ego_1.mp3	Votar-se a un mateix també és estimar-se
 ego_2.mp3	L'egoisme també es paga en aquesta casa. Preneu-ne nota
+mision_0.mp3	Mireu el mòbil, que cadascú té una missió. I que ningú no et noti res
+raro_0.mp3	Hi ha qui avui va molt estrany. Jo només dic això
+raro_1.mp3	Jo ja he vist alguna cosa. Però callo, que em diverteix
+misfin_0.mp3	Ara sí. A veure qui ha estat embolicant tota la nit
+misnada_0.mp3	Ningú no ha complert la seva. Quina poca traça
+fina_0.mp3	Això sí que és entendre's
+fina_1.mp3	Mireu que bé que afineu
+torta_0.mp3	Aquest punt és en una altra província
+torta_1.mp3	Això passa per no escoltar
+metade_0.mp3	Taula partida. Ara a veure qui l'enganxa
+metade_1.mp3	Meitat i meitat. Així comencen les guerres a les famílies
+unanime_0.mp3	Això no parteix ni un pa de pessic
+unanime_1.mp3	Doncs sí que ho teniu clar
+repe_0.mp3	Dues d'iguals, dues fora. Per copiar
+repe_1.mp3	A qui se li acut el mateix, es queda sense res
 quen_0.mp3	Qui d'aquí fa cara d'arribar sempre tard?
 quen_1.mp3	Qui sobreviuria més temps en una illa deserta?
 quen_2.mp3	Qui cauria primer en una pel·lícula de terror?
@@ -577,3 +595,51 @@ son_26.mp3	El videojoc més barat del món
 son_27.mp3	Un tenor amb un peu enxampat a la porta
 son_28.mp3	Una rentadora centrifugant
 son_29.mp3	Un monstre que té pessigolles
+punto_0.mp3	Cutre, o Elegant
+punto_1.mp3	Avorrit, o Emocionant
+punto_2.mp3	Fa mala olor, o Fa bona olor
+punto_3.mp3	Segur, o Perillós
+punto_4.mp3	Barat, o Car
+punto_5.mp3	Fàcil, o Impossible
+punto_6.mp3	Fa pena, o Fa enveja
+punto_7.mp3	Inútil, o Imprescindible
+punto_8.mp3	Discret, o Escandalós
+punto_9.mp3	Antic, o Modern
+punto_10.mp3	Per a un dimarts, o Per a un casament
+punto_11.mp3	Mala idea, o Bona idea
+punto_12.mp3	Silenciós, o Sorollós
+punto_13.mp3	Perdonable, o Imperdonable
+punto_14.mp3	Lent, o Ràpid
+punto_15.mp3	Romàntic, o Gens romàntic
+punto_16.mp3	Normal, o Estrany estrany
+punto_17.mp3	Sobrevalorat, o Infravalorat
+punto_18.mp3	Pecat petit, o Pecat mortal
+punto_19.mp3	Explica-ho a tothom, o Emporta-t'ho a la tomba
+punto_20.mp3	Dura poc, o Dura per sempre
+punto_21.mp3	Fa riure, o Fa por
+punto_22.mp3	Menjar trist, o Menjar de festa
+punto_23.mp3	No ho faria mai, o Ho faig cada setmana
+punto_24.mp3	Molt nostre, o Gens nostre
+punto_25.mp3	Mal regal, o Bon regal
+partir_0.mp3	Et donarien un milió d'euros, però…
+partir_1.mp3	Tindries casa gratis per sempre, però…
+partir_2.mp3	Pots volar, però només…
+partir_3.mp3	Coneixes l'amor de la teva vida, però…
+partir_4.mp3	No tornes a treballar mai més, però…
+partir_5.mp3	Vius fins als 150 anys, però…
+partir_6.mp3	Menges tot el que vulguis sense engreixar-te, però…
+partir_7.mp3	Ets la persona més famosa del país, però…
+partir_8.mp3	Pots parlar amb els animals, però…
+partir_9.mp3	Et conviden a un viatge a la Lluna, però…
+partir_10.mp3	Tota la gent que coneixes fa el que li dius, però…
+partir_11.mp3	Tornes a tenir vint anys, però…
+partir_12.mp3	Saps tocar qualsevol instrument, però…
+partir_13.mp3	No has de dormir mai més, però…
+partir_14.mp3	Et regalen un restaurant, però…
+partir_15.mp3	Pots veure el futur, però només…
+partir_16.mp3	Tens un mes més de vacances, però…
+partir_17.mp3	El teu gos viurà cent anys, però…
+partir_18.mp3	Et quedes amb el cotxe dels teus somnis, però…
+partir_19.mp3	Ets invisible quan vulguis, però…
+partir_20.mp3	Marxem tots junts de viatge, però…
+partir_21.mp3	Et toca la Grossa de Nadal, però…

@@ -16,6 +16,9 @@ fase_reto.mp3	A que non te atreves. Unha persoa ten un reto. O resto aposta se o
 fase_telef.mp3	Teléfono estragado. Escribe unha frase. Outra persoa debúxaa. Outra di o que ve. A ver como remata.
 fase_tres.mp3	Dúas certas e unha falsa. Conta tres cousas de ti. Unha ten que ser mentira.
 fase_son.mp3	Faino coa boca. Tes catro segundos e o micrófono. Imita o son que toque e gaña o voto da mesa.
+fase_punto.mp3	En que punto? Dá unha pista que estea xusto no teu punto secreto. O resto ten que atopalo.
+fase_partir.mp3	Partir a mesa. Remata a frase. Gañas máis canto máis igualados queden os sis e os nons.
+fase_palabra.mp3	Unha soa palabra. Unha persoa adiviña coas pistas do resto. As pistas repetidas bórranse.
 fase_telepa.mp3	Telepatía. Escribide todos a mesma palabra, sen falar. Canta máis xente coincida, máis puntos.
 fase_tieu.mp3	Ti ou eu. Dúas persoas contestan por separado. Coincidirán?
 fase_carrete.mp3	Do meu carrete. Busca unha foto no teu móbil. Despois adiviñamos de quen é.
@@ -95,6 +98,21 @@ sorpresa_1.mp3	Isto estaba moi tranquilo para o meu gusto
 ego_0.mp3	Aquí hai quen se vota só. Non digo nomes, que xa se ven
 ego_1.mp3	Votarse a un mesmo tamén é quererse
 ego_2.mp3	O egoísmo tamén se paga nesta casa. Tomade nota
+mision_0.mp3	Mirade o móbil, que cadaquén ten unha misión. E que ninguén che note nada
+raro_0.mp3	Hai quen anda moi raro hoxe. Eu só digo iso
+raro_1.mp3	Eu xa vin algo. Pero calo, que me diverte
+misfin_0.mp3	Agora si. A ver quen estivo a enredar toda a noite
+misnada_0.mp3	Ninguén cumpriu a súa. Que pouca maña
+fina_0.mp3	Iso si que é entenderse
+fina_1.mp3	Mira que ben afinades
+torta_0.mp3	Ese punto está noutra provincia
+torta_1.mp3	Isto pasa por non escoitar
+metade_0.mp3	Mesa partida. Agora a ver quen a pega
+metade_1.mp3	Metade e metade. Así empezan as guerras nas familias
+unanime_0.mp3	Iso non parte nin un biscoito
+unanime_1.mp3	Pois si que o tedes claro
+repe_0.mp3	Dúas iguais, dúas fóra. Por copiar
+repe_1.mp3	A quen se lle ocorre o mesmo, quédase sen nada
 quen_0.mp3	Quen de aquí ten cara de chegar sempre tarde?
 quen_1.mp3	Quen sobreviviría máis tempo nunha illa deserta?
 quen_2.mp3	Quen sería o primeiro en caer nunha película de terror?
@@ -584,3 +602,51 @@ son_26.mp3	O videoxogo máis barato do mundo
 son_27.mp3	Un tenor cun pé atrapado na porta
 son_28.mp3	Unha lavadora no centrifugado
 son_29.mp3	Un monstro que ten cóxegas
+punto_0.mp3	Cutre, ou Elegante
+punto_1.mp3	Aburrido, ou Emocionante
+punto_2.mp3	Cheira mal, ou Cheira ben
+punto_3.mp3	Seguro, ou Perigoso
+punto_4.mp3	Barato, ou Caro
+punto_5.mp3	Fácil, ou Imposible
+punto_6.mp3	Dá pena, ou Dá envexa
+punto_7.mp3	Inútil, ou Imprescindible
+punto_8.mp3	Discreto, ou Escandaloso
+punto_9.mp3	Antigo, ou Moderno
+punto_10.mp3	Para un martes, ou Para unha voda
+punto_11.mp3	Mala idea, ou Boa idea
+punto_12.mp3	Silencioso, ou Ruidoso
+punto_13.mp3	Perdoable, ou Imperdoable
+punto_14.mp3	Lento, ou Rápido
+punto_15.mp3	Romántico, ou Nada romántico
+punto_16.mp3	Normal, ou Raro raro
+punto_17.mp3	Sobrevalorado, ou Infravalorado
+punto_18.mp3	Pecado pequeno, ou Pecado mortal
+punto_19.mp3	Cóntallo a todos, ou Lévao á tumba
+punto_20.mp3	Dura pouco, ou Dura para sempre
+punto_21.mp3	Dá risa, ou Dá medo
+punto_22.mp3	Comida triste, ou Comida de festa
+punto_23.mp3	Non o faría nunca, ou Fágoo cada semana
+punto_24.mp3	Moi noso, ou Nada noso
+punto_25.mp3	Mal regalo, ou Bo regalo
+partir_0.mp3	Daríanche un millón de euros, pero…
+partir_1.mp3	Terías casa gratis para sempre, pero…
+partir_2.mp3	Podes voar, pero só…
+partir_3.mp3	Coñeces ao amor da túa vida, pero…
+partir_4.mp3	Non volves traballar nunca, pero…
+partir_5.mp3	Vives ata os 150 anos, pero…
+partir_6.mp3	Comes todo o que queiras sen engordar, pero…
+partir_7.mp3	Es a persoa máis famosa do país, pero…
+partir_8.mp3	Podes falar cos animais, pero…
+partir_9.mp3	Invítante a unha viaxe á Lúa, pero…
+partir_10.mp3	Toda a xente que coñeces fai o que lle digas, pero…
+partir_11.mp3	Volves ter vinte anos, pero…
+partir_12.mp3	Sabes tocar calquera instrumento, pero…
+partir_13.mp3	Nunca máis tes que durmir, pero…
+partir_14.mp3	Regálanche un restaurante, pero…
+partir_15.mp3	Podes ver o futuro, pero só…
+partir_16.mp3	Tes un mes máis de vacacións, pero…
+partir_17.mp3	O teu can vivirá cen anos, pero…
+partir_18.mp3	Quedas co coche dos teus soños, pero…
+partir_19.mp3	Es invisible cando queiras, pero…
+partir_20.mp3	Marchamos todos xuntos de viaxe, pero…
+partir_21.mp3	Tócache o Gordo de Nadal, pero…

@@ -16,6 +16,9 @@ fase_reto.mp3	Ezetz ausartu. Pertsona batek erronka bat du. Besteek lortuko duen
 fase_telef.mp3	Telefono hondatua. Idatzi esaldi bat. Beste batek marraztuko du. Beste batek ikusten duena esango du. Ea nola amaitzen den.
 fase_tres.mp3	Bi egia eta gezur bat. Kontatu zutaz hiru gauza. Batek gezurra izan behar du.
 fase_son.mp3	Egin ahoarekin. Lau segundo eta mikrofonoa dituzu. Imitatu tokatzen den soinua eta irabazi mahaiaren botoa.
+fase_punto.mp3	Zein puntutan? Eman zure puntu sekretuan dagoen pista bat. Besteek aurkitu behar dute.
+fase_partir.mp3	Mahaia zatitu. Amaitu esaldia. Zenbat eta berdinago baiak eta ezak, orduan eta gehiago irabazi.
+fase_palabra.mp3	Hitz bakar bat. Batek besteen pistekin asmatzen du. Errepikatutako pistak ezabatu egiten dira.
 fase_telepa.mp3	Telepatia. Idatzi denok hitz bera, hitz egin gabe. Zenbat eta jende gehiago bat etorri, orduan eta puntu gehiago.
 fase_tieu.mp3	Zu ala ni. Bi pertsonak nork bere aldetik erantzuten dute. Bat etorriko dira?
 fase_carrete.mp3	Nire argazkietatik. Bilatu argazki bat zure mugikorrean. Gero norena den asmatuko dugu.
@@ -88,6 +91,21 @@ sorpresa_1.mp3	Hau lasaiegi zegoen nire gusturako
 ego_0.mp3	Hemen bada bere buruari botoa ematen dionik. Ez dut izenik esango, ikusten dira eta
 ego_1.mp3	Norberari botoa ematea ere norbera maitatzea da
 ego_2.mp3	Berekoikeria ere ordaintzen da etxe honetan. Hartu nota
+mision_0.mp3	Begiratu mugikorra, bakoitzak misio bat du eta. Eta inork ez dezala ezer nabaritu
+raro_0.mp3	Norbait oso arraro dabil gaur. Nik hori bakarrik diot
+raro_1.mp3	Nik zerbait ikusi dut. Baina isilik nago, dibertigarria da eta
+misfin_0.mp3	Orain bai. Ea nor ibili den gau osoan nahasten
+misnada_0.mp3	Inork ez du berea bete. A zer trebetasun eskasa
+fina_0.mp3	Hori da elkar ulertzea
+fina_1.mp3	Begira zein ondo asmatzen duzuen
+torta_0.mp3	Puntu hori beste probintzia batean dago
+torta_1.mp3	Hau ez entzuteagatik gertatzen da
+metade_0.mp3	Mahaia zatituta. Orain ea nork itsasten duen
+metade_1.mp3	Erdi eta erdi. Horrela hasten dira familietako gerrak
+unanime_0.mp3	Horrek ez du bizkotxo bat ere zatitzen
+unanime_1.mp3	Bada argi daukazue
+repe_0.mp3	Bi berdin, biak kanpora. Kopiatzeagatik
+repe_1.mp3	Gauza bera bururatzen zaionak, ezer gabe geratzen da
 quen_0.mp3	Nork du beti berandu iristen denaren aurpegia?
 quen_1.mp3	Nork iraungo luke gehien uharte huts batean?
 quen_2.mp3	Nor eroriko litzateke lehena beldurrezko film batean?
@@ -577,3 +595,51 @@ son_26.mp3	Munduko bideojokorik merkeena
 son_27.mp3	Oina atean harrapatuta duen tenor bat
 son_28.mp3	Garbigailu bat zentrifugatzen
 son_29.mp3	Kilimak dituen munstro bat
+punto_0.mp3	Kaskarra, edo Dotorea
+punto_1.mp3	Aspergarria, edo Zirraragarria
+punto_2.mp3	Usain txarra, edo Usain ona
+punto_3.mp3	Segurua, edo Arriskutsua
+punto_4.mp3	Merkea, edo Garestia
+punto_5.mp3	Erraza, edo Ezinezkoa
+punto_6.mp3	Pena ematen du, edo Inbidia ematen du
+punto_7.mp3	Alferrikakoa, edo Ezinbestekoa
+punto_8.mp3	Diskretua, edo Eskandalagarria
+punto_9.mp3	Zaharra, edo Modernoa
+punto_10.mp3	Astearte baterako, edo Ezkontza baterako
+punto_11.mp3	Ideia txarra, edo Ideia ona
+punto_12.mp3	Isila, edo Zaratatsua
+punto_13.mp3	Barkagarria, edo Barkaezina
+punto_14.mp3	Motela, edo Azkarra
+punto_15.mp3	Erromantikoa, edo Batere erromantikoa ez
+punto_16.mp3	Normala, edo Oso arraroa
+punto_17.mp3	Gainbaloratua, edo Gutxietsia
+punto_18.mp3	Bekatu txikia, edo Bekatu mortala
+punto_19.mp3	Kontatu denei, edo Eraman hilobira
+punto_20.mp3	Gutxi irauten du, edo Betiko irauten du
+punto_21.mp3	Barregarria, edo Beldurgarria
+punto_22.mp3	Janari tristea, edo Jaiko janaria
+punto_23.mp3	Ez nuke inoiz egingo, edo Astero egiten dut
+punto_24.mp3	Oso gurea, edo Batere gurea ez
+punto_25.mp3	Opari txarra, edo Opari ona
+partir_0.mp3	Milioi bat euro emango lizukete, baina…
+partir_1.mp3	Etxea doan izango zenuke betiko, baina…
+partir_2.mp3	Hegan egin dezakezu, baina bakarrik…
+partir_3.mp3	Zure bizitzako maitasuna ezagutzen duzu, baina…
+partir_4.mp3	Ez duzu berriro lanik egingo, baina…
+partir_5.mp3	150 urte arte biziko zara, baina…
+partir_6.mp3	Nahi duzun guztia jaten duzu loditu gabe, baina…
+partir_7.mp3	Herrialdeko pertsonarik ospetsuena zara, baina…
+partir_8.mp3	Animaliekin hitz egin dezakezu, baina…
+partir_9.mp3	Ilargira bidaia bat eskaintzen dizute, baina…
+partir_10.mp3	Ezagutzen duzun jende guztiak zuk esandakoa egiten du, baina…
+partir_11.mp3	Berriro hogei urte dituzu, baina…
+partir_12.mp3	Edozein instrumentu jotzen dakizu, baina…
+partir_13.mp3	Ez duzu berriro lo egin beharrik, baina…
+partir_14.mp3	Jatetxe bat oparitzen dizute, baina…
+partir_15.mp3	Etorkizuna ikus dezakezu, baina bakarrik…
+partir_16.mp3	Hilabete gehiago duzu oporretan, baina…
+partir_17.mp3	Zure txakurra ehun urte biziko da, baina…
+partir_18.mp3	Zure ametsetako autoa duzu, baina…
+partir_19.mp3	Ikusezin izan zaitezke nahi duzunean, baina…
+partir_20.mp3	Denok elkarrekin bidaiatzen dugu, baina…
+partir_21.mp3	Gabonetako Sari Nagusia tokatzen zaizu, baina…

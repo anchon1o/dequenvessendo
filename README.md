@@ -58,3 +58,6 @@ Las preguntas de `datos.js` que empiezan por `+` solo salen del 15 de diciembre 
 ## Frases para gravar
 
 As frases están en `voces/guion-gl.txt` (e `es`, `ca`, `eu`), unha por liña: `nome.mp3`, tabulador, texto. É o ficheiro que se lle pasa a Cabina. Os mp3 gravados súbense a `voces/gl` co mesmo nome.
+
+## Misións
+`misions.js` leva tres fases (En que punto?, Partir a mesa, Unha soa palabra) e a misión secreta: cada móbil recibe unha ao empezar (`misDar`), márcase no sobre da cabeceira e resólvese ao final (`misFin`). As frases están nos bancos `punto`, `partir`, `palabra` e `mision` de `datos.js`.

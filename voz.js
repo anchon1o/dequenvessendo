@@ -98,7 +98,31 @@ Isto estaba moi tranquilo para o meu gusto|Esto estaba muy tranquilo para mi gus
 ego:bank(`
 Aquí hai quen se vota só. Non digo nomes, que xa se ven|Aquí hay quien se vota solo. No digo nombres, que ya se ven|Aquí hi ha qui es vota sol. No dic noms, que ja es veuen|Hemen bada bere buruari botoa ematen dionik. Ez dut izenik esango, ikusten dira eta
 Votarse a un mesmo tamén é quererse|Votarse a uno mismo también es quererse|Votar-se a un mateix també és estimar-se|Norberari botoa ematea ere norbera maitatzea da
-O egoísmo tamén se paga nesta casa. Tomade nota|El egoísmo también se paga en esta casa. Tomad nota|L'egoisme també es paga en aquesta casa. Preneu-ne nota|Berekoikeria ere ordaintzen da etxe honetan. Hartu nota`)};
+O egoísmo tamén se paga nesta casa. Tomade nota|El egoísmo también se paga en esta casa. Tomad nota|L'egoisme també es paga en aquesta casa. Preneu-ne nota|Berekoikeria ere ordaintzen da etxe honetan. Hartu nota`),
+mision:bank(`
+Mirade o móbil, que cadaquén ten unha misión. E que ninguén che note nada|Mirad el móvil, que cada cual tiene una misión. Y que nadie te note nada|Mireu el mòbil, que cadascú té una missió. I que ningú no et noti res|Begiratu mugikorra, bakoitzak misio bat du eta. Eta inork ez dezala ezer nabaritu`),
+raro:bank(`
+Hai quen anda moi raro hoxe. Eu só digo iso|Hay quien anda muy raro hoy. Yo solo digo eso|Hi ha qui avui va molt estrany. Jo només dic això|Norbait oso arraro dabil gaur. Nik hori bakarrik diot
+Eu xa vin algo. Pero calo, que me diverte|Yo ya he visto algo. Pero me callo, que me divierte|Jo ja he vist alguna cosa. Però callo, que em diverteix|Nik zerbait ikusi dut. Baina isilik nago, dibertigarria da eta`),
+misfin:bank(`
+Agora si. A ver quen estivo a enredar toda a noite|Ahora sí. A ver quién ha estado enredando toda la noche|Ara sí. A veure qui ha estat embolicant tota la nit|Orain bai. Ea nor ibili den gau osoan nahasten`),
+misnada:bank(`
+Ninguén cumpriu a súa. Que pouca maña|Nadie ha cumplido la suya. Qué poca maña|Ningú no ha complert la seva. Quina poca traça|Inork ez du berea bete. A zer trebetasun eskasa`),
+fina:bank(`
+Iso si que é entenderse|Eso sí que es entenderse|Això sí que és entendre's|Hori da elkar ulertzea
+Mira que ben afinades|Mirad qué bien afináis|Mireu que bé que afineu|Begira zein ondo asmatzen duzuen`),
+torta:bank(`
+Ese punto está noutra provincia|Ese punto está en otra provincia|Aquest punt és en una altra província|Puntu hori beste probintzia batean dago
+Isto pasa por non escoitar|Esto pasa por no escuchar|Això passa per no escoltar|Hau ez entzuteagatik gertatzen da`),
+metade:bank(`
+Mesa partida. Agora a ver quen a pega|Mesa partida. Ahora a ver quién la pega|Taula partida. Ara a veure qui l'enganxa|Mahaia zatituta. Orain ea nork itsasten duen
+Metade e metade. Así empezan as guerras nas familias|Mitad y mitad. Así empiezan las guerras en las familias|Meitat i meitat. Així comencen les guerres a les famílies|Erdi eta erdi. Horrela hasten dira familietako gerrak`),
+unanime:bank(`
+Iso non parte nin un biscoito|Eso no parte ni un bizcocho|Això no parteix ni un pa de pessic|Horrek ez du bizkotxo bat ere zatitzen
+Pois si que o tedes claro|Pues sí que lo tenéis claro|Doncs sí que ho teniu clar|Bada argi daukazue`),
+repe:bank(`
+Dúas iguais, dúas fóra. Por copiar|Dos iguales, dos fuera. Por copiar|Dues d'iguals, dues fora. Per copiar|Bi berdin, biak kanpora. Kopiatzeagatik
+A quen se lle ocorre o mesmo, quédase sen nada|A quien se le ocurre lo mismo, se queda sin nada|A qui se li acut el mateix, es queda sense res|Gauza bera bururatzen zaionak, ezer gabe geratzen da`)};
 // só fala unha voz da propia lingua: nada de ler galego con voz castelá
 const LINGUA=[['gl'],['es-ES','es'],['ca'],['eu']];
 const VOZ={on:true,busy:false,n:0,

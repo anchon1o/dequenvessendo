@@ -16,6 +16,9 @@ fase_reto.mp3	A que no te atreves. Una persona tiene un reto. El resto apuesta s
 fase_telef.mp3	Teléfono escacharrado. Escribe una frase. Otra persona la dibuja. Otra dice lo que ve. A ver cómo acaba.
 fase_tres.mp3	Dos ciertas y una falsa. Cuenta tres cosas de ti. Una tiene que ser mentira.
 fase_son.mp3	Hazlo con la boca. Tienes cuatro segundos y el micrófono. Imita el sonido que toque y gana el voto de la mesa.
+fase_punto.mp3	¿En qué punto? Da una pista que esté justo en tu punto secreto. El resto tiene que encontrarlo.
+fase_partir.mp3	Partir la mesa. Acaba la frase. Ganas más cuanto más igualados queden los síes y los noes.
+fase_palabra.mp3	Una sola palabra. Una persona adivina con las pistas del resto. Las pistas repetidas se borran.
 fase_telepa.mp3	Telepatía. Escribid todos la misma palabra, sin hablar. Cuanta más gente coincida, más puntos.
 fase_tieu.mp3	Tú o yo. Dos personas contestan por separado. ¿Coincidirán?
 fase_carrete.mp3	De mi carrete. Busca una foto en tu móvil. Después adivinamos de quién es.
@@ -95,6 +98,21 @@ sorpresa_1.mp3	Esto estaba muy tranquilo para mi gusto
 ego_0.mp3	Aquí hay quien se vota solo. No digo nombres, que ya se ven
 ego_1.mp3	Votarse a uno mismo también es quererse
 ego_2.mp3	El egoísmo también se paga en esta casa. Tomad nota
+mision_0.mp3	Mirad el móvil, que cada cual tiene una misión. Y que nadie te note nada
+raro_0.mp3	Hay quien anda muy raro hoy. Yo solo digo eso
+raro_1.mp3	Yo ya he visto algo. Pero me callo, que me divierte
+misfin_0.mp3	Ahora sí. A ver quién ha estado enredando toda la noche
+misnada_0.mp3	Nadie ha cumplido la suya. Qué poca maña
+fina_0.mp3	Eso sí que es entenderse
+fina_1.mp3	Mirad qué bien afináis
+torta_0.mp3	Ese punto está en otra provincia
+torta_1.mp3	Esto pasa por no escuchar
+metade_0.mp3	Mesa partida. Ahora a ver quién la pega
+metade_1.mp3	Mitad y mitad. Así empiezan las guerras en las familias
+unanime_0.mp3	Eso no parte ni un bizcocho
+unanime_1.mp3	Pues sí que lo tenéis claro
+repe_0.mp3	Dos iguales, dos fuera. Por copiar
+repe_1.mp3	A quien se le ocurre lo mismo, se queda sin nada
 quen_0.mp3	¿Quién de aquí tiene cara de llegar siempre tarde?
 quen_1.mp3	¿Quién sobreviviría más tiempo en una isla desierta?
 quen_2.mp3	¿Quién caería primero en una película de terror?
@@ -584,3 +602,51 @@ son_26.mp3	El videojuego más barato del mundo
 son_27.mp3	Un tenor con un pie pillado en la puerta
 son_28.mp3	Una lavadora en el centrifugado
 son_29.mp3	Un monstruo que tiene cosquillas
+punto_0.mp3	Cutre, o Elegante
+punto_1.mp3	Aburrido, o Emocionante
+punto_2.mp3	Huele mal, o Huele bien
+punto_3.mp3	Seguro, o Peligroso
+punto_4.mp3	Barato, o Caro
+punto_5.mp3	Fácil, o Imposible
+punto_6.mp3	Da pena, o Da envidia
+punto_7.mp3	Inútil, o Imprescindible
+punto_8.mp3	Discreto, o Escandaloso
+punto_9.mp3	Antiguo, o Moderno
+punto_10.mp3	Para un martes, o Para una boda
+punto_11.mp3	Mala idea, o Buena idea
+punto_12.mp3	Silencioso, o Ruidoso
+punto_13.mp3	Perdonable, o Imperdonable
+punto_14.mp3	Lento, o Rápido
+punto_15.mp3	Romántico, o Nada romántico
+punto_16.mp3	Normal, o Raro raro
+punto_17.mp3	Sobrevalorado, o Infravalorado
+punto_18.mp3	Pecado pequeño, o Pecado mortal
+punto_19.mp3	Cuéntaselo a todos, o Llévatelo a la tumba
+punto_20.mp3	Dura poco, o Dura para siempre
+punto_21.mp3	Da risa, o Da miedo
+punto_22.mp3	Comida triste, o Comida de fiesta
+punto_23.mp3	No lo haría nunca, o Lo hago cada semana
+punto_24.mp3	Muy nuestro, o Nada nuestro
+punto_25.mp3	Mal regalo, o Buen regalo
+partir_0.mp3	Te darían un millón de euros, pero…
+partir_1.mp3	Tendrías casa gratis para siempre, pero…
+partir_2.mp3	Puedes volar, pero solo…
+partir_3.mp3	Conoces al amor de tu vida, pero…
+partir_4.mp3	No vuelves a trabajar nunca, pero…
+partir_5.mp3	Vives hasta los 150 años, pero…
+partir_6.mp3	Comes todo lo que quieras sin engordar, pero…
+partir_7.mp3	Eres la persona más famosa del país, pero…
+partir_8.mp3	Puedes hablar con los animales, pero…
+partir_9.mp3	Te invitan a un viaje a la Luna, pero…
+partir_10.mp3	Toda la gente que conoces hace lo que le digas, pero…
+partir_11.mp3	Vuelves a tener veinte años, pero…
+partir_12.mp3	Sabes tocar cualquier instrumento, pero…
+partir_13.mp3	Nunca más tienes que dormir, pero…
+partir_14.mp3	Te regalan un restaurante, pero…
+partir_15.mp3	Puedes ver el futuro, pero solo…
+partir_16.mp3	Tienes un mes más de vacaciones, pero…
+partir_17.mp3	Tu perro vivirá cien años, pero…
+partir_18.mp3	Te quedas con el coche de tus sueños, pero…
+partir_19.mp3	Eres invisible cuando quieras, pero…
+partir_20.mp3	Nos vamos todos juntos de viaje, pero…
+partir_21.mp3	Te toca el Gordo de Navidad, pero…
