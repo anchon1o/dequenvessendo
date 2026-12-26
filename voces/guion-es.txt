@@ -92,6 +92,9 @@ oido_0.mp3	Los vecinos de abajo están llamando a la policía
 oido_1.mp3	Esto se ha oído al otro lado de la ría
 sorpresa_0.mp3	Un momento, que voy a meter las narices
 sorpresa_1.mp3	Esto estaba muy tranquilo para mi gusto
+ego_0.mp3	Aquí hay quien se vota solo. No digo nombres, que ya se ven
+ego_1.mp3	Votarse a uno mismo también es quererse
+ego_2.mp3	El egoísmo también se paga en esta casa. Tomad nota
 quen_0.mp3	¿Quién de aquí tiene cara de llegar siempre tarde?
 quen_1.mp3	¿Quién sobreviviría más tiempo en una isla desierta?
 quen_2.mp3	¿Quién caería primero en una película de terror?

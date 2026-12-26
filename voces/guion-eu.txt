@@ -85,6 +85,9 @@ oido_0.mp3	Beheko auzokoak poliziari deitzen ari dira
 oido_1.mp3	Hau itsasadarraren beste aldean entzun da
 sorpresa_0.mp3	Itxaron, sudurra sartu behar dut
 sorpresa_1.mp3	Hau lasaiegi zegoen nire gusturako
+ego_0.mp3	Hemen bada bere buruari botoa ematen dionik. Ez dut izenik esango, ikusten dira eta
+ego_1.mp3	Norberari botoa ematea ere norbera maitatzea da
+ego_2.mp3	Berekoikeria ere ordaintzen da etxe honetan. Hartu nota
 quen_0.mp3	Nork du beti berandu iristen denaren aurpegia?
 quen_1.mp3	Nork iraungo luke gehien uharte huts batean?
 quen_2.mp3	Nor eroriko litzateke lehena beldurrezko film batean?

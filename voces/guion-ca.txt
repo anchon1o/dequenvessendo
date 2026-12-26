@@ -85,6 +85,9 @@ oido_0.mp3	Els veïns de baix estan trucant a la policia
 oido_1.mp3	Això s'ha sentit a l'altra banda de la ria
 sorpresa_0.mp3	Un moment, que hi ficaré el nas
 sorpresa_1.mp3	Això estava massa tranquil per al meu gust
+ego_0.mp3	Aquí hi ha qui es vota sol. No dic noms, que ja es veuen
+ego_1.mp3	Votar-se a un mateix també és estimar-se
+ego_2.mp3	L'egoisme també es paga en aquesta casa. Preneu-ne nota
 quen_0.mp3	Qui d'aquí fa cara d'arribar sempre tard?
 quen_1.mp3	Qui sobreviuria més temps en una illa deserta?
 quen_2.mp3	Qui cauria primer en una pel·lícula de terror?

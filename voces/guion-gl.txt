@@ -92,6 +92,9 @@ oido_0.mp3	Os veciños de abaixo están chamando á policía
 oido_1.mp3	Isto oíuse na outra beira da ría
 sorpresa_0.mp3	Un momento, que vou meter o fuciño
 sorpresa_1.mp3	Isto estaba moi tranquilo para o meu gusto
+ego_0.mp3	Aquí hai quen se vota só. Non digo nomes, que xa se ven
+ego_1.mp3	Votarse a un mesmo tamén é quererse
+ego_2.mp3	O egoísmo tamén se paga nesta casa. Tomade nota
 quen_0.mp3	Quen de aquí ten cara de chegar sempre tarde?
 quen_1.mp3	Quen sobreviviría máis tempo nunha illa deserta?
 quen_2.mp3	Quen sería o primeiro en caer nunha película de terror?

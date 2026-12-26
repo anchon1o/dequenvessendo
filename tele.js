@@ -200,10 +200,10 @@ class Tele{
     const a=await this.ask({f:'titular',kind:'text',q,note:tx('about',{n:p.n}),who:p.id,max:70},50,4000);
     const L=mix(Object.keys(a).filter(i=>(a[i].v||'').trim()).map(i=>({by:i,x:a[i].v.trim()})));if(L.length<2)return this.none();
     this.show(this.who(p,q)+`<div class="ls">${L.map(l=>`<div class="li">${esc(l.x)}</div>`).join('')}</div>`);
-    const mine={};L.forEach((l,i)=>mine[l.by]=[i]);const v=await this.ask({f:'titular',kind:'opts',q,opts:L.map(l=>l.x),mine,note:tx('best')},26),t=this.tally(v),mx=Math.max(0,...Object.values(t).map(x=>x.length));
+    const v=await this.ask({f:'titular',kind:'opts',q,opts:L.map(l=>l.x),note:tx('best')},26),t=this.tally(v),mx=Math.max(0,...Object.values(t).map(x=>x.length));
     L.forEach((l,i)=>this.add(l.by,(t[i]||[]).length*70));
     this.show(this.who(p,q)+`<div class="ls">${L.map((l,i)=>`<div class="li ${mx&&t[i]?.length===mx?'win':''}">${esc(l.x)}<small>${tx('by',{n:this.nm(l.by)})}</small><div class="vs">${(t[i]||[]).map(z=>this.chip(z)).join('')}</div></div>`).join('')}</div>`);this.sfx('rev');
-    const w=L.find((l,i)=>t[i]?.length===mx);this.com('arte');if(w)this.album.push({tx:w.x,cap:q+' · '+p.n});await this.wait(7500)}
+    const w=L.find((l,i)=>t[i]?.length===mx);this.com(Object.keys(v).some(z=>L[v[z].v]?.by===z)?'ego':'arte');if(w)this.album.push({tx:w.x,cap:q+' · '+p.n});await this.wait(7500)}
   async f_autor(){const q=this.L(this.q('autor'));this.show(obx('autor','mid')+this.title(q));
     const a=await this.ask({f:'autor',kind:'text',q,note:tx('hide'),max:70},55,4000),L=mix(Object.keys(a).filter(i=>(a[i].v||'').trim())).slice(0,3);if(L.length<2)return this.none();
     for(const id of L){if(this.toEnd)return;this.cero();const x=a[id].v.trim(),on=this.on();this.sei(id,q,x,3);
@@ -241,21 +241,21 @@ class Tele{
     const pr=this.ask({f:'cara',kind:'photo',q},24,6000);this.onlive=(id,img)=>{const e=this.st.querySelector(`[data-l="${id}"] .im`);if(e)e.innerHTML=`<img src="${img}" alt="">`};
     const a=await pr;await this.gallery(q,Object.keys(a).filter(i=>a[i].v).map(i=>({by:[i],img:a[i].v,cap:q})),true)}
   // vota entre imaxes; names: vese de quen é cada unha antes de votar
-  // grupo: debuxos feitos entre varios; aí pódese votar calquera, tamén os que levan parte túa
+  // pódese votar calquera imaxe, tamén a propia: no resultado vese quen votou a quen. grupo: debuxos feitos entre varios
   // antes de votar, cada imaxe sae soa e en grande o mesmo tempo; despois todas xuntas, tan grandes como caiban. No móbil vótase vendo as imaxes
   async gallery(q,G,names,grupo,vistas){if(G.length<2)return this.none();if(!names)G=mix(G);const n=G.length,ar=G[0].ar,AR=ar?.5:1,Lt=i=>String.fromCharCode(65+i),cap=g=>names?this.nm(g.by[0]):g.t?esc(g.t):'';
     if(!vistas)for(let i=0;i<n&&!this.toEnd&&!this.skip;i++){const g=G[i];this.show(`<div class="solo">${this.pic(g.img,{l:Lt(i),ar,cap:cap(g),r:i%2?1.2:-1.2})}<p class="cta">${G.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</p></div>`);this.sfx('pop');await this.wait(n>7?1900:2400)}
     if(this.toEnd)return;
     this.show(this.title(q)+`<div class="wallp gal" ${grella(n,AR,20,cap(G[0])?1.9:.4)}>${G.map((g,i)=>this.pic(g.img,{l:Lt(i),ar,cap:cap(g),r:0})).join('')}</div>`,'g');this.sfx('rev');
-    const mine={};if(!grupo)G.forEach((g,i)=>g.by.forEach(b=>(mine[b]=mine[b]||[]).push(i)));for(const b in mine)if(mine[b].length>=n)mine[b]=[];
-    const pr=this.ask({f:'gal',kind:'opts',let:1,th:n,ar:ar?.5:1,q,opts:G.map((g,i)=>names?this.p(g.by[0])?.n||'?':g.t||''),mine,note:tx('best')},30),k=this.scr.k;
+    const own={};if(!grupo)G.forEach((g,i)=>g.by.forEach(b=>(own[b]=own[b]||[]).push(i)));
+    const pr=this.ask({f:'gal',kind:'opts',let:1,th:n,ar:ar?.5:1,q,opts:G.map((g,i)=>names?this.p(g.by[0])?.n||'?':g.t||''),own,note:tx('best')},30),k=this.scr.k;
     this.th=[];G.forEach(async(g,i)=>{const x=await peq(g.img,ar?190:300);if(this.scr.k===k){this.th[i]=x;this.bus.all({t:'th',k,i,img:x})}});
     const v=await pr;this.th=null;const t=this.tally(v),mx=Math.max(0,...Object.values(t).map(x=>x.length)),filas=Math.max(1,...Object.values(t).map(x=>Math.ceil(x.length/2)));
     G.forEach((g,i)=>g.by.forEach(b=>{const n=(t[i]||[]).length;this.add(b,n*(g.by.length>1?50:80));this.count(b,'art',n)}));
     // no resultado, con moitas imaxes, saen só as máis votadas (ata 6) para que se vexan ben
     const R=n>6&&mx?G.map((_,i)=>i).filter(i=>t[i]).sort((a,b)=>t[b].length-t[a].length).slice(0,6).sort((a,b)=>a-b):G.map((_,i)=>i);
     this.show(this.title(q)+`<div class="wallp gal" ${grella(Math.max(3,R.length),AR,20,1.9+Math.min(3,filas)*1.5)}>${R.map(i=>[G[i],i]).map(([g,i])=>this.pic(g.img,{ar,r:0,cls:mx&&t[i]?.length===mx?'win':'',cap:g.by.map(b=>this.nm(b)).join(' + '),x:`<div class="vs">${(t[i]||[]).map(z=>this.chip(z)).join('')}</div>`})).join('')}</div>`,'g');this.sfx('rev');
-    G.forEach((g,i)=>this.album.push({img:g.img,ar:g.ar,n:(t[i]||[]).length,cap:g.cap+' · '+g.by.map(b=>this.p(b)?.n).join(' + ')}));this.com('arte');await this.wait(8000)}
+    G.forEach((g,i)=>this.album.push({img:g.img,ar:g.ar,n:(t[i]||[]).length,cap:g.cap+' · '+g.by.map(b=>this.p(b)?.n).join(' + ')}));this.com(!grupo&&Object.keys(v).some(z=>G[v[z].v]?.by.includes(z))?'ego':'arte');await this.wait(8000)}
   async faceOf(p){return p.face||(p.gen=p.gen||iniFace(p))}
   async f_pinta(){const q=this.L(this.q('pinta')),on=mix(this.on()),imgs={},tg={};for(let i=0;i<on.length;i++){const o=on[(i+1)%on.length];tg[on[i].id]=o;imgs[on[i].id]=await this.faceOf(o)}
     this.show(this.title(q)+`<div class="wallp" ${ancho(on.length,9.4)}>${on.map(p=>this.photo(p.id)).join('')}</div>`);

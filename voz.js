@@ -94,7 +94,11 @@ Os veciños de abaixo están chamando á policía|Los vecinos de abajo están ll
 Isto oíuse na outra beira da ría|Esto se ha oído al otro lado de la ría|Això s'ha sentit a l'altra banda de la ria|Hau itsasadarraren beste aldean entzun da`),
 sorpresa:bank(`
 Un momento, que vou meter o fuciño|Un momento, que voy a meter las narices|Un moment, que hi ficaré el nas|Itxaron, sudurra sartu behar dut
-Isto estaba moi tranquilo para o meu gusto|Esto estaba muy tranquilo para mi gusto|Això estava massa tranquil per al meu gust|Hau lasaiegi zegoen nire gusturako`)};
+Isto estaba moi tranquilo para o meu gusto|Esto estaba muy tranquilo para mi gusto|Això estava massa tranquil per al meu gust|Hau lasaiegi zegoen nire gusturako`),
+ego:bank(`
+Aquí hai quen se vota só. Non digo nomes, que xa se ven|Aquí hay quien se vota solo. No digo nombres, que ya se ven|Aquí hi ha qui es vota sol. No dic noms, que ja es veuen|Hemen bada bere buruari botoa ematen dionik. Ez dut izenik esango, ikusten dira eta
+Votarse a un mesmo tamén é quererse|Votarse a uno mismo también es quererse|Votar-se a un mateix també és estimar-se|Norberari botoa ematea ere norbera maitatzea da
+O egoísmo tamén se paga nesta casa. Tomade nota|El egoísmo también se paga en esta casa. Tomad nota|L'egoisme també es paga en aquesta casa. Preneu-ne nota|Berekoikeria ere ordaintzen da etxe honetan. Hartu nota`)};
 // só fala unha voz da propia lingua: nada de ler galego con voz castelá
 const LINGUA=[['gl'],['es-ES','es'],['ca'],['eu']];
 const VOZ={on:true,busy:false,n:0,
