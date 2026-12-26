@@ -57,11 +57,24 @@ Object.assign(Tele.prototype,{
     this.show(this.title(q)+fila(),'g');this.sfx('rev');const g=L.findIndex((_,i)=>w.t[i]?.length===w.mx);if(g>=0){await new Promise(r=>setTimeout(r,900));await this.tocar(a[L[g]].v)}this.com('oido');await this.wait(5500)},
   tocar(u){return new Promise(r=>{if(this.mute||this.dead)return r();VOZ.stop();const e=VOZ.el||(VOZ.el=new Audio),n=VOZ.n;let f=0;const fin=()=>{if(!f){f=1;clearTimeout(g);r()}},g=setTimeout(fin,5500);e.onended=e.onerror=fin;e.src=u;e.play().catch(fin)})},
   // ---- a veciña mete o fuciño: sucesos entre fases
-  async suceso(){const o=[...this.on()].sort((a,b)=>b.s-a.s),n=o.length,[x,y]=mix(o),u=o[n-1],C=['dobre'];if(n>3)C.push('rivais','alianza');if(n>3&&o[0].s>0)C.push('axuda');if(n>2&&o[0].s-u.s>=250)C.push('roubo');
-    const k=mix(C.filter(c=>c!==this.uev))[0]||'dobre';this.uev=k;let A=x,B=y;if(k==='axuda'){A=o[n-2];B=u;A.j++;B.j++}if(k==='roubo'){A=o[0];B=u;A.s-=100;B.s+=100}
-    this.bg();this.cero();this.scr={k:this.scr.k+1,kind:'look'};this.sfx('fan');
-    this.show(`<div class="suc">${VECINA()}<div><p class="ab">${tx('ev')}</p><h1>${tx('ev_'+k,{a:esc(A.n),b:esc(B.n)})}</h1>${k==='dobre'?'<b class="x2">×2</b>':`<div class="tu">${this.photo(A.id,{r:-3})}${this.photo(B.id,{r:3})}</div>`}</div></div>`,'s');this.com('sorpresa','',150);await this.wait(5600);return{k,A,B}},
-  async remate({k,A,B}){if(k!=='rivais'&&k!=='alianza')return;const ga=A.s-(A.b0||0),gb=B.s-(B.b0||0);this.cero();let t;
+  async suceso(){const o=[...this.on()].sort((a,b)=>b.s-a.s),n=o.length,[x,y]=mix(o),u=o[n-1],C=['dobre','bote'];if(n>2)C.push('merece');if(n>3)C.push('rivais','alianza','caras');if(n>3&&o[0].s>0)C.push('axuda');if(n>2&&o[0].s-u.s>=250)C.push('roubo');if(n>3&&o[0].s-o[1].s>=120)C.push('agasallo');
+    // non se repite ningún ata que saian todos os posibles
+    this.evs=this.evs||[];let L=C.filter(c=>!this.evs.includes(c));if(!L.length){this.evs=this.evs.slice(-1);L=C.filter(c=>!this.evs.includes(c))}const k=this.uev&&C.includes(this.uev)?this.uev:mix(L)[0];this.uev=null;this.evs.push(k);
+    let A=x,B=y;if(k==='axuda'){A=o[n-2];B=u;A.j++;B.j++}if(k==='roubo'){A=o[0];B=u;A.s-=100;B.s+=100}if(k==='agasallo')A=o[0];
+    this.bg();this.cero();this.dbl=false;this.lq=null;this.scr={k:this.scr.k+1,kind:'look'};this.sfx('fan');const dous=['rivais','alianza','caras','axuda','roubo'].includes(k),
+     tar=(h,x)=>`<div class="suc">${VECINA()}<div><p class="ab">${tx('ev')}</p><h1>${h}</h1>${x}</div></div>`,un=p=>`<div class="tu">${this.photo(p.id,{r:-3})}</div>`,h=tx('ev_'+k,{a:esc(A.n),b:esc(B.n)});
+    this.show(tar(h,k==='dobre'?'<b class="x2">×2</b>':k==='bote'?'<b class="x2">+200</b>':dous?`<div class="tu">${this.photo(A.id,{r:-3})}${this.photo(B.id,{r:3})}</div>`:k==='agasallo'?un(A):''),'s');this.com('sorpresa','',150);
+    if(k==='agasallo'){const ou=o.filter(p=>p!==A),a=await this.ask({f:'suceso',kind:'opts',q:tx('ev_quen'),opts:ou.map(p=>p.n),only:[A.id]},22,1500);if(this.toEnd)return{k,A,B};B=ou[a[A.id]?.v??ou.length-1];A.s-=100;B.s+=100;B.g=100;this.show(tar(tx('ev_da',{a:esc(A.n),b:esc(B.n)}),un(B)),'s');this.sfx('rev');await this.wait(3800)}
+    else if(k==='merece'){const mine={};o.forEach((p,i)=>mine[p.id]=[i]);const a=await this.ask({f:'suceso',kind:'opts',q:tx('ev_mq'),opts:o.map(p=>p.n),mine},22,1500),t=this.tally(a),mx=Math.max(0,...Object.values(t).map(z=>z.length)),G=o.filter((p,i)=>mx&&t[i]?.length===mx);if(this.toEnd||!G.length)return{k,A,B};
+      G.forEach(p=>{p.s+=100;p.g=100});this.show(tar(G.map(p=>tx('ev_ga',{a:esc(p.n),n:100})).slice(0,2).join('<br>'),`<div class="tu">${G.slice(0,4).map(p=>this.photo(p.id,{x:`<div class="vs">${t[o.indexOf(p)].map(z=>this.chip(z)).join('')}</div>`})).join('')}</div>`),'s');this.sfx('rev');await this.wait(4600)}
+    else await this.wait(5600);
+    if(k==='caras')this.troca(A,B);return{k,A,B}},
+  // troca de caras só mentres dura a fase: gárdanse as de verdade, por se alguén volve conectar no medio
+  troca(A,B){const pon=(p,c)=>Object.assign(p,c),v=p=>({face:p.face,fc:p.fc,gen:p.gen});if(this.tro){this.tro.forEach(([p,c])=>pon(p,c));this.tro=null}else{const a=v(A),c=v(B);this.tro=[[A,a],[B,c]];pon(A,c);pon(B,a)}
+    const m={};[A,B].forEach(p=>{if(p.fc)m[p.id]=p.fc});this.bus.all({t:'faces',f:m});this.push()},
+  async remate({k,A,B}){if(k==='caras')return;
+    if(k==='bote'){const g=p=>p.s-(p.b0||0),o=this.on(),m=Math.max(0,...o.map(g)),G=o.filter(p=>m>0&&g(p)===m);if(!G.length)return;this.cero();const v=Math.round(200/G.length/10)*10;G.forEach(p=>{p.s+=v;p.g=v});this.bg();this.show(`<div class="suc fin2"><div><h1>${G.map(p=>tx('ev_ga',{a:esc(p.n),n:v})).slice(0,3).join('<br>')}</h1><div class="tu">${G.slice(0,4).map(p=>this.photo(p.id,{cls:'win'})).join('')}</div></div></div>`,'s');this.sfx('rev');await this.wait(4200);this.cero();return}
+    if(k!=='rivais'&&k!=='alianza')return;const ga=A.s-(A.b0||0),gb=B.s-(B.b0||0);this.cero();let t;
     if(k==='alianza'){const m=Math.max(ga,gb);A.s=A.b0+m;B.s=B.b0+m;t=tx('ev_j',{a:esc(A.n),b:esc(B.n),n:m})}
     else if(ga===gb)t=tx('ev_e');else{const[g,p]=ga>gb?[A,B]:[B,A];const v=Math.min(100,Math.max(0,p.s));g.s+=v;p.s-=v;g.g=v;t=tx('ev_g',{a:esc(g.n),b:esc(p.n)}).replace('100',v)}
     this.bg();this.show(`<div class="suc fin2"><div><h1>${t}</h1><div class="tu">${[A,B].map((p,i)=>this.photo(p.id,{r:i?3:-3,cls:k==='rivais'&&ga!==gb&&(i?gb>ga:ga>gb)?'win':''})).join('')}</div></div></div>`,'s');this.sfx('rev');await this.wait(4200);this.cero()}

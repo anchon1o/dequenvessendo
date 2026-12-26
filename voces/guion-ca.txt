@@ -500,6 +500,16 @@ orde_10.mp3	De qui arriba primer a qui arriba l'últim
 orde_11.mp3	De qui més sap de la vida dels altres a qui menys
 orde_12.mp3	De qui més triga a marxar de les festes a qui menys
 orde_13.mp3	De qui més es queixa a qui menys
+orde_14.mp3	De més a menys capaç de vendre gel al Pol Nord
+orde_15.mp3	De qui dormiria damunt d'una pedra a qui no dorm ni en un hotel
+orde_16.mp3	De més a menys dramàtica amb un refredat
+orde_17.mp3	De qui gasta abans el sou a qui el guarda fins al dia del judici
+orde_18.mp3	De qui mentiria millor a la policia a qui confessaria sense que li ho preguntessin
+orde_19.mp3	De més a menys probable que acabi a la televisió
+orde_20.mp3	De qui cuina millor a qui crema l'aigua
+orde_21.mp3	De més a menys perillosa en un joc de taula
+orde_22.mp3	De qui té més fotos del grup a qui no en té cap
+orde_23.mp3	De qui organitzaria la pròxima trobada a qui només preguntaria l'hora
 reto_0.mp3	Aguanta 20 segons sense riure mentre tothom et mira
 reto_1.mp3	Digues l'abecedari del revés fins a la P
 reto_2.mp3	Imita algú d'aquesta sala fins que endevinin qui és
@@ -520,6 +530,20 @@ reto_16.mp3	Fes riure la persona més seriosa de la sala
 reto_17.mp3	Explica una cosa que ningú d'aquí sàpiga de tu
 reto_18.mp3	Truca ara a algú que no sigui aquí i aconsegueix que digui "patata"
 reto_19.mp3	Fes un brindis de Nadal que emocioni o que faci vergonya
+reto_20.mp3	Parla com si fossis sota l'aigua fins que algú rigui
+reto_21.mp3	Compta de vint a zero sense equivocar-te i sense parar
+reto_22.mp3	Retransmet el que fa una altra persona com si fos un partit
+reto_23.mp3	Inventa un anunci cantat per a l'aigua de l'aixeta
+reto_24.mp3	Posa la mateixa cara durant 20 segons sense parpellejar gaire
+reto_25.mp3	Digues cinc coses que pugui portar a la butxaca la persona de la teva dreta
+reto_26.mp3	Fes un discurs d'agraïment per un premi que no mereixes
+reto_27.mp3	Fes una escultura amb tres coses que tinguis a mà i posa-li títol
+reto_28.mp3	Digues el nom de totes les persones de la sala del revés
+reto_29.mp3	Parla vint segons sense fer servir la paraula "que"
+reto_30.mp3	Explica una pel·lícula coneguda en tres paraules i que l'endevinin
+reto_31.mp3	Fes veure que reps la pitjor notícia del món, però somrient
+reto_32.mp3	Imita com respon al telèfon algú d'aquesta sala
+reto_33.mp3	Explica com vas conèixer algú d'aquesta sala, en quinze segons
 son_0.mp3	Una cafetera a punt d'esclatar
 son_1.mp3	Una vaca enamorada
 son_2.mp3	La sintonia d'un telenotícies
@@ -538,3 +562,15 @@ son_14.mp3	La paraula "tranquil·litat" dita amb molta por
 son_15.mp3	El final d'una òpera, en quatre segons
 son_16.mp3	Un robot que s'enamora
 son_17.mp3	Un ren amb refredat
+son_18.mp3	Un gat que cau en una banyera
+son_19.mp3	El mòbil de la veïna a les set del matí
+son_20.mp3	Una màquina de cafè demanant auxili
+son_21.mp3	El tren que vas perdre per un segon
+son_22.mp3	Un pallasso trist
+son_23.mp3	Algú que obre una bossa de patates en un concert
+son_24.mp3	Una serra que té son
+son_25.mp3	Una gavina que t'ha robat l'entrepà
+son_26.mp3	El videojoc més barat del món
+son_27.mp3	Un tenor amb un peu enxampat a la porta
+son_28.mp3	Una rentadora centrifugant
+son_29.mp3	Un monstre que té pessigolles

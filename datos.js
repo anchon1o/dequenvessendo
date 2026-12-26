@@ -451,6 +451,16 @@ De quen chega primeiro a quen chega de último|De quien llega primero a quien ll
 *De quen máis sabe da vida dos demais a quen menos|De quien más sabe de la vida de los demás a quien menos|De qui més sap de la vida dels altres a qui menys|Besteen bizitzaz gehien dakienetik gutxien dakienera
 *De quen máis tarda en marchar das festas a quen menos|De quien más tarda en irse de las fiestas a quien menos|De qui més triga a marxar de les festes a qui menys|Festetatik joaten gehien berandutzen denetik gutxien berandutzen denera
 *De quen máis se queixa a quen menos|De quien más se queja a quien menos|De qui més es queixa a qui menys|Gehien kexatzen denetik gutxien kexatzen denera
+De máis a menos capaz de vender xeo no Polo Norte|De más a menos capaz de vender hielo en el Polo Norte|De més a menys capaç de vendre gel al Pol Nord|Ipar Poloan izotza saltzeko gai denetik gutxien gai denera
+De quen durmiría nunha pedra a quen non dorme nin nun hotel|De quien dormiría en una piedra a quien no duerme ni en un hotel|De qui dormiria damunt d'una pedra a qui no dorm ni en un hotel|Harri baten gainean lo egingo lukeenetik hotel batean ere lorik egiten ez duenera
+De máis a menos dramática cun catarro|De más a menos dramática con un catarro|De més a menys dramàtica amb un refredat|Katarroarekin dramatikoenetik gutxien dramatikoenera
+De quen gasta antes o soldo a quen o garda ata o día do xuízo|De quien gasta antes el sueldo a quien lo guarda hasta el día del juicio|De qui gasta abans el sou a qui el guarda fins al dia del judici|Soldata lehenen gastatzen duenetik azken eguneraino gordetzen duenera
+De quen mellor mentiría á policía a quen confesaría sen que lle preguntasen|De quien mejor mentiría a la policía a quien confesaría sin que le preguntaran|De qui mentiria millor a la policia a qui confessaria sense que li ho preguntessin|Poliziari ondoen gezurra esango liokeenetik galdetu gabe aitortuko lukeenera
+De máis a menos probable que acabe na televisión|De más a menos probable que acabe en la televisión|De més a menys probable que acabi a la televisió|Telebistan amaitzeko aukera gehien duenetik gutxien duenera
+De quen mellor cociña a quen queima a auga|De quien mejor cocina a quien quema el agua|De qui cuina millor a qui crema l'aigua|Ondoen kozinatzen duenetik ura erretzen duenera
+De máis a menos perigosa nun xogo de mesa|De más a menos peligrosa en un juego de mesa|De més a menys perillosa en un joc de taula|Mahai-joko batean arriskutsuenetik gutxien arriskutsuenera
+*De quen máis fotos ten do grupo a quen non ten ningunha|De quien más fotos tiene del grupo a quien no tiene ninguna|De qui té més fotos del grup a qui no en té cap|Taldearen argazki gehien duenetik bat ere ez duenera
+*De quen organizaría a próxima quedada a quen só preguntaría a hora|De quien organizaría la próxima quedada a quien solo preguntaría la hora|De qui organitzaria la pròxima trobada a qui només preguntaria l'hora|Hurrengo elkartzea antolatuko lukeenetik ordua bakarrik galdetuko lukeenera
 `),
 infil:bank(`
 Queixo / Manteiga|Queso / Mantequilla|Formatge / Mantega|Gazta / Gurina
@@ -476,6 +486,26 @@ Pirata / Mariñeiro|Pirata / Marinero|Pirata / Mariner|Pirata / Marinela
 Neve / Choiva|Nieve / Lluvia|Neu / Pluja|Elurra / Euria
 Sofá / Cama|Sofá / Cama|Sofà / Llit|Sofa / Ohea
 +Reis Magos / Papá Noel|Reyes Magos / Papá Noel|Reis Mags / Pare Noel|Errege Magoak / Olentzero
+Polbo / Lura|Pulpo / Calamar|Pop / Calamar|Olagarroa / Txibia
+Castelo / Pazo|Castillo / Palacio|Castell / Palau|Gaztelua / Jauregia
+Bicicleta / Patinete|Bicicleta / Patinete|Bicicleta / Patinet|Bizikleta / Patinetea
+Lobo / Raposo|Lobo / Zorro|Llop / Guineu|Otsoa / Azeria
+Hospital / Farmacia|Hospital / Farmacia|Hospital / Farmàcia|Ospitalea / Farmazia
+Globo / Papaventos|Globo / Cometa|Globus / Estel|Puxika / Kometa
+Coro / Orquestra|Coro / Orquesta|Cor / Orquestra|Abesbatza / Orkestra
+Espello / Fiestra|Espejo / Ventana|Mirall / Finestra|Ispilua / Leihoa
+Tarta / Biscoito|Tarta / Bizcocho|Pastís / Pa de pessic|Tarta / Bizkotxoa
+Fogueira / Fogos artificiais|Hoguera / Fuegos artificiales|Foguera / Focs artificials|Sua / Su artifizialak
+Camping / Hotel|Camping / Hotel|Càmping / Hotel|Kanpina / Hotela
+Bolboreta / Abella|Mariposa / Abeja|Papallona / Abella|Tximeleta / Erlea
+Exame / Entrevista de traballo|Examen / Entrevista de trabajo|Examen / Entrevista de feina|Azterketa / Lan-elkarrizketa
+Mago / Bruxa|Mago / Bruja|Mag / Bruixa|Magoa / Sorgina
+Despertador / Teléfono|Despertador / Teléfono|Despertador / Telèfon|Iratzargailua / Telefonoa
+Río / Lago|Río / Lago|Riu / Llac|Ibaia / Aintzira
+Zapatillas / Tacóns|Zapatillas / Tacones|Sabatilles / Talons|Zapatilak / Takoiak
+Biquiño / Aperta|Beso / Abrazo|Petó / Abraçada|Musua / Besarkada
+Cemiterio / Igrexa|Cementerio / Iglesia|Cementiri / Església|Hilerria / Eliza
+Astronauta / Mergullador|Astronauta / Buzo|Astronauta / Bus|Astronauta / Urpekaria
 `),
 reto:bank(`
 Aguanta 20 segundos sen rir mentres todo o mundo te mira|Aguanta 20 segundos sin reír mientras todo el mundo te mira|Aguanta 20 segons sense riure mentre tothom et mira|Eutsi 20 segundo barrerik egin gabe denek begiratzen dizuten bitartean
@@ -498,6 +528,20 @@ Fai rir á persoa máis seria da sala|Haz reír a la persona más seria de la sa
 *Conta algo que ninguén aquí saiba de ti|Cuenta algo que nadie aquí sepa de ti|Explica una cosa que ningú d'aquí sàpiga de tu|Kontatu hemen inork zutaz ez dakien zerbait
 *Chama agora a alguén que non estea aquí e consegue que diga "pataca"|Llama ahora a alguien que no esté aquí y consigue que diga "patata"|Truca ara a algú que no sigui aquí i aconsegueix que digui "patata"|Deitu orain hemen ez dagoen norbaiti eta lortu "patata" esatea
 +Fai un brinde de Nadal que emocione ou que dea vergoña|Haz un brindis de Navidad que emocione o que dé vergüenza|Fes un brindis de Nadal que emocioni o que faci vergonya|Egin hunkitzeko edo lotsa emateko moduko Gabonetako topa bat
+Fala como se estiveses debaixo da auga ata que alguén ría|Habla como si estuvieras debajo del agua hasta que alguien se ría|Parla com si fossis sota l'aigua fins que algú rigui|Hitz egin urpean bazeunde bezala norbaitek barre egin arte
+Conta de vinte a cero sen equivocarte e sen parar|Cuenta de veinte a cero sin equivocarte y sin parar|Compta de vint a zero sense equivocar-te i sense parar|Zenbatu hogeitik zerora okertu gabe eta gelditu gabe
+Retransmite o que está facendo outra persoa coma se fose un partido|Retransmite lo que está haciendo otra persona como si fuera un partido|Retransmet el que fa una altra persona com si fos un partit|Kontatu beste pertsona bat egiten ari dena partida bat balitz bezala
+Inventa un anuncio cantado para a auga da billa|Inventa un anuncio cantado para el agua del grifo|Inventa un anunci cantat per a l'aigua de l'aixeta|Asmatu iturriko urarentzako iragarki abestu bat
+Pon a mesma cara durante 20 segundos sen pestanexar demasiado|Pon la misma cara durante 20 segundos sin pestañear demasiado|Posa la mateixa cara durant 20 segons sense parpellejar gaire|Jarri aurpegi bera 20 segundoz kliskatu gehiegirik egin gabe
+Di cinco cousas que poida levar no peto a persoa da túa dereita|Di cinco cosas que pueda llevar en el bolsillo la persona de tu derecha|Digues cinc coses que pugui portar a la butxaca la persona de la teva dreta|Esan zure eskuinekoak poltsikoan izan ditzakeen bost gauza
+Dá un discurso de agradecemento por un premio que non mereces|Da un discurso de agradecimiento por un premio que no mereces|Fes un discurs d'agraïment per un premi que no mereixes|Egin merezi ez duzun sari baten eskerrak emateko hitzaldia
+Fai unha escultura con tres cousas que teñas a man e ponlle título|Haz una escultura con tres cosas que tengas a mano y ponle título|Fes una escultura amb tres coses que tinguis a mà i posa-li títol|Egin eskultura bat eskura dituzun hiru gauzarekin eta jarri izenburua
+Di o nome de todas as persoas da sala do revés|Di el nombre de todas las personas de la sala del revés|Digues el nom de totes les persones de la sala del revés|Esan gelako pertsona guztien izenak atzekoz aurrera
+Fala vinte segundos sen usar a palabra "que"|Habla veinte segundos sin usar la palabra "que"|Parla vint segons sense fer servir la paraula "que"|Hitz egin hogei segundoz "eta" hitza erabili gabe
+Explica unha película coñecida en tres palabras e que a adiviñen|Explica una película conocida en tres palabras y que la adivinen|Explica una pel·lícula coneguda en tres paraules i que l'endevinin|Azaldu film ezagun bat hiru hitzetan eta asma dezatela
+Finxe que recibes a peor noticia do mundo, pero sorrindo|Finge que recibes la peor noticia del mundo, pero sonriendo|Fes veure que reps la pitjor notícia del món, però somrient|Itxuratu munduko albisterik txarrena jasotzen duzula, baina irribarrez
+*Imita como contesta ao teléfono alguén desta sala|Imita cómo contesta al teléfono alguien de esta sala|Imita com respon al telèfon algú d'aquesta sala|Imitatu gela honetako norbaitek telefonoa nola hartzen duen
+*Conta a historia de como coñeciches a alguén desta sala, en quince segundos|Cuenta la historia de cómo conociste a alguien de esta sala, en quince segundos|Explica com vas conèixer algú d'aquesta sala, en quinze segons|Kontatu nola ezagutu zenuen gela honetako norbait, hamabost segundotan
 `),
 telef:bank(`
 Alguén da sala nunha situación comprometida|Alguien de la sala en una situación comprometida|Algú de la sala en una situació compromesa|Gelako norbait egoera deseroso batean
@@ -508,6 +552,16 @@ Algo que lle pasou a alguén de aquí|Algo que le pasó a alguien de aquí|Una c
 Un superheroe cun poder inútil|Un superhéroe con un poder inútil|Un superheroi amb un poder inútil|Ahalmen alferrikako bat duen superheroia
 Un soño raro|Un sueño raro|Un somni estrany|Amets arraro bat
 Unha comida que se rebela|Una comida que se rebela|Un menjar que es rebel·la|Matxinatzen den janari bat
+Unha noticia que ninguén crería|Una noticia que nadie creería|Una notícia que ningú no creuria|Inork sinetsiko ez lukeen albiste bat
+Alguén famoso facendo a compra|Alguien famoso haciendo la compra|Algú famós fent la compra|Norbait ospetsua erosketak egiten
+Un accidente ridículo na cociña|Un accidente ridículo en la cocina|Un accident ridícul a la cuina|Istripu barregarri bat sukaldean
+Unha discusión entre dous obxectos da casa|Una discusión entre dos objetos de la casa|Una discussió entre dos objectes de casa|Etxeko bi objekturen arteko eztabaida
+O peor regalo de aniversario posible|El peor regalo de cumpleaños posible|El pitjor regal d'aniversari possible|Urtebetetze-oparirik txarrena
+Unha voda que sae mal|Una boda que sale mal|Un casament que surt malament|Gaizki ateratzen den ezkontza bat
+Un deporte olímpico inventado|Un deporte olímpico inventado|Un esport olímpic inventat|Asmatutako kirol olinpiko bat
+Uns extraterrestres de visita na túa rúa|Unos extraterrestres de visita en tu calle|Uns extraterrestres de visita al teu carrer|Estralurtarrak zure kalean bisitan
+Unha avoa en apuros|Una abuela en apuros|Una àvia en un mal pas|Amona bat estu eta larri
+Unha escena de película, pero con vacas|Una escena de película, pero con vacas|Una escena de pel·lícula, però amb vaques|Film bateko eszena bat, baina behiekin
 `),
 tres:bank(`
 A túa infancia|Tu infancia|La teva infantesa|Zure haurtzaroa
@@ -521,6 +575,14 @@ Medos e manías|Miedos y manías|Pors i manies|Beldurrak eta maniak
 Xente famosa que viches|Gente famosa que has visto|Gent famosa que has vist|Ikusi duzun jende ospetsua
 A túa casa|Tu casa|Casa teva|Zure etxea
 O que che dea a gana|Lo que te dé la gana|El que et vingui de gust|Nahi duzuna
+O instituto|El instituto|L'institut|Institutua
+Animais que pasaron pola túa vida|Animales que han pasado por tu vida|Animals que han passat per la teva vida|Zure bizitzatik igaro diren animaliak
+Noites que se complicaron|Noches que se complicaron|Nits que es van complicar|Korapilatu ziren gauak
+Accidentes e cicatrices|Accidentes y cicatrices|Accidents i cicatrius|Istripuak eta orbainak
+Cousas que rompiches|Cosas que has roto|Coses que has trencat|Hautsi dituzun gauzak
+Música e concertos|Música y conciertos|Música i concerts|Musika eta kontzertuak
+Coincidencias incribles|Coincidencias increíbles|Coincidències increïbles|Kasualitate sinestezinak
+O que fixeches este ano|Lo que has hecho este año|El que has fet aquest any|Aurten egin duzuna
 `),
 son:bank(`
 Unha cafeteira a piques de estoupar|Una cafetera a punto de estallar|Una cafetera a punt d'esclatar|Lehertzear dagoen kafe-ontzia
@@ -541,6 +603,18 @@ A palabra "tranquilidade" dita con moito medo|La palabra "tranquilidad" dicha co
 O final dunha ópera, en catro segundos|El final de una ópera, en cuatro segundos|El final d'una òpera, en quatre segons|Opera baten amaiera, lau segundotan
 Un robot que se namora|Un robot que se enamora|Un robot que s'enamora|Maitemintzen den robot bat
 +Un reno con catarro|Un reno con catarro|Un ren amb refredat|Katarroa duen elur-oreina
+Un gato que cae nunha bañeira|Un gato que se cae en una bañera|Un gat que cau en una banyera|Bainuontzi batera erortzen den katu bat
+O móbil da veciña ás sete da mañá|El móvil de la vecina a las siete de la mañana|El mòbil de la veïna a les set del matí|Auzokoaren mugikorra goizeko zazpietan
+Unha máquina do café pedindo auxilio|Una máquina de café pidiendo auxilio|Una màquina de cafè demanant auxili|Laguntza eskatzen duen kafe-makina
+O tren que perdiches por un segundo|El tren que perdiste por un segundo|El tren que vas perdre per un segon|Segundo batengatik galdu zenuen trena
+Un pallaso triste|Un payaso triste|Un pallasso trist|Pailazo triste bat
+Alguén que abre unha bolsa de patacas nun concerto|Alguien que abre una bolsa de patatas en un concierto|Algú que obre una bossa de patates en un concert|Kontzertu batean patata-poltsa bat irekitzen duen norbait
+Unha serra que ten sono|Una sierra que tiene sueño|Una serra que té son|Logura duen zerra bat
+Unha gaivota que che roubou o bocadillo|Una gaviota que te ha robado el bocadillo|Una gavina que t'ha robat l'entrepà|Ogitartekoa lapurtu dizun kaio bat
+O videoxogo máis barato do mundo|El videojuego más barato del mundo|El videojoc més barat del món|Munduko bideojokorik merkeena
+Un tenor cun pé atrapado na porta|Un tenor con un pie pillado en la puerta|Un tenor amb un peu enxampat a la porta|Oina atean harrapatuta duen tenor bat
+Unha lavadora no centrifugado|Una lavadora en el centrifugado|Una rentadora centrifugant|Garbigailu bat zentrifugatzen
+Un monstro que ten cóxegas|Un monstruo que tiene cosquillas|Un monstre que té pessigolles|Kilimak dituen munstro bat
 `)};
 
 /* Interface: [gl, es, ca, eu] */
@@ -633,6 +707,12 @@ ev_rivais:['{a} contra {b}: quen gañe máis nesta fase róuballe 100 puntos á 
 ev_alianza:['{a} e {b} van xuntos: nesta fase levan os dous os puntos de quen máis gañe','{a} y {b} van juntos: en esta fase se llevan los dos los puntos de quien más gane','{a} i {b} van junts: en aquesta fase s\'enduen tots dos els punts de qui més guanyi','{a} eta {b} elkarrekin doaz: fase honetan biek gehien irabazten duenaren puntuak eramango dituzte'],
 ev_axuda:['{a} e {b} levan un xuramento de regalo, que van moi atrás','{a} y {b} se llevan un juramento de regalo, que van muy atrás','{a} i {b} s\'enduen un jurament de regal, que van molt enrere','{a} eta {b}(e)k zin bat dute opari, oso atzean doaz eta'],
 ev_roubo:['{b} quítalle 100 puntos a {a}, por ir de primeira','{b} le quita 100 puntos a {a}, por ir en cabeza','{b} pren 100 punts a {a}, per anar al capdavant','{b}(e)k 100 puntu kentzen dizkio {a}(r)i, lehenengo joateagatik'],
+ev_bote:['Bote da veciña: 200 puntos para quen máis gañe nesta fase','Bote de la vecina: 200 puntos para quien más gane en esta fase','Pot de la veïna: 200 punts per a qui més guanyi en aquesta fase','Auzokoaren potea: 200 puntu fase honetan gehien irabazten duenarentzat'],
+ev_caras:['{a} e {b} cambian de cara durante esta fase. A ver quen se lía','{a} y {b} se cambian la cara durante esta fase. A ver quién se lía','{a} i {b} es canvien la cara durant aquesta fase. A veure qui s\'embolica','{a} eta {b}(e)k aurpegia trukatuko dute fase honetan. Ea nor nahasten den'],
+ev_agasallo:['{a} vai de primeira, así que ten que regalar 100 puntos dos seus','{a} va en cabeza, así que tiene que regalar 100 puntos de los suyos','{a} va al capdavant, així que ha de regalar 100 punts dels seus','{a} lehenengo doa, beraz bere 100 puntu oparitu behar ditu'],
+ev_merece:['Quen merece 100 puntos porque si? Decidídeo no móbil','¿Quién merece 100 puntos porque sí? Decididlo en el móvil','Qui es mereix 100 punts perquè sí? Decidiu-ho al mòbil','Nork merezi ditu 100 puntu besterik gabe? Erabaki mugikorrean'],
+ev_quen:['A quen llos regalas?','¿A quién se los regalas?','A qui els regales?','Nori oparituko dizkiozu?'],ev_mq:['Quen merece 100 puntos?','¿Quién merece 100 puntos?','Qui es mereix 100 punts?','Nork merezi ditu 100 puntu?'],
+ev_da:['{a} regálalle 100 puntos a {b}','{a} le regala 100 puntos a {b}','{a} regala 100 punts a {b}','{a}(e)k 100 puntu oparitzen dizkio {b}(r)i'],ev_ga:['{a} leva {n} puntos','{a} se lleva {n} puntos','{a} s\'enduu {n} punts','{a}(e)k {n} puntu eraman ditu'],
 ev_g:['{a} róuballe 100 a {b}','{a} le roba 100 a {b}','{a} roba 100 a {b}','{a}(e)k 100 kentzen dizkio {b}(r)i'],ev_e:['Empate: ninguén rouba a ninguén','Empate: nadie roba a nadie','Empat: ningú no roba a ningú','Berdinketa: inork ez dio inori kentzen'],ev_j:['{a} e {b}: {n} puntos para cadaquén','{a} y {b}: {n} puntos para cada uno','{a} i {b}: {n} punts per a cadascú','{a} eta {b}: {n} puntu bakoitzarentzat'],
 guess2:['Que dirán {a} e {b}?','¿Qué dirán {a} y {b}?','Què diran {a} i {b}?','Zer esango dute {a} eta {b}(e)k?'],
 youtwo:['Vai de vós: a ver se coincidides','Va de vosotros: a ver si coincidís','Va de vosaltres: a veure si coincidiu','Zuei buruz da: ea bat zatozten'],

@@ -143,7 +143,7 @@ class Tele{
     for(let n=i0;n<pl.length;n++){const b=pl[n];if(this.dead)return;if(this.toEnd||this.on().length<2)break;this.snap(pl,n);
       const ev=n>0&&n%3===2&&!b.last&&this.on().length>2?await this.suceso():null;this.dbl=!!b.last||ev?.k==='dobre';this.P.forEach(p=>p.b0=p.s);await this.intro(b.k,b.last);
       for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++){this.cero();await this['f_'+b.k]()}
-      if(ev&&!this.toEnd&&!this.dead)await this.remate(ev);this.scr={k:this.scr.k+1,kind:'look'};
+      if(this.tro)this.troca(ev.A,ev.B);if(ev&&!this.toEnd&&!this.dead)await this.remate(ev);this.scr={k:this.scr.k+1,kind:'look'};
       if(!b.last&&!this.toEnd&&n%2===1)await this.rank()}
     if(!this.dead)await this.fin()}
   async intro(k,last){this.cero();this.bg(k);const f=FASES[k];this.scr={k:this.scr.k+1,kind:'look',f:k};this.foot();this.corner();this.push();this.sfx('intro');

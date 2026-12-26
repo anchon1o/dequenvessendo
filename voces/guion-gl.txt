@@ -507,6 +507,16 @@ orde_10.mp3	De quen chega primeiro a quen chega de último
 orde_11.mp3	De quen máis sabe da vida dos demais a quen menos
 orde_12.mp3	De quen máis tarda en marchar das festas a quen menos
 orde_13.mp3	De quen máis se queixa a quen menos
+orde_14.mp3	De máis a menos capaz de vender xeo no Polo Norte
+orde_15.mp3	De quen durmiría nunha pedra a quen non dorme nin nun hotel
+orde_16.mp3	De máis a menos dramática cun catarro
+orde_17.mp3	De quen gasta antes o soldo a quen o garda ata o día do xuízo
+orde_18.mp3	De quen mellor mentiría á policía a quen confesaría sen que lle preguntasen
+orde_19.mp3	De máis a menos probable que acabe na televisión
+orde_20.mp3	De quen mellor cociña a quen queima a auga
+orde_21.mp3	De máis a menos perigosa nun xogo de mesa
+orde_22.mp3	De quen máis fotos ten do grupo a quen non ten ningunha
+orde_23.mp3	De quen organizaría a próxima quedada a quen só preguntaría a hora
 reto_0.mp3	Aguanta 20 segundos sen rir mentres todo o mundo te mira
 reto_1.mp3	Di o abecedario do revés ata chegar ao P
 reto_2.mp3	Imita a alguén desta sala ata que adiviñen quen é
@@ -527,6 +537,20 @@ reto_16.mp3	Fai rir á persoa máis seria da sala
 reto_17.mp3	Conta algo que ninguén aquí saiba de ti
 reto_18.mp3	Chama agora a alguén que non estea aquí e consegue que diga "pataca"
 reto_19.mp3	Fai un brinde de Nadal que emocione ou que dea vergoña
+reto_20.mp3	Fala como se estiveses debaixo da auga ata que alguén ría
+reto_21.mp3	Conta de vinte a cero sen equivocarte e sen parar
+reto_22.mp3	Retransmite o que está facendo outra persoa coma se fose un partido
+reto_23.mp3	Inventa un anuncio cantado para a auga da billa
+reto_24.mp3	Pon a mesma cara durante 20 segundos sen pestanexar demasiado
+reto_25.mp3	Di cinco cousas que poida levar no peto a persoa da túa dereita
+reto_26.mp3	Dá un discurso de agradecemento por un premio que non mereces
+reto_27.mp3	Fai unha escultura con tres cousas que teñas a man e ponlle título
+reto_28.mp3	Di o nome de todas as persoas da sala do revés
+reto_29.mp3	Fala vinte segundos sen usar a palabra "que"
+reto_30.mp3	Explica unha película coñecida en tres palabras e que a adiviñen
+reto_31.mp3	Finxe que recibes a peor noticia do mundo, pero sorrindo
+reto_32.mp3	Imita como contesta ao teléfono alguén desta sala
+reto_33.mp3	Conta a historia de como coñeciches a alguén desta sala, en quince segundos
 son_0.mp3	Unha cafeteira a piques de estoupar
 son_1.mp3	Unha vaca namorada
 son_2.mp3	A sintonía dun telexornal
@@ -545,3 +569,15 @@ son_14.mp3	A palabra "tranquilidade" dita con moito medo
 son_15.mp3	O final dunha ópera, en catro segundos
 son_16.mp3	Un robot que se namora
 son_17.mp3	Un reno con catarro
+son_18.mp3	Un gato que cae nunha bañeira
+son_19.mp3	O móbil da veciña ás sete da mañá
+son_20.mp3	Unha máquina do café pedindo auxilio
+son_21.mp3	O tren que perdiches por un segundo
+son_22.mp3	Un pallaso triste
+son_23.mp3	Alguén que abre unha bolsa de patacas nun concerto
+son_24.mp3	Unha serra que ten sono
+son_25.mp3	Unha gaivota que che roubou o bocadillo
+son_26.mp3	O videoxogo máis barato do mundo
+son_27.mp3	Un tenor cun pé atrapado na porta
+son_28.mp3	Unha lavadora no centrifugado
+son_29.mp3	Un monstro que ten cóxegas

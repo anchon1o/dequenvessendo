@@ -507,6 +507,16 @@ orde_10.mp3	De quien llega primero a quien llega de último
 orde_11.mp3	De quien más sabe de la vida de los demás a quien menos
 orde_12.mp3	De quien más tarda en irse de las fiestas a quien menos
 orde_13.mp3	De quien más se queja a quien menos
+orde_14.mp3	De más a menos capaz de vender hielo en el Polo Norte
+orde_15.mp3	De quien dormiría en una piedra a quien no duerme ni en un hotel
+orde_16.mp3	De más a menos dramática con un catarro
+orde_17.mp3	De quien gasta antes el sueldo a quien lo guarda hasta el día del juicio
+orde_18.mp3	De quien mejor mentiría a la policía a quien confesaría sin que le preguntaran
+orde_19.mp3	De más a menos probable que acabe en la televisión
+orde_20.mp3	De quien mejor cocina a quien quema el agua
+orde_21.mp3	De más a menos peligrosa en un juego de mesa
+orde_22.mp3	De quien más fotos tiene del grupo a quien no tiene ninguna
+orde_23.mp3	De quien organizaría la próxima quedada a quien solo preguntaría la hora
 reto_0.mp3	Aguanta 20 segundos sin reír mientras todo el mundo te mira
 reto_1.mp3	Di el abecedario del revés hasta llegar a la P
 reto_2.mp3	Imita a alguien de esta sala hasta que adivinen quién es
@@ -527,6 +537,20 @@ reto_16.mp3	Haz reír a la persona más seria de la sala
 reto_17.mp3	Cuenta algo que nadie aquí sepa de ti
 reto_18.mp3	Llama ahora a alguien que no esté aquí y consigue que diga "patata"
 reto_19.mp3	Haz un brindis de Navidad que emocione o que dé vergüenza
+reto_20.mp3	Habla como si estuvieras debajo del agua hasta que alguien se ría
+reto_21.mp3	Cuenta de veinte a cero sin equivocarte y sin parar
+reto_22.mp3	Retransmite lo que está haciendo otra persona como si fuera un partido
+reto_23.mp3	Inventa un anuncio cantado para el agua del grifo
+reto_24.mp3	Pon la misma cara durante 20 segundos sin pestañear demasiado
+reto_25.mp3	Di cinco cosas que pueda llevar en el bolsillo la persona de tu derecha
+reto_26.mp3	Da un discurso de agradecimiento por un premio que no mereces
+reto_27.mp3	Haz una escultura con tres cosas que tengas a mano y ponle título
+reto_28.mp3	Di el nombre de todas las personas de la sala del revés
+reto_29.mp3	Habla veinte segundos sin usar la palabra "que"
+reto_30.mp3	Explica una película conocida en tres palabras y que la adivinen
+reto_31.mp3	Finge que recibes la peor noticia del mundo, pero sonriendo
+reto_32.mp3	Imita cómo contesta al teléfono alguien de esta sala
+reto_33.mp3	Cuenta la historia de cómo conociste a alguien de esta sala, en quince segundos
 son_0.mp3	Una cafetera a punto de estallar
 son_1.mp3	Una vaca enamorada
 son_2.mp3	La sintonía de un telediario
@@ -545,3 +569,15 @@ son_14.mp3	La palabra "tranquilidad" dicha con mucho miedo
 son_15.mp3	El final de una ópera, en cuatro segundos
 son_16.mp3	Un robot que se enamora
 son_17.mp3	Un reno con catarro
+son_18.mp3	Un gato que se cae en una bañera
+son_19.mp3	El móvil de la vecina a las siete de la mañana
+son_20.mp3	Una máquina de café pidiendo auxilio
+son_21.mp3	El tren que perdiste por un segundo
+son_22.mp3	Un payaso triste
+son_23.mp3	Alguien que abre una bolsa de patatas en un concierto
+son_24.mp3	Una sierra que tiene sueño
+son_25.mp3	Una gaviota que te ha robado el bocadillo
+son_26.mp3	El videojuego más barato del mundo
+son_27.mp3	Un tenor con un pie pillado en la puerta
+son_28.mp3	Una lavadora en el centrifugado
+son_29.mp3	Un monstruo que tiene cosquillas

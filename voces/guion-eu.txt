@@ -500,6 +500,16 @@ orde_10.mp3	Lehenengo iristen denetik azkena iristen denera
 orde_11.mp3	Besteen bizitzaz gehien dakienetik gutxien dakienera
 orde_12.mp3	Festetatik joaten gehien berandutzen denetik gutxien berandutzen denera
 orde_13.mp3	Gehien kexatzen denetik gutxien kexatzen denera
+orde_14.mp3	Ipar Poloan izotza saltzeko gai denetik gutxien gai denera
+orde_15.mp3	Harri baten gainean lo egingo lukeenetik hotel batean ere lorik egiten ez duenera
+orde_16.mp3	Katarroarekin dramatikoenetik gutxien dramatikoenera
+orde_17.mp3	Soldata lehenen gastatzen duenetik azken eguneraino gordetzen duenera
+orde_18.mp3	Poliziari ondoen gezurra esango liokeenetik galdetu gabe aitortuko lukeenera
+orde_19.mp3	Telebistan amaitzeko aukera gehien duenetik gutxien duenera
+orde_20.mp3	Ondoen kozinatzen duenetik ura erretzen duenera
+orde_21.mp3	Mahai-joko batean arriskutsuenetik gutxien arriskutsuenera
+orde_22.mp3	Taldearen argazki gehien duenetik bat ere ez duenera
+orde_23.mp3	Hurrengo elkartzea antolatuko lukeenetik ordua bakarrik galdetuko lukeenera
 reto_0.mp3	Eutsi 20 segundo barrerik egin gabe denek begiratzen dizuten bitartean
 reto_1.mp3	Esan alfabetoa atzekoz aurrera P letraraino
 reto_2.mp3	Imitatu gela honetako norbait nor den asmatu arte
@@ -520,6 +530,20 @@ reto_16.mp3	Egin barre eragin gelako pertsonarik serioenari
 reto_17.mp3	Kontatu hemen inork zutaz ez dakien zerbait
 reto_18.mp3	Deitu orain hemen ez dagoen norbaiti eta lortu "patata" esatea
 reto_19.mp3	Egin hunkitzeko edo lotsa emateko moduko Gabonetako topa bat
+reto_20.mp3	Hitz egin urpean bazeunde bezala norbaitek barre egin arte
+reto_21.mp3	Zenbatu hogeitik zerora okertu gabe eta gelditu gabe
+reto_22.mp3	Kontatu beste pertsona bat egiten ari dena partida bat balitz bezala
+reto_23.mp3	Asmatu iturriko urarentzako iragarki abestu bat
+reto_24.mp3	Jarri aurpegi bera 20 segundoz kliskatu gehiegirik egin gabe
+reto_25.mp3	Esan zure eskuinekoak poltsikoan izan ditzakeen bost gauza
+reto_26.mp3	Egin merezi ez duzun sari baten eskerrak emateko hitzaldia
+reto_27.mp3	Egin eskultura bat eskura dituzun hiru gauzarekin eta jarri izenburua
+reto_28.mp3	Esan gelako pertsona guztien izenak atzekoz aurrera
+reto_29.mp3	Hitz egin hogei segundoz "eta" hitza erabili gabe
+reto_30.mp3	Azaldu film ezagun bat hiru hitzetan eta asma dezatela
+reto_31.mp3	Itxuratu munduko albisterik txarrena jasotzen duzula, baina irribarrez
+reto_32.mp3	Imitatu gela honetako norbaitek telefonoa nola hartzen duen
+reto_33.mp3	Kontatu nola ezagutu zenuen gela honetako norbait, hamabost segundotan
 son_0.mp3	Lehertzear dagoen kafe-ontzia
 son_1.mp3	Behi maitemindu bat
 son_2.mp3	Albistegi baten sintonia
@@ -538,3 +562,15 @@ son_14.mp3	"Lasai" hitza beldur handiz esanda
 son_15.mp3	Opera baten amaiera, lau segundotan
 son_16.mp3	Maitemintzen den robot bat
 son_17.mp3	Katarroa duen elur-oreina
+son_18.mp3	Bainuontzi batera erortzen den katu bat
+son_19.mp3	Auzokoaren mugikorra goizeko zazpietan
+son_20.mp3	Laguntza eskatzen duen kafe-makina
+son_21.mp3	Segundo batengatik galdu zenuen trena
+son_22.mp3	Pailazo triste bat
+son_23.mp3	Kontzertu batean patata-poltsa bat irekitzen duen norbait
+son_24.mp3	Logura duen zerra bat
+son_25.mp3	Ogitartekoa lapurtu dizun kaio bat
+son_26.mp3	Munduko bideojokorik merkeena
+son_27.mp3	Oina atean harrapatuta duen tenor bat
+son_28.mp3	Garbigailu bat zentrifugatzen
+son_29.mp3	Kilimak dituen munstro bat
