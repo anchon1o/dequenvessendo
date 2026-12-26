@@ -10,6 +10,12 @@ fase_cara.mp3	Fes aquesta cara. Tothom a càmera. La tele us està veient.
 fase_pinta.mp3	Retoca-me'l. Et toca la foto d'una altra persona. Fes el que puguis.
 fase_relevo.mp3	Pinta a sobre. La foto passa de mà en mà. La tele ho va mirant.
 fase_cadaver.mp3	Cadàver exquisit. Cap, cos i cames, cada part d'una mà.
+fase_orde.mp3	Per ordre. Posa la gent en fila, de més a menys. Puntues per cada lloc en què coincideixis amb el grup.
+fase_infil.mp3	Qui no sap de què parla? Tots teniu la mateixa paraula, menys una persona. Dona una pista sense dir-la i caça qui va perdut.
+fase_reto.mp3	A que no t'hi atreveixes. Una persona té un repte. La resta aposta si ho aconsegueix, i després jutja.
+fase_telef.mp3	Telèfon espatllat. Escriu una frase. Una altra persona la dibuixa. Una altra diu què hi veu. A veure com acaba.
+fase_tres.mp3	Dues certes i una falsa. Explica tres coses de tu. Una ha de ser mentida.
+fase_son.mp3	Fes-ho amb la boca. Tens quatre segons i el micròfon. Imita el so que toqui i guanya el vot de la taula.
 fase_telepa.mp3	Telepatia. Escriviu tots la mateixa paraula, sense parlar. Com més gent coincideixi, més punts.
 fase_tieu.mp3	Tu o jo. Dues persones responen per separat. Coincidiran?
 fase_carrete.mp3	Del meu carret. Busca una foto al teu mòbil. Després endevinem de qui és.
@@ -65,6 +71,20 @@ nopar_1.mp3	Un dels dos menteix, i jo sé qui
 carre_0.mp3	Jo d'aquesta foto no he dit res
 carre_1.mp3	I això ho portes al mòbil. Jo callo
 apren_0.mp3	Això és el que tinc apuntat de vosaltres
+caza_0.mp3	Si et tremola la mà, ja se't nota
+caza_1.mp3	Mentre uns parlaven d'una cosa, altres en una altra parròquia
+fuxe_0.mp3	Se us ha escapat davant del nas
+fuxe_1.mp3	Jo ja us he vist dubtar de qui no era
+ben_0.mp3	Mira, per a alguna cosa serveix
+ben_1.mp3	Això ho explico jo demà a la plaça
+mal_0.mp3	No passa res, la dignitat torna sola
+mal_1.mp3	S'havia d'intentar. O no
+liada_0.mp3	Així comencen els embolics a les famílies
+liada_1.mp3	I després diran que la que malmet soc jo
+oido_0.mp3	Els veïns de baix estan trucant a la policia
+oido_1.mp3	Això s'ha sentit a l'altra banda de la ria
+sorpresa_0.mp3	Un moment, que hi ficaré el nas
+sorpresa_1.mp3	Això estava massa tranquil per al meu gust
 quen_0.mp3	Qui d'aquí fa cara d'arribar sempre tard?
 quen_1.mp3	Qui sobreviuria més temps en una illa deserta?
 quen_2.mp3	Qui cauria primer en una pel·lícula de terror?
@@ -466,3 +486,55 @@ carrete_10.mp3	Una cosa vella que encara tens
 carrete_11.mp3	Casa teva des del racó que ningú no veu
 carrete_12.mp3	Una foto amb algú d'aquesta sala
 carrete_13.mp3	La taula més plena d'aquestes festes
+orde_0.mp3	De més a menys matinera
+orde_1.mp3	De més a menys pacient
+orde_2.mp3	De més a menys despistada
+orde_3.mp3	De més a menys llaminera
+orde_4.mp3	De qui parlaria més a qui parlaria menys en una entrevista
+orde_5.mp3	De més a menys possibilitats de sobreviure a la muntanya
+orde_6.mp3	De més a menys fan del karaoke
+orde_7.mp3	De qui dinaria primer a qui dinaria l'últim
+orde_8.mp3	De més a menys perill al volant
+orde_9.mp3	De més a menys capaç de guardar un secret
+orde_10.mp3	De qui arriba primer a qui arriba l'últim
+orde_11.mp3	De qui més sap de la vida dels altres a qui menys
+orde_12.mp3	De qui més triga a marxar de les festes a qui menys
+orde_13.mp3	De qui més es queixa a qui menys
+reto_0.mp3	Aguanta 20 segons sense riure mentre tothom et mira
+reto_1.mp3	Digues l'abecedari del revés fins a la P
+reto_2.mp3	Imita algú d'aquesta sala fins que endevinin qui és
+reto_3.mp3	Ven l'objecte que tinguis més a prop com si fos de luxe
+reto_4.mp3	Canta una cosa que tothom conegui sense fer servir cap paraula
+reto_5.mp3	Digues set fruites en deu segons
+reto_6.mp3	Mantén l'equilibri en un peu amb els ulls tancats 20 segons
+reto_7.mp3	Explica un acudit i que rigui almenys una persona
+reto_8.mp3	Fes de presentadora del temps i anuncia el temps d'aquesta sala
+reto_9.mp3	Explica la teva feina només amb gestos
+reto_10.mp3	Digues alguna cosa bonica de cada persona de la sala en menys de 30 segons
+reto_11.mp3	Camina per la sala com en una passarel·la i acaba amb una postura
+reto_12.mp3	Repeteix tres vegades, ràpid i bé: setze jutges d'un jutjat
+reto_13.mp3	Convenç algú de la sala perquè et canviï el lloc
+reto_14.mp3	Dibuixa una vaca a l'aire i que algú endevini què és
+reto_15.mp3	Parla 20 segons seguits sobre les culleres sense parar
+reto_16.mp3	Fes riure la persona més seriosa de la sala
+reto_17.mp3	Explica una cosa que ningú d'aquí sàpiga de tu
+reto_18.mp3	Truca ara a algú que no sigui aquí i aconsegueix que digui "patata"
+reto_19.mp3	Fes un brindis de Nadal que emocioni o que faci vergonya
+son_0.mp3	Una cafetera a punt d'esclatar
+son_1.mp3	Una vaca enamorada
+son_2.mp3	La sintonia d'un telenotícies
+son_3.mp3	Una moto vella que no arrenca
+son_4.mp3	L'avís de megafonia d'un supermercat
+son_5.mp3	Un nadó que acaba de veure la sopa
+son_6.mp3	Una porta de castell
+son_7.mp3	Un mosquit a les tres de la matinada
+son_8.mp3	Algú que cau molt a poc a poc per unes escales
+son_9.mp3	El dolent d'una telenovel·la rient
+son_10.mp3	Un gaiter sense gaita
+son_11.mp3	El xiulet d'un àrbitre ofès
+son_12.mp3	Una tempesta que s'acosta
+son_13.mp3	Una gallina que ha trobat un bitllet
+son_14.mp3	La paraula "tranquil·litat" dita amb molta por
+son_15.mp3	El final d'una òpera, en quatre segons
+son_16.mp3	Un robot que s'enamora
+son_17.mp3	Un ren amb refredat

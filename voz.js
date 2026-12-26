@@ -73,7 +73,28 @@ carre:bank(`
 Eu desa foto non dixen nada|Yo de esa foto no he dicho nada|Jo d'aquesta foto no he dit res|Nik argazki horretaz ez dut ezer esan
 E iso lévalo no móbil. Eu calo|Y eso lo llevas en el móvil. Yo me callo|I això ho portes al mòbil. Jo callo|Eta hori mugikorrean daramazu. Ni isilik`),
 apren:bank(`
-Isto é o que levo apuntado de vós|Esto es lo que llevo apuntado de vosotros|Això és el que tinc apuntat de vosaltres|Hau da zuei buruz idatzita daukadana`)};
+Isto é o que levo apuntado de vós|Esto es lo que llevo apuntado de vosotros|Això és el que tinc apuntat de vosaltres|Hau da zuei buruz idatzita daukadana`),
+caza:bank(`
+Se che treme a man, xa se che nota|Si te tiembla la mano, ya se te nota|Si et tremola la mà, ja se't nota|Eskua dardarka baduzu, nabaritzen zaizu
+Mentres uns falaban dunha cousa, outros noutra parroquia|Mientras unos hablaban de una cosa, otros en otra parroquia|Mentre uns parlaven d'una cosa, altres en una altra parròquia|Batzuk gauza batez, besteak beste parrokia batean`),
+fuxe:bank(`
+Escapouvos diante do nariz|Se os ha escapado delante de las narices|Se us ha escapat davant del nas|Sudur aurrean ihes egin dizue
+Eu xa vos vin dubidar de quen non era|Yo ya os vi dudar de quien no era|Jo ja us he vist dubtar de qui no era|Nik ikusi zaituztet ez zenaz zalantzan`),
+ben:bank(`
+Mira, para algo serve|Mira, para algo sirve|Mira, per a alguna cosa serveix|Begira, zerbaitetarako balio du
+Isto cóntoo eu mañá na praza|Esto lo cuento yo mañana en la plaza|Això ho explico jo demà a la plaça|Hau bihar plazan kontatuko dut`),
+mal:bank(`
+Non pasa nada, a dignidade volve soa|No pasa nada, la dignidad vuelve sola|No passa res, la dignitat torna sola|Ez da ezer, duintasuna bakarrik itzultzen da
+Había que intentalo. Ou non|Había que intentarlo. O no|S'havia d'intentar. O no|Saiatu behar zen. Edo ez`),
+liada:bank(`
+Así empezan os líos nas familias|Así empiezan los líos en las familias|Així comencen els embolics a les famílies|Horrela hasten dira familietako liskarrak
+E logo dirán que a que malmete son eu|Y luego dirán que la que malmete soy yo|I després diran que la que malmet soc jo|Eta gero nahasten duena ni naizela esango dute`),
+oido:bank(`
+Os veciños de abaixo están chamando á policía|Los vecinos de abajo están llamando a la policía|Els veïns de baix estan trucant a la policia|Beheko auzokoak poliziari deitzen ari dira
+Isto oíuse na outra beira da ría|Esto se ha oído al otro lado de la ría|Això s'ha sentit a l'altra banda de la ria|Hau itsasadarraren beste aldean entzun da`),
+sorpresa:bank(`
+Un momento, que vou meter o fuciño|Un momento, que voy a meter las narices|Un moment, que hi ficaré el nas|Itxaron, sudurra sartu behar dut
+Isto estaba moi tranquilo para o meu gusto|Esto estaba muy tranquilo para mi gusto|Això estava massa tranquil per al meu gust|Hau lasaiegi zegoen nire gusturako`)};
 // só fala unha voz da propia lingua: nada de ler galego con voz castelá
 const LINGUA=[['gl'],['es-ES','es'],['ca'],['eu']];
 const VOZ={on:true,busy:false,n:0,

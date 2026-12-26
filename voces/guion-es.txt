@@ -10,6 +10,12 @@ fase_cara.mp3	Pon esta cara. Todo el mundo a cámara. La tele os está viendo.
 fase_pinta.mp3	Retócamelo. Te toca la foto de otra persona. Haz lo que puedas.
 fase_relevo.mp3	Pinta encima. La foto va pasando de mano en mano. La tele va mirando.
 fase_cadaver.mp3	Cadáver exquisito. Cabeza, cuerpo y piernas, cada parte de una mano.
+fase_orde.mp3	Por orden. Pon a la gente en fila, de más a menos. Puntúas por cada puesto en el que coincidas con el grupo.
+fase_infil.mp3	¿Quién no sabe de qué habla? Todos tenéis la misma palabra, menos una persona. Da una pista sin decirla y caza a quien va perdido.
+fase_reto.mp3	A que no te atreves. Una persona tiene un reto. El resto apuesta si lo consigue, y después juzga.
+fase_telef.mp3	Teléfono escacharrado. Escribe una frase. Otra persona la dibuja. Otra dice lo que ve. A ver cómo acaba.
+fase_tres.mp3	Dos ciertas y una falsa. Cuenta tres cosas de ti. Una tiene que ser mentira.
+fase_son.mp3	Hazlo con la boca. Tienes cuatro segundos y el micrófono. Imita el sonido que toque y gana el voto de la mesa.
 fase_telepa.mp3	Telepatía. Escribid todos la misma palabra, sin hablar. Cuanta más gente coincida, más puntos.
 fase_tieu.mp3	Tú o yo. Dos personas contestan por separado. ¿Coincidirán?
 fase_carrete.mp3	De mi carrete. Busca una foto en tu móvil. Después adivinamos de quién es.
@@ -72,6 +78,20 @@ nopar_1.mp3	Uno de los dos está mintiendo, y yo sé quién
 carre_0.mp3	Yo de esa foto no he dicho nada
 carre_1.mp3	Y eso lo llevas en el móvil. Yo me callo
 apren_0.mp3	Esto es lo que llevo apuntado de vosotros
+caza_0.mp3	Si te tiembla la mano, ya se te nota
+caza_1.mp3	Mientras unos hablaban de una cosa, otros en otra parroquia
+fuxe_0.mp3	Se os ha escapado delante de las narices
+fuxe_1.mp3	Yo ya os vi dudar de quien no era
+ben_0.mp3	Mira, para algo sirve
+ben_1.mp3	Esto lo cuento yo mañana en la plaza
+mal_0.mp3	No pasa nada, la dignidad vuelve sola
+mal_1.mp3	Había que intentarlo. O no
+liada_0.mp3	Así empiezan los líos en las familias
+liada_1.mp3	Y luego dirán que la que malmete soy yo
+oido_0.mp3	Los vecinos de abajo están llamando a la policía
+oido_1.mp3	Esto se ha oído al otro lado de la ría
+sorpresa_0.mp3	Un momento, que voy a meter las narices
+sorpresa_1.mp3	Esto estaba muy tranquilo para mi gusto
 quen_0.mp3	¿Quién de aquí tiene cara de llegar siempre tarde?
 quen_1.mp3	¿Quién sobreviviría más tiempo en una isla desierta?
 quen_2.mp3	¿Quién caería primero en una película de terror?
@@ -473,3 +493,55 @@ carrete_10.mp3	Algo viejo que sigue contigo
 carrete_11.mp3	Tu casa desde el rincón que nadie ve
 carrete_12.mp3	Una foto con alguien de esta sala
 carrete_13.mp3	La mesa más llena de estas fiestas
+orde_0.mp3	De más a menos madrugadora
+orde_1.mp3	De más a menos paciente
+orde_2.mp3	De más a menos despistada
+orde_3.mp3	De más a menos golosa
+orde_4.mp3	De quien hablaría más a quien hablaría menos en una entrevista
+orde_5.mp3	De más a menos posibilidades de sobrevivir en el monte
+orde_6.mp3	De más a menos fan del karaoke
+orde_7.mp3	De quien comería primero a quien comería de último
+orde_8.mp3	De más a menos peligro al volante
+orde_9.mp3	De más a menos capaz de guardar un secreto
+orde_10.mp3	De quien llega primero a quien llega de último
+orde_11.mp3	De quien más sabe de la vida de los demás a quien menos
+orde_12.mp3	De quien más tarda en irse de las fiestas a quien menos
+orde_13.mp3	De quien más se queja a quien menos
+reto_0.mp3	Aguanta 20 segundos sin reír mientras todo el mundo te mira
+reto_1.mp3	Di el abecedario del revés hasta llegar a la P
+reto_2.mp3	Imita a alguien de esta sala hasta que adivinen quién es
+reto_3.mp3	Vende el objeto que tengas más cerca como si fuera de lujo
+reto_4.mp3	Canta algo que todos conozcan sin usar ninguna palabra
+reto_5.mp3	Di siete frutas en diez segundos
+reto_6.mp3	Mantén el equilibrio en un pie con los ojos cerrados 20 segundos
+reto_7.mp3	Cuenta un chiste y que se ría al menos una persona
+reto_8.mp3	Haz de presentadora del tiempo y anuncia el tiempo de esta sala
+reto_9.mp3	Explica tu trabajo solo con gestos
+reto_10.mp3	Di algo bonito de cada persona de la sala en menos de 30 segundos
+reto_11.mp3	Camina por la sala como en una pasarela y acaba con una pose
+reto_12.mp3	Repite tres veces, rápido y bien: tres tristes tigres
+reto_13.mp3	Convence a alguien de la sala para que te cambie el sitio
+reto_14.mp3	Dibuja una vaca en el aire y que alguien adivine lo que es
+reto_15.mp3	Habla 20 segundos seguidos sobre las cucharas sin parar
+reto_16.mp3	Haz reír a la persona más seria de la sala
+reto_17.mp3	Cuenta algo que nadie aquí sepa de ti
+reto_18.mp3	Llama ahora a alguien que no esté aquí y consigue que diga "patata"
+reto_19.mp3	Haz un brindis de Navidad que emocione o que dé vergüenza
+son_0.mp3	Una cafetera a punto de estallar
+son_1.mp3	Una vaca enamorada
+son_2.mp3	La sintonía de un telediario
+son_3.mp3	Una moto vieja que no arranca
+son_4.mp3	El aviso de megafonía de un supermercado
+son_5.mp3	Un bebé que acaba de ver la sopa
+son_6.mp3	Una puerta de castillo
+son_7.mp3	Un mosquito a las tres de la mañana
+son_8.mp3	Alguien que se cae muy despacio por unas escaleras
+son_9.mp3	El malvado de una telenovela riéndose
+son_10.mp3	Un gaitero sin gaita
+son_11.mp3	El silbato de un árbitro ofendido
+son_12.mp3	Una tormenta que se acerca
+son_13.mp3	Una gallina que ha encontrado un billete
+son_14.mp3	La palabra "tranquilidad" dicha con mucho miedo
+son_15.mp3	El final de una ópera, en cuatro segundos
+son_16.mp3	Un robot que se enamora
+son_17.mp3	Un reno con catarro

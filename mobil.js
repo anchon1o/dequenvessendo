@@ -5,6 +5,8 @@ const OLLO='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24q21-27 42 
 class Mobil{
   constructor(root,mkbus,id,o={}){Object.assign(this,{root,id,demo:!!o.demo,onout:o.onout,faces:{},imgs:{},n:'',face:null,s:null});
     try{this.n=localStorage.getItem('dqvs-nome')||'';this.face=localStorage.getItem('dqvs-cara')}catch(e){}
+    // sen foto nin debuxo, tócache un personaxe ao chou
+    this.bo=memCara()||azar();this.auto0=!this.face||(()=>{try{return localStorage.getItem('dqvs-tipo')==='b'}catch(e){return false}})();gardaCara(this.bo);
     root.innerHTML='<div class="mo"><div class="hd"></div><div class="bd"></div></div>';this.hd=root.querySelector('.hd');this.bd=root.querySelector('.bd');this.mo=root.querySelector('.mo');
     this.bus=mkbus(m=>this.msg(m),ok=>{if(ok&&this.in)this.hi();this.netok=ok;this.lost()});
     this.iv=setInterval(()=>this.tick(),250);this.vis=()=>{if(!document.hidden&&this.in)this.hi()};document.addEventListener('visibilitychange',this.vis);
@@ -18,24 +20,24 @@ class Mobil{
   // ---- entrada
   join(){this.stop();this.key='join';this.volta=null;this.hd.innerHTML='';this.fondo();this.bd.className='bd join';
     this.bd.innerHTML=`<label for="nm">${tx('name')}</label><input id="nm" maxlength="14" autocomplete="off" value="${esc(this.n)}">
-      <div class="fc ft"><div class="im">${this.face?`<img src="${this.face}" alt="">`:`<b class="ini">?</b>`}</div></div>
-      <div class="row"><button class="btn alt" data-a="s">${tx('selfie')}</button><button class="btn alt" data-a="d">${tx('drawme')}</button></div><p class="err"></p><button class="btn go">${tx('join')}</button>`;
+      <div class="fc ft"><div class="im">${this.auto0?cara(this.bo):`<img src="${this.face}" alt="">`}</div>${this.auto0?`<button class="dado" aria-label="${tx('dado')}">${DADO}</button>`:''}</div>
+      <div class="row tr"><button class="btn alt" data-a="b">${tx('bone')}</button><button class="btn alt" data-a="s">${tx('photo')}</button><button class="btn alt" data-a="d">${tx('drawing')}</button></div><p class="err"></p><button class="btn go">${tx('join')}</button>`;
     const nm=this.$('#nm');nm.oninput=()=>this.n=nm.value;
-    this.$('[data-a=s]').onclick=()=>this.cara(0);this.$('[data-a=d]').onclick=()=>this.cara(1);
+    this.$('[data-a=b]').onclick=()=>this.cara(2);const dd=this.$('.fc .dado');if(dd)dd.onclick=()=>{this.bo=azar();gardaCara(this.bo);this.$('.fc .im').innerHTML=cara(this.bo)};this.$('[data-a=s]').onclick=()=>this.cara(0);this.$('[data-a=d]').onclick=()=>this.cara(1);
     this.$('.go').onclick=async()=>{this.n=nm.value.trim();if(!this.n){nm.focus();return}try{localStorage.setItem('dqvs-nome',this.n)}catch(e){}
-      this.in=true;this.key='';this.wait(tx('loading'));await this.hi();wake();
+      if(this.auto0){try{this.setFace(await caraJPG(this.bo),'b')}catch(e){}}this.in=true;this.key='';this.wait(tx('loading'));await this.hi();wake();
       setTimeout(()=>{if(!this.s&&!this.dead){this.in=false;this.join();this.$('.err').textContent=this.netok===false?tx('nonet'):tx('nosala')}},7000);if(this.me())this.render(true)}}
   // facer a túa cara: foto ou debuxo, coas dúas á man e sempre con volta atrás
   cara(modo){this.key='cara';this.stop();this.volta=()=>this.join();this.bd.className='bd '+(modo?'pn':'ca');
-    this.bd.innerHTML=`<div class="bar"><button class="bk" aria-label="${tx('back')}">${IC.back}<span>${tx('back')}</span></button>${this.tabs(modo)}</div><div class="zo"></div>`;
+    this.bd.innerHTML=`<div class="bar"><button class="bk" aria-label="${tx('back')}">${IC.back}<span>${tx('back')}</span></button>${this.tabs(modo,1)}</div><div class="zo"></div>`;
     this.$('.bk').onclick=()=>this.join();this.tabw(m=>this.cara(m));
-    const fin=v=>mini(v,480).then(f=>{this.setFace(f);this.join()});modo?this.lenzo(fin):this.cam(fin)}
-  tabs(m){return`<div class="seg tb">${[tx('photo'),tx('drawing')].map((t,i)=>`<button data-m="${i}" class="${i===m?'on':''}" aria-pressed="${i===m}">${t}</button>`).join('')}</div>`}
+    const fin=v=>mini(v,480).then(f=>{this.setFace(f);this.join()});if(modo===2){this.bd.className='bd cr2';new Creador(this.$('.zo'),this.bo,o=>{this.bo=o;this.auto0=true;this.join()});return}modo?this.lenzo(fin):this.cam(fin)}
+  tabs(m,b){return`<div class="seg tb">${(b?[[2,'bone'],[0,'photo'],[1,'drawing']]:[[0,'photo'],[1,'drawing']]).map(([i,t])=>`<button data-m="${i}" class="${i===m?'on':''}" aria-pressed="${i===m}">${tx(t)}</button>`).join('')}</div>`}
   tabw(f){this.$('.tb').onclick=e=>{const m=e.target.dataset.m;if(m==null||e.target.classList.contains('on'))return;if(this.pt?.strokes>0)this.bor=this.pt.out();f(+m)}}
   // lenzo solto: se xa debuxaras algo e volves, segue aí
   lenzo(cb,live){const z=this.$('.zo');z.innerHTML=`<div class="pnt"></div><button class="btn go">${tx('done')}</button>`;this.pt=new Pintar(z.querySelector('.pnt'),{base:this.bor||null});
     const f=()=>{const v=this.pt.out();this.bor=v;cb(v)};this.auto=f;z.querySelector('.go').onclick=f;if(live)this.lvf=()=>{if(!this.pt?.dirty)return null;this.pt.dirty=false;return this.pt.mini(150)}}
-  setFace(v){this.face=v;try{localStorage.setItem('dqvs-cara',v)}catch(e){}}
+  setFace(v,t='f'){this.face=v;this.auto0=t==='b';try{localStorage.setItem('dqvs-cara',v);localStorage.setItem('dqvs-tipo',t)}catch(e){}}
   stop(){if(this.pt){this.pt.end();this.pt=null}if(this.fx){this.fx.end();this.fx=null}if(this.str){this.str.getTracks().forEach(t=>t.stop());this.str=null}this.auto=null;this.lvf=null}
   // ---- cámara: vista previa con espellos deformantes; tras disparar aínda se poden cambiar
   async cam(cb,live){const k=this.key,z=this.$('.zo');
@@ -102,14 +104,14 @@ class Mobil{
   vip(){const S=this.s,c=S.cfg,n=S.pl.filter(p=>p.on).length,set=o=>this.bus.send({t:'cfg',id:this.id,cfg:o}),b=(k,v,t)=>`<button data-k="${k}" data-v="${v}" class="${String(c[k])===String(v)?'on':''}">${t}</button>`;
     this.bd.className='bd vp';this.bd.innerHTML=`<h3>${tx('time')}</h3><div class="seg">${[10,15,30,45,60].map(m=>b('min',m,m+' min')).join('')}</div>
       <div class="seg two">${b('mode','ice',tx('ice'))}${b('mode','pals',tx('pals'))}</div>
-      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
+      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['mic','iMic'],['act','iAct'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
       <p class="pln">${n<3?tx('need3'):S.plan?tx('plan',{b:S.plan.b,m:S.plan.min})+(S.plan.turns?'. '+tx('turns',{k:S.plan.turns===1?tx('once'):tx('times',{n:S.plan.turns})}):''):''}</p>
       <button class="btn go" ${n<3?'disabled':''}>${tx(S.ph==='end'?'again':'start')}</button>${this.ownH()}`;
     this.bd.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>set({[e.dataset.k]:e.dataset.k==='min'?+e.dataset.v:e.dataset.v}));
     this.bd.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>set({[e.dataset.g]:!c[e.dataset.g]}));
     this.$('.go').onclick=()=>this.bus.send({t:'start',id:this.id});this.ownB()}
   // ---- respostas
-  q(c){const me=c.who===this.id||c.duo?.includes(this.id);return`<div class="qq">${c.note||me&&c.me?`<p class="nt ${me&&c.me?'mine':''}">${esc(me&&c.me?c.me:c.note)}</p>`:''}${c.q?`<h2>${esc(c.q)}</h2>`:''}</div>`}
+  q(c){const me=c.who===this.id||c.duo?.includes(this.id);return`<div class="qq">${c.note||me&&c.me?`<p class="nt ${me&&c.me?'mine':''}">${esc(me&&c.me?c.me:c.note)}</p>`:''}${c.q?`<h2>${esc(c.q)}</h2>`:''}${c.priv?.[this.id]?`<p class="pv">${c.pl?`<small>${esc(c.pl)}</small>`:''}${esc(c.priv[this.id])}</p>`:''}</div>`}
   // comodíns: dúas tarxetas co que fan escrito
   ft(c){const p=this.me(),ok=c.joker&&c.who!==this.id&&!c.duo?.includes(this.id),j=ok&&p.j>0,e=ok&&p.e>0;this.jk=false;
     return`<p class="spy" aria-live="polite"></p>${j||e?`<div class="cms">${j?`<button class="cm jo" aria-pressed="false">${XURO}<span><b>${tx('joker')}</b><small>${tx('jokerH')}</small></span><i>${p.j}</i></button>`:''}${e?`<button class="cm ey">${OLLO}<span><b>${tx('spyT')}</b><small>${tx('spyH')}</small></span><i>${p.e}</i></button>`:''}</div>`:''}<div class="fo"><button class="btn go" disabled>${tx('send')}</button></div>`}

@@ -8,17 +8,17 @@ const ancho=(n,max,one)=>{if(one)return`style="--fw:${Math.min(max,54/n-1.1).toF
 // ancho máximo para que n imaxes caiban á vez nun oco de A x H: proba con 1, 2 e 3 filas e queda coa máis grande
 const grella=(n,ar=1,H=20,ex=1.9,A=53)=>{let b=[0,1];for(let r=1;r<=3;r++){const c=Math.ceil(n/r),w=Math.min((A-(c-1)*1.1)/c,((H-(r-1)*.9)/r-.9-ex)*ar+1.24);if(w>b[0])b=[w,c]}return`style="--fw:${b[0].toFixed(2)}em;--mw:${(b[1]*(b[0]+1.1)+.3).toFixed(1)}em"`};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
-const NEED={foto:['cara','pinta','relevo','carrete'],pint:['pinta','relevo','cadaver'],text:['trola','titular','autor','telepa']};
-const DUR={telepa:n=>43,tieu:n=>34,carrete:n=>62+27*Math.min(4,n),quen:n=>32,parella:n=>36,dilema:n=>33,escala:n=>33,cantos:n=>38,trola:n=>92,titular:n=>80+n,autor:n=>62+28*Math.min(3,n-1),cara:n=>78+n*2.4,pinta:n=>153+n*2.4,relevo:n=>203+n*4.4,cadaver:n=>235+n*7};
+const NEED={foto:['cara','pinta','relevo','carrete'],pint:['pinta','relevo','cadaver','telef'],text:['trola','titular','autor','telepa','infil','telef','tres'],mic:['son'],act:['reto']};
+const DUR={orde:n=>50,infil:n=>78,reto:n=>92,telef:n=>195+8*Math.min(5,n),tres:n=>66+32*Math.min(3,n),son:n=>62+5*Math.min(8,n),telepa:n=>43,tieu:n=>34,carrete:n=>62+27*Math.min(4,n),quen:n=>32,parella:n=>36,dilema:n=>33,escala:n=>33,cantos:n=>38,trola:n=>92,titular:n=>80+n,autor:n=>62+28*Math.min(3,n-1),cara:n=>78+n*2.4,pinta:n=>153+n*2.4,relevo:n=>203+n*4.4,cadaver:n=>235+n*7};
 const SUBJ=['dilema','escala','trola'];
 
 // Reparte as fases segundo tempo, xente e opcións; cada persoa é protagonista as mesmas veces
 function planear(cfg,n){
-  let ok=Object.keys(FASES).filter(k=>!(NEED.foto.includes(k)&&!cfg.foto)&&!(NEED.pint.includes(k)&&!cfg.pint)&&!(NEED.text.includes(k)&&!cfg.text)&&!(k==='parella'&&n<4));
-  const final=['pinta','cadaver','quen'].find(k=>ok.includes(k)),heavy=['cara','pinta','relevo','cadaver','carrete'],size={telepa:2,tieu:3,carrete:1,quen:3,parella:2,dilema:3,escala:3,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
+  let ok=Object.keys(FASES).filter(k=>Object.keys(NEED).every(x=>cfg[x]!==false||!NEED[x].includes(k))&&!((k==='parella'||k==='infil')&&n<4));
+  const final=['pinta','cadaver','quen'].find(k=>ok.includes(k)),heavy=['cara','pinta','relevo','cadaver','carrete','telef'],size={orde:2,infil:n<7?2:1,reto:2,telef:1,tres:1,son:1,telepa:2,tieu:3,carrete:1,quen:3,parella:2,dilema:2,escala:2,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
   const T=cfg.min*60-100,over=k=>14+(heavy.includes(k)?0:4);
   let bag=[],pl=[{k:'cantos',n:2}],t=DUR.cantos(n)*2+over('cantos')+DUR[final](n)*(final==='quen'?3:1)+over(final);
-  const slots=()=>pl.reduce((a,b)=>a+(SUBJ.includes(b.k)?b.n:0),0),falta=()=>(n-slots()%n)%n;
+  const slots=()=>pl.reduce((a,b)=>a+(SUBJ.includes(b.k)?b.n:0),0),falta=()=>Math.max(0,n-slots());
   for(let g=0;g<200;g++){
     if(!bag.length){bag=mix(ok.filter(k=>k!=='cantos'||g>6));if(final!=='quen'&&bag.length>5)bag=[...bag.filter(k=>k!==final),final]}
     const last=pl[pl.length-1].k,i=Math.max(0,bag.findIndex(k=>k!==last&&!(heavy.includes(k)&&heavy.includes(last)))),k=bag.splice(i,1)[0];
@@ -27,18 +27,18 @@ function planear(cfg,n){
     if(k===last)continue;
     pl.push({k,n:size[k]});t+=d}
   let f=falta(),D=pl.filter(b=>b.k==='dilema'||b.k==='escala');
-  if(f&&slots()+f>n*4&&n>6)f=0;
+  
   if(f&&!D.length){const b={k:'dilema',n:0};pl.splice(Math.min(2,pl.length),0,b);D=[b];t+=18}
-  for(let i=0;f>0;f--,i++){let b=D.filter(x=>x.n<5).sort((a,c)=>a.n-c.n)[0];if(!b){b={k:D[D.length-1].k==='dilema'?'escala':'dilema',n:0};D.push(b);pl.push(b);t+=18}b.n++;t+=33}
+  for(let i=0;f>0;f--,i++){let b=D.filter(x=>x.n<4).sort((a,c)=>a.n-c.n)[0];if(!b){b={k:D[D.length-1].k==='dilema'?'escala':'dilema',n:0};D.push(b);pl.push(b);t+=18}b.n++;t+=33}
   while(pl.length>2&&pl[pl.length-1].k===final){const x=pl.pop();pl.splice(pl.length>>1,0,x)}
   // se dúas iguais quedan pegadas, sepáraas
   for(let i=2;i<pl.length;i++)if(pl[i].k===pl[i-1].k){const j=pl.findIndex((b,j)=>j>i&&b.k!==pl[i].k);if(j>0)[pl[i],pl[j]]=[pl[j],pl[i]]}
   pl.push({k:final,n:final==='quen'?3:1,last:true});
-  const s=slots();return{pl,min:Math.round((t+100)/60),turns:Math.round(s/n)}}
+  const s=slots();return{pl,min:Math.round((t+100)/60),turns:Math.floor(s/n)}}
 
 class Tele{
   constructor(root,mkbus,code,o={}){
-    Object.assign(this,{root,code,demo:!!o.demo,P:[],ph:'lobby',scr:{k:0},ans:{},used:{},own:[],album:[],stat:{},cfg:{min:15,mode:'ice',foto:true,pint:true,text:true,voz:true},left:0});
+    Object.assign(this,{root,code,demo:!!o.demo,P:[],ph:'lobby',scr:{k:0},ans:{},used:{},own:[],album:[],stat:{},cfg:{min:15,mode:'ice',foto:true,pint:true,text:true,voz:true,mic:true,act:true},left:0});
     try{this.used=JSON.parse(localStorage.getItem('dqvs-usadas'))||{}}catch(e){}
     root.innerHTML=`<div class="tv"><div class="tvin"><div class="stage"></div><div class="feet"></div></div><div class="corner"></div><div class="say"><p aria-live="polite"></p>${VECINA()}</div></div>`;
     this.st=root.querySelector('.stage');this.feet=root.querySelector('.feet');this.cor=root.querySelector('.corner');this.tv=root.querySelector('.tv');
@@ -141,9 +141,9 @@ class Tele{
     if(o){pl=o.pl;i0=o.i}else{this.album=[];this.stat={};this.sab={};this.P=this.P.filter(p=>p.on);this.P.forEach(p=>{p.s=0;p.j=3;p.e=1;p.sub=0;p.d=0});pl=this.plan().pl;this._pk=0;
       this.bg();this.foot();this.corner();this.scr={k:this.scr.k+1,kind:'look'};this.push();this.show(`<div class="wallp" ${ancho(this.P.length,11)}>${this.P.map(p=>this.photo(p.id)).join('')}</div>`);this.com('inicio','',100);await this.wait(4200)}
     for(let n=i0;n<pl.length;n++){const b=pl[n];if(this.dead)return;if(this.toEnd||this.on().length<2)break;this.snap(pl,n);
-      this.dbl=!!b.last;await this.intro(b.k,b.last);
+      const ev=n>0&&n%3===2&&!b.last&&this.on().length>2?await this.suceso():null;this.dbl=!!b.last||ev?.k==='dobre';this.P.forEach(p=>p.b0=p.s);await this.intro(b.k,b.last);
       for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++){this.cero();await this['f_'+b.k]()}
-      this.scr={k:this.scr.k+1,kind:'look'};
+      if(ev&&!this.toEnd&&!this.dead)await this.remate(ev);this.scr={k:this.scr.k+1,kind:'look'};
       if(!b.last&&!this.toEnd&&n%2===1)await this.rank()}
     if(!this.dead)await this.fin()}
   async intro(k,last){this.cero();this.bg(k);const f=FASES[k];this.scr={k:this.scr.k+1,kind:'look',f:k};this.foot();this.corner();this.push();this.sfx('intro');
@@ -306,6 +306,6 @@ class Tele{
 // imaxes auxiliares
 async function peq(src,W){const i=await loadImg(src),c=document.createElement('canvas');c.width=W;c.height=Math.round(W*i.height/i.width);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.drawImage(i,0,0,W,c.height);return c.toDataURL('image/jpeg',.68)}
 async function mini(src,W){const i=await loadImg(src);return square(i,i.width,i.height,W).toDataURL('image/jpeg',.7)}
-function iniFace(p){const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');x.fillStyle=p.c;x.fillRect(0,0,480,480);x.fillStyle='#2B1140';x.font='300px Shrikhand,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(p.n[0]||'?',240,262);return c.toDataURL('image/jpeg',.8)}
+const iniFace=p=>caraJPG(azar(semente(p.id)));
 async function tail(s){const i=await loadImg(s),c=document.createElement('canvas'),h=Math.round(i.height*.075);c.width=i.width;c.height=h;c.getContext('2d').drawImage(i,0,i.height-h,i.width,h,0,0,i.width,h);return c.toDataURL('image/jpeg',.8)}
 async function join3(s){const c=document.createElement('canvas');c.width=480;c.height=960;const x=c.getContext('2d');x.fillStyle='#fffdf8';x.fillRect(0,0,480,960);for(let i=0;i<3;i++)if(s[i])x.drawImage(await loadImg(s[i]),0,i*320,480,320);return jpg(c,2e5)}

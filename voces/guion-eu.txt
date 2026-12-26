@@ -10,6 +10,12 @@ fase_cara.mp3	Jarri aurpegi hau. Denok kamerara. Telebista zuei begira dago.
 fase_pinta.mp3	Ukitu bat. Beste baten argazkia tokatu zaizu. Egin ahal duzuna.
 fase_relevo.mp3	Margotu gainean. Argazkia eskuz esku doa. Telebista begira.
 fase_cadaver.mp3	Hilotz bikaina. Burua, gorputza eta hankak, bakoitza esku batekoa.
+fase_orde.mp3	Ordenean. Jarri jendea ilaran, gehienetik gutxienera. Taldearekin bat datorren postu bakoitzeko puntuak.
+fase_infil.mp3	Nork ez daki zertaz ari den? Denek hitz bera duzue, batek izan ezik. Eman pista bat hitza esan gabe eta harrapatu galduta dabilena.
+fase_reto.mp3	Ezetz ausartu. Pertsona batek erronka bat du. Besteek lortuko duen apustu egiten dute, eta gero epaitu.
+fase_telef.mp3	Telefono hondatua. Idatzi esaldi bat. Beste batek marraztuko du. Beste batek ikusten duena esango du. Ea nola amaitzen den.
+fase_tres.mp3	Bi egia eta gezur bat. Kontatu zutaz hiru gauza. Batek gezurra izan behar du.
+fase_son.mp3	Egin ahoarekin. Lau segundo eta mikrofonoa dituzu. Imitatu tokatzen den soinua eta irabazi mahaiaren botoa.
 fase_telepa.mp3	Telepatia. Idatzi denok hitz bera, hitz egin gabe. Zenbat eta jende gehiago bat etorri, orduan eta puntu gehiago.
 fase_tieu.mp3	Zu ala ni. Bi pertsonak nork bere aldetik erantzuten dute. Bat etorriko dira?
 fase_carrete.mp3	Nire argazkietatik. Bilatu argazki bat zure mugikorrean. Gero norena den asmatuko dugu.
@@ -65,6 +71,20 @@ nopar_1.mp3	Bietako batek gezurra dio, eta badakit nork
 carre_0.mp3	Nik argazki horretaz ez dut ezer esan
 carre_1.mp3	Eta hori mugikorrean daramazu. Ni isilik
 apren_0.mp3	Hau da zuei buruz idatzita daukadana
+caza_0.mp3	Eskua dardarka baduzu, nabaritzen zaizu
+caza_1.mp3	Batzuk gauza batez, besteak beste parrokia batean
+fuxe_0.mp3	Sudur aurrean ihes egin dizue
+fuxe_1.mp3	Nik ikusi zaituztet ez zenaz zalantzan
+ben_0.mp3	Begira, zerbaitetarako balio du
+ben_1.mp3	Hau bihar plazan kontatuko dut
+mal_0.mp3	Ez da ezer, duintasuna bakarrik itzultzen da
+mal_1.mp3	Saiatu behar zen. Edo ez
+liada_0.mp3	Horrela hasten dira familietako liskarrak
+liada_1.mp3	Eta gero nahasten duena ni naizela esango dute
+oido_0.mp3	Beheko auzokoak poliziari deitzen ari dira
+oido_1.mp3	Hau itsasadarraren beste aldean entzun da
+sorpresa_0.mp3	Itxaron, sudurra sartu behar dut
+sorpresa_1.mp3	Hau lasaiegi zegoen nire gusturako
 quen_0.mp3	Nork du beti berandu iristen denaren aurpegia?
 quen_1.mp3	Nork iraungo luke gehien uharte huts batean?
 quen_2.mp3	Nor eroriko litzateke lehena beldurrezko film batean?
@@ -466,3 +486,55 @@ carrete_10.mp3	Oraindik zurekin duzun zerbait zahar
 carrete_11.mp3	Zure etxea inork ikusten ez duen txokotik
 carrete_12.mp3	Gela honetako norbaitekin duzun argazki bat
 carrete_13.mp3	Jai hauetako mahairik beteena
+orde_0.mp3	Goiztiarrenetik berandutarrenera
+orde_1.mp3	Pazientzia gehien duenetik gutxien duenera
+orde_2.mp3	Despistatuenetik gutxien despistatuenera
+orde_3.mp3	Gozozaleenetik gutxien gozozalera
+orde_4.mp3	Elkarrizketa batean gehien hitz egingo lukeenetik gutxien egingo lukeenera
+orde_5.mp3	Mendian bizirauteko aukera gehien duenetik gutxien duenera
+orde_6.mp3	Karaokezaleenetik gutxien zalea denera
+orde_7.mp3	Lehenengo bazkalduko lukeenetik azkena bazkalduko lukeenera
+orde_8.mp3	Bolantean arriskutsuenetik gutxien arriskutsuenera
+orde_9.mp3	Sekretu bat ondoen gordetzen duenetik okerren gordetzen duenera
+orde_10.mp3	Lehenengo iristen denetik azkena iristen denera
+orde_11.mp3	Besteen bizitzaz gehien dakienetik gutxien dakienera
+orde_12.mp3	Festetatik joaten gehien berandutzen denetik gutxien berandutzen denera
+orde_13.mp3	Gehien kexatzen denetik gutxien kexatzen denera
+reto_0.mp3	Eutsi 20 segundo barrerik egin gabe denek begiratzen dizuten bitartean
+reto_1.mp3	Esan alfabetoa atzekoz aurrera P letraraino
+reto_2.mp3	Imitatu gela honetako norbait nor den asmatu arte
+reto_3.mp3	Saldu hurbilen duzun objektua luxuzkoa balitz bezala
+reto_4.mp3	Abestu denek ezagutzen duten zerbait hitzik erabili gabe
+reto_5.mp3	Esan zazpi fruta hamar segundotan
+reto_6.mp3	Eutsi oreka oin baten gainean begiak itxita 20 segundoz
+reto_7.mp3	Kontatu txiste bat eta gutxienez batek egin dezala barre
+reto_8.mp3	Egin eguraldiaren aurkezlearena eta iragarri gela honetako eguraldia
+reto_9.mp3	Azaldu zure lana keinuekin bakarrik
+reto_10.mp3	Esan zerbait polita gelako pertsona bakoitzari buruz 30 segundo baino gutxiagoan
+reto_11.mp3	Ibili gelan pasarela batean bezala eta amaitu pose batekin
+reto_12.mp3	Esan hiru aldiz, azkar eta ondo: akerrak adarrak okerrak ditu
+reto_13.mp3	Konbentzitu gelako norbait lekuz aldatzeko zurekin
+reto_14.mp3	Marraztu behi bat airean eta norbaitek asma dezala zer den
+reto_15.mp3	Hitz egin 20 segundoz koilarei buruz gelditu gabe
+reto_16.mp3	Egin barre eragin gelako pertsonarik serioenari
+reto_17.mp3	Kontatu hemen inork zutaz ez dakien zerbait
+reto_18.mp3	Deitu orain hemen ez dagoen norbaiti eta lortu "patata" esatea
+reto_19.mp3	Egin hunkitzeko edo lotsa emateko moduko Gabonetako topa bat
+son_0.mp3	Lehertzear dagoen kafe-ontzia
+son_1.mp3	Behi maitemindu bat
+son_2.mp3	Albistegi baten sintonia
+son_3.mp3	Abiatzen ez den moto zahar bat
+son_4.mp3	Supermerkatu bateko megafonia-abisua
+son_5.mp3	Zopa ikusi berri duen haurtxo bat
+son_6.mp3	Gaztelu bateko atea
+son_7.mp3	Eltxo bat goizeko hiruretan
+son_8.mp3	Eskaileretan oso poliki erortzen den norbait
+son_9.mp3	Telenobela bateko gaiztoa barrez
+son_10.mp3	Gaitarik gabeko gaita-jole bat
+son_11.mp3	Epaile mindu baten txilibitua
+son_12.mp3	Hurbiltzen ari den ekaitza
+son_13.mp3	Billete bat aurkitu duen oiloa
+son_14.mp3	"Lasai" hitza beldur handiz esanda
+son_15.mp3	Opera baten amaiera, lau segundotan
+son_16.mp3	Maitemintzen den robot bat
+son_17.mp3	Katarroa duen elur-oreina
