@@ -169,7 +169,7 @@ class Tele{
     const a=await this.ask({f:'parella',kind:'pair',q,note:tx('two'),joker:1},26),t=this.tally(a,v=>v);if(!Object.keys(t).length)return this.none();
     const pr=this.tally(a,v=>[[...v].sort().join('+')]);const o=Object.keys(pr).sort((x,y)=>pr[y].length-pr[x].length||this.sum(t,y)-this.sum(t,x)),w=o[0].split('+');
     for(const i in a){const n=a[i].v.filter(x=>w.includes(x)).length;this.add(i,n*75,a[i].j);if(n===2)this.count(i,'know')}w.forEach(k=>this.count(k,'star'));
-    this.show(this.title(q,tx('majority'))+`<div class="duo">${w.map((id,i)=>this.photo(id,{cls:'big',r:i?4:-4})).join('')}</div><div class="vs c">${Object.keys(a).filter(i=>a[i].v.some(x=>w.includes(x))).map(i=>this.chip(i,a[i].j)).join('')}</div>`);this.sfx('rev');this.com('gana',this.p(w[0])?.n);await this.wait(6500)}
+    this.show(`<div class="who pa"><div class="duo">${w.map((id,i)=>this.photo(id,{cls:'big',r:i?4:-4})).join('')}</div><div><p class="ab">${tx('majority')}</p><h1>${esc(q)}</h1><div class="vs">${Object.keys(a).filter(i=>a[i].v.some(x=>w.includes(x))).map(i=>this.chip(i,a[i].j)).join('')}</div></div></div>`);this.sfx('rev');this.com('gana',this.p(w[0])?.n);await this.wait(6500)}
   sum(t,k){return k.split('+').reduce((s,x)=>s+(t[x]?.length||0),0)}
   async f_dilema(){const p=this.subject(),o=this.L(this.q('dilema')).split(' / ');
     this.show(`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><p class="ab">${tx('guess',{n:esc(p.n)})}</p><div class="ops">${o.map(x=>`<div class="op">${esc(x)}</div>`).join('')}</div></div></div>`);
