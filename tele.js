@@ -38,10 +38,10 @@ function planear(cfg,n){
 
 class Tele{
   constructor(root,mkbus,code,o={}){
-    Object.assign(this,{root,code,demo:!!o.demo,P:[],ph:'lobby',scr:{k:0},ans:{},used:{},own:[],album:[],stat:{},cfg:{min:15,mode:'ice',foto:true,pint:true,text:true,voz:true,mic:true,act:true,mis:true},left:0});
+    Object.assign(this,{root,code,demo:!!o.demo,P:[],ph:'lobby',scr:{k:0},ans:{},used:{},own:[],album:[],stat:{},cfg:{min:15,mode:'ice',foto:true,pint:true,text:true,voz:true,mic:true,act:true,mis:true,tema:'mix'},left:0});
     try{this.used=JSON.parse(localStorage.getItem('dqvs-usadas'))||{}}catch(e){}
-    root.innerHTML=`<div class="tv"><div class="tvin"><div class="stage"></div><div class="feet"></div></div><div class="corner"></div><div class="say"><p aria-live="polite"></p>${VECINA()}</div></div>`;
-    this.st=root.querySelector('.stage');this.feet=root.querySelector('.feet');this.cor=root.querySelector('.corner');this.tv=root.querySelector('.tv');
+    root.innerHTML=`<div class="tv"><div class="cab"></div><div class="tvin"><div class="stage"></div><div class="feet"></div></div><div class="corner"></div><div class="say"><p aria-live="polite"></p>${VECINA()}</div></div>`;
+    this.st=root.querySelector('.stage');this.feet=root.querySelector('.feet');this.cor=root.querySelector('.corner');this.tv=root.querySelector('.tv');this.cab=root.querySelector('.cab');
     this.bus=mkbus(m=>this.msg(m),on=>{this.net=on;if(this.ph==='lobby')this.lobby()});
     this.sy=root.querySelector('.say');this.syp=root.querySelector('.say p');this.lobby();this.props();this.iv=setInterval(()=>this.tick(),250);
     this.sala=o.lang;}
@@ -78,7 +78,7 @@ class Tele{
       if(m.t==='pause'){this.paused=!this.paused;this.tv.classList.toggle('paused',this.paused);if(this.paused)VOZ.stop();this.push()}
       if(m.t==='skip'){this.skip=true}
       if(m.t==='end'){this.toEnd=true;this.skip=true}}}
-  pub(){const s=this.scr;return{t:'st',lang:LG,ph:this.ph,vip:this.P.find(x=>x.on)?.id,voz:VOZ.hai(),cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,g:this.asking?0:p.g||0,j:p.j,e:p.e,on:p.on})),
+  pub(){const s=this.scr;return{t:'st',lang:LG,sk:this.sk,cu:this.cur,ph:this.ph,vip:this.P.find(x=>x.on)?.id,voz:VOZ.hai(),cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,g:this.asking?0:p.g||0,j:p.j,e:p.e,on:p.on})),
     plan:this.ph==='lobby'&&this.on().length>2?(({pl,min,turns})=>({b:pl.length,min,turns}))(this.plan()):null,
     scr:{...s,imgs:undefined,needs:s.imgs?Object.keys(s.imgs):0},left:this.asking?this.left:0,done:Object.keys(this.ans),ask:!!this.asking}}
   plan(){const k=JSON.stringify([this.cfg,this.on().length]);if(this._pk!==k){this._pk=k;this._pl=planear(this.cfg,this.on().length)}return this._pl}
@@ -118,14 +118,17 @@ class Tele{
   async resume(o){this.cfg=o.cfg;this.stat=o.stat;this.sab=o.sab||{};this.own=o.own||[];this.album=o.album||[];this.P=o.P.map(p=>({...p,on:false,seen:0,d:0}));this.ph='play';this.scr={k:Date.now()%1e6*100,kind:'look'};this.vz();this.bg();this.corner();this.foot();this.push();
     this.show(`<div class="intro"><h1>${tx('lost')}</h1></div>`);for(let i=0;i<60&&this.on().length<this.P.length;i++)await new Promise(r=>setTimeout(r,250));if(!this.dead)this.play(o)}
   subject(){const o=mix(this.on()).sort((a,b)=>a.sub-b.sub);const p=o[0];p.sub++;return p}
-  bg(k){this.cur=TOM[k]?k:'';const p=papel(k);for(const[a,b]of[['--bg',p.cor],['--so',p.sombra],['--pap',p.url],['--pr',p.r]])this.tv.style.setProperty(a,b)}
-  show(h,cls=''){this.st.className='stage '+cls;this.st.innerHTML=h}
-  photo(id,o={}){const p=this.p(id);if(!p)return'';return`<figure class="ft ${o.cls||''}" style="--r:${o.r??p.r}deg;--c:${p.c}"><div class="im">${p.face?`<img src="${p.face}" alt="">`:`<b class="ini">${esc(p.n[0]||'?')}</b>`}</div>${o.nn?'':`<figcaption>${esc(p.n)}</figcaption>`}${o.x||''}</figure>`}
+  bg(k=''){this.cur=TOM[k]?k:'';this.sk=mundo(this.cur,this.cfg.tema);pintaFondo(this.tv,this.cur,this.sk);this.cab.textContent=FASES[k]?FASES[k].n[LG]:k==='mision'?tx('misT'):'De quen vés sendo'}
+  // cando sae todo o grupo xunto, os retratos fan de mesa, de atril ou de portada, e a tira de abaixo sobra
+  show(h,cls=''){this.st.className='stage '+cls;this.st.innerHTML=h;const qe=this.st.querySelector(':scope>.q');if(qe&&qe.textContent===this.cab.textContent)qe.classList.add('rp');const w=this.st.querySelector(':scope>.wallp:not(.gal)'),n=w?w.querySelectorAll('.ft[data-p]').length:0,T=!!w&&n>1&&n<=8&&n===w.children.length&&n>=Math.min(this.on().length,3)&&!w.querySelector('.di');this.tv.classList.toggle('todos',T);if(T)w.style.cssText=`--n:${n};--fw:${Math.min(11.6,57/n-.5).toFixed(1)}em`;this.foot()}
+  photo(id,o={}){const p=this.p(id);if(!p)return'';return`<figure class="ft ${o.cls||''}" data-p="${p.id}" style="--r:${o.r??p.r}deg;--c:${p.c}"><div class="im">${p.face?`<img src="${p.face}" alt="">`:`<b class="ini">${esc(p.n[0]||'?')}</b>`}</div>${o.nn?'':`<figcaption>${esc(p.n)}</figcaption>`}${o.nn?'':`<i class="mk">${p.s}</i>`}${o.x||''}</figure>`}
   chip(id,j){const p=this.p(id);return p?`<span class="chip${j?' jk':''}" style="--c:${p.c}">${j?XURO:''}${esc(p.n)}</span>`:''}
   pic(src,o={}){return`<figure class="ft pic ${o.cls||''}" style="--r:${o.r??rot()}deg;--c:#fff"><div class="im" ${o.ar?`style="aspect-ratio:${o.ar}"`:''}>${src?`<img src="${src}" alt="">`:''}</div>${o.l?`<b class="let">${o.l}</b>`:''}${o.cap?`<figcaption>${o.cap}</figcaption>`:''}${o.x||''}</figure>`}
   who(p,q){return`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><p class="ab">${tx('about',{n:esc(p.n)})}</p><h1>${esc(q)}</h1></div></div>`}
+  gn(p){return p.g&&!this.asking?`<em class="gn">${p.gj?XURO:''}+${p.g}</em>`:''}
   foot(){if(this.ph==='lobby'||this.ph==='end'){this.feet.innerHTML='';return}
-    this.feet.classList.toggle('mm',this.P.length>8);this.feet.innerHTML=this.P.map(p=>`<div class="fp ${this.ans[p.id]?'ok':''} ${p.on?'':'off'}" style="--c:${p.c}">${p.face?`<img src="${p.face}" alt="">`:`<b>${esc(p.n[0])}</b>`}${p.g&&!this.asking?`<em class="gn">${p.gj?XURO:''}+${p.g}</em>`:''}<span>${esc(p.n)}</span></div>`).join('')}
+    this.feet.classList.toggle('mm',this.P.length>8);this.feet.classList.toggle('es',!!this.asking);this.feet.innerHTML=this.P.map(p=>`<div class="fp ${this.ans[p.id]?'ok':''} ${p.on?'':'off'}" style="--c:${p.c}">${p.face?`<img src="${p.face}" alt="">`:`<b>${esc(p.n[0])}</b>`}${this.gn(p)}<span>${esc(p.n)}</span></div>`).join('');
+    if(this.tv.classList.contains('todos'))this.st.querySelectorAll('.wallp>.ft').forEach(f=>{const p=this.p(f.dataset.p);if(!p)return;f.classList.toggle('ok',!!this.ans[p.id]);const g=f.querySelector('.gn'),h=this.gn(p);if(!h)g?.remove();else if(!g){f.insertAdjacentHTML('beforeend',h);const m=f.querySelector('.mk');if(m)m.textContent=p.s}})}
   corner(clk){const j=this.ph==='lobby'||this.demo?'':`<span class="cc ${this.P.length>8?'mm':''}"><i>${esc(location.host)}</i> <b>${this.code}</b></span>`;
     this.cor.innerHTML=j+(clk?`<span class="clk">${Math.ceil(this.left/1000)}</span>`:'')+`<button class="mu" aria-label="son">${this.mute?'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.500"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>'}</button>`;
     this.cor.querySelector('.mu').onclick=()=>{this.mute=!this.mute;this.vz();if(this.mute)VOZ.stop();this.corner(this.asking)}}
@@ -150,7 +153,7 @@ class Tele{
     if(this.tro){this.tro.forEach(([p,c])=>Object.assign(p,c));this.tro=null}if(!this.dead)await this.misFin();if(!this.dead)await this.fin()}
   async intro(k,last){this.cero();this.bg(k);const f=FASES[k];this.scr={k:this.scr.k+1,kind:'look',f:k};this.foot();this.corner();this.push();this.sfx('intro');
     this.show(`<div class="intro fa">${obx(k)}<div><h1>${f.n[LG]}</h1><p>${f.h[LG]}</p>${last?`<p class="lst">${tx('last')}</p>`:''}</div></div>`);VOZ.say('fase_'+k,(f.n[LG]+'. '+f.h[LG]).replace('?.','?'));await this.wait(4500);if(last){this.com('final','',0);await this.wait(3000)}}
-  async rank(){this.cero();this.bg();const o=[...this.P].sort((a,b)=>b.s-a.s),mx=Math.max(1,o[0].s),nm=this.P.filter(p=>p.mi?.v).length;this.sfx('intro');
+  async rank(){this.cero();this.bg('rank');const o=[...this.P].sort((a,b)=>b.s-a.s),mx=Math.max(1,o[0].s),nm=this.P.filter(p=>p.mi?.v).length;this.sfx('intro');
     this.show(`<h2>${tx('rank')}</h2><div class="rk">${o.map(p=>`<div class="rr" style="--c:${p.c}">${this.photo(p.id,{nn:1,r:0})}<b>${esc(p.n)}</b><i style="width:${8+p.s/mx*62}%"></i><em>${p.s}</em></div>`).join('')}</div>${this.P.some(p=>p.mi)?`<p class="qs">${tx('misS',{n:nm,m:this.P.filter(p=>p.mi).length})}</p>`:''}`);this.P.forEach(p=>p.d=0);this.com(nm>(this.mv||0)?'raro':'rango',o[0].n);this.mv=nm;await this.wait(6500)}
   // con moita xente, no resultado saen só as persoas votadas
   rv(on,t,k){return on.length<7?on:on.filter(p=>t[p.id]||p.id===k)}
@@ -280,7 +283,7 @@ class Tele{
     const G=[];for(const c of C)if(c.by.length){const w=await join3(c.s);G.push({by:[...new Set(c.by)],img:w,ar:'1/2',cap:name});}
     for(const g of G){if(this.toEnd)break;this.show(`<div class="unr">${this.pic(g.img,{ar:'1/2',r:0,cls:'roll'})}</div>`);this.sfx('roll');await this.wait(5200)}
     if(this.toEnd)return;await this.gallery(name,G,false,true,true)}
-  async fin(){this.toEnd=false;this.skip=false;this.dbl=false;this.bg();const o=[...this.P].sort((a,b)=>b.s-a.s),top=k=>{const s=this.stat[k]||{},b=Object.keys(s).sort((x,y)=>s[y]-s[x])[0];return b&&s[b]?b:null};
+  async fin(){this.toEnd=false;this.skip=false;this.dbl=false;this.bg('album');const o=[...this.P].sort((a,b)=>b.s-a.s),top=k=>{const s=this.stat[k]||{},b=Object.keys(s).sort((x,y)=>s[y]-s[x])[0];return b&&s[b]?b:null};
     this.scr={k:this.scr.k+1,kind:'look'};this.push();this.sfx('intro');
     this.show(`<div class="intro"><h1>${tx('end')}</h1></div>`);this.com('fin','',300);try{sessionStorage.removeItem('dqvs-partida')}catch(e){}await this.wait(4500);if(this.dead)return;
     const aw=['know','lie','art','star','open'].map(k=>[k,top(k)]).filter(x=>x[1]&&this.p(x[1]));
@@ -288,16 +291,16 @@ class Tele{
     const sb=o.filter(p=>this.sab?.[p.id]?.length).map(p=>[p,[...this.sab[p.id]].sort((a,b)=>b.w-a.w)[0]]);
     if(sb.length>1){this.cero();this.show(`<h2>${tx('learn')}</h2><div class="sab n${sb.length>8?3:2} ${sb.length>6?'p':''}">${sb.map(([p,x],i)=>`<div class="sb1" style="--d:${.4+i*.5}s">${this.photo(p.id,{nn:1,r:i%2?2:-2})}<p><b>${esc(p.n)}</b><small>${esc(x.q)}</small><strong>${esc(x.a)}</strong></p></div>`).join('')}</div>`);
       sb.forEach(([p,x])=>this.album.push({tx:x.a,cap:x.q+' · '+p.n}));this.com('apren','',200);await this.wait(5500+sb.length*1500);if(this.dead)return}
-    for(const[k,id]of aw){VOZ.say('premio_'+k,tx('aw_'+k)+(VOZ.pack().length?'':': '+this.p(id).n));this.show(`<div class="duo one">${this.photo(id,{cls:'big win'})}</div><h1 class="q">${tx('aw_'+k)}</h1>`);this.sfx('rev');await this.wait(3800);if(this.dead)return}
+    this.bg('rank');for(const[k,id]of aw){VOZ.say('premio_'+k,tx('aw_'+k)+(VOZ.pack().length?'':': '+this.p(id).n));this.show(`<div class="duo one">${this.photo(id,{cls:'big win'})}</div><h1 class="q">${tx('aw_'+k)}</h1>`);this.sfx('rev');await this.wait(3800);if(this.dead)return}
     this.show(`<div class="pod">${[1,0,2].map(i=>o[i]?`<div class="pp p${i}">${this.photo(o[i].id,{cls:i?'':'win'})}<div style="--c:${o[i].c}"><b>${i+1}</b><em>${o[i].s}</em></div></div>`:'').join('')}</div>`);this.sfx('fan');await this.wait(8000);if(this.dead)return;
-    this.ph='end';this.com('adeus');this.foot();this.push();this.corner();
+    this.ph='end';this.bg('album');this.com('adeus');this.foot();this.push();this.corner();
     this.show(`<div class="alb"><h2>${tx('album')}</h2>${this.demo||!this.album.some(a=>a.img)?'':`<button class="btn sv">${tx('save')}</button>`}<div class="roller"><div class="rin">${this.album.map(a=>a.img?this.pic(a.img,{ar:a.ar,cap:esc(a.cap)}):`<div class="li"><b>${esc(a.tx)}</b><small>${esc(a.cap)}</small></div>`).join('')||''}</div></div>
       <div class="rk mini">${o.map((p,i)=>`<div class="rr" style="--c:${p.c}"><b>${i+1}. ${esc(p.n)}</b><em>${p.s}</em></div>`).join('')}</div></div>`);
     const s=this.st.querySelector('.sv');if(s)s.onclick=()=>this.saveAlbum();
     const r=this.st.querySelector('.roller');let d=1;const ai=setInterval(()=>{if(!r.isConnected){clearInterval(ai);return}r.scrollLeft+=d;if(r.scrollLeft<=0)d=1;if(r.scrollLeft+r.clientWidth>=r.scrollWidth-2)d=-1},30)}
   async saveAlbum(){const A=this.album.filter(a=>a.img),n=Math.ceil(Math.sqrt(A.length*1.3)),W=420,H=500,c=document.createElement('canvas'),R=Math.ceil(A.length/n);c.width=n*W;c.height=R*H+130;const x=c.getContext('2d');
-    x.fillStyle='#2B1140';x.fillRect(0,0,c.width,c.height);x.fillStyle='#F7C331';x.font='64px Shrikhand,serif';x.fillText('De quen vés sendo',30,90);
-    for(let i=0;i<A.length;i++){const im=await loadImg(A[i].img),X=i%n*W+20,Y=(i/n|0)*H+130;x.fillStyle='#fff';x.fillRect(X,Y,W-40,H-30);const s=Math.min(360/im.width,400/im.height);x.drawImage(im,X+(380-im.width*s)/2,Y+10,im.width*s,im.height*s);x.fillStyle='#2B1140';x.font='18px "Familjen Grotesk",sans-serif';x.fillText(A[i].cap.slice(0,44),X+12,Y+445,356)}
+    x.fillStyle='#E3006D';x.fillRect(0,0,c.width,c.height);x.fillStyle='#fff';x.font='60px "DQ Cabeceira",sans-serif';x.fillText('De quen vés sendo',30,90);
+    for(let i=0;i<A.length;i++){const im=await loadImg(A[i].img),X=i%n*W+20,Y=(i/n|0)*H+130;x.fillStyle='#fff';x.fillRect(X,Y,W-40,H-30);const s=Math.min(360/im.width,400/im.height);x.drawImage(im,X+(380-im.width*s)/2,Y+10,im.width*s,im.height*s);x.fillStyle='#2B1140';x.font='18px "DQ Texto",sans-serif';x.fillText(A[i].cap.slice(0,44),X+12,Y+445,356)}
     c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='de-quen-ves-sendo.jpg';a.click()},'image/jpeg',.88)}
   // ---- son
   sfx(k){if(this.mute)return;try{const A=this.ac=this.ac||new(window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended'){A.resume();}

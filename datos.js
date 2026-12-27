@@ -814,6 +814,7 @@ telB:['Cal rematou mellor?','¿Cuál ha acabado mejor?','Quin ha acabat millor?'
 certa:['Certa','Cierta','Certa','Egia'],falsa:['Falsa','Falsa','Falsa','Gezurra'],cal:['Cal é a mentira?','¿Cuál es la mentira?','Quina és la mentida?','Zein da gezurra?'],
 grava:['Toca e fai o son','Toca y haz el sonido','Toca i fes el so','Ukitu eta egin soinua'],gravando:['Gravando…','Grabando…','Gravant…','Grabatzen…'],oir:['Escoitar','Escuchar','Escoltar','Entzun'],
 nomic:['Sen permiso de micrófono','Sin permiso de micrófono','Sense permís de micròfon','Mikrofonorako baimenik gabe'],mellorS:['Cal soou mellor?','¿Cuál ha sonado mejor?','Quin ha sonat millor?','Zeinek egin du hobeto?'],
+tMix:['Mestura','Mezcla','Barreja','Nahasia'],tA:['Revista','Revista','Revista','Aldizkaria'],tB:['Mesa','Mesa','Taula','Mahaia'],tC:['Concurso','Concurso','Concurs','Lehiaketa'],
 iMis:['Misións','Misiones','Missions','Misioak'],
 punW:['Que pista poñerías xusto nese punto?','¿Qué pista pondrías justo en ese punto?','Quina pista posaries just en aquest punt?','Zer pista jarriko zenuke puntu horretan bertan?'],
 punN:['Escribe algo que estea xusto aí. Se é dalguén da mesa, mellor','Escribe algo que esté justo ahí. Si es de alguien de la mesa, mejor','Escriu alguna cosa que estigui just aquí. Si és d\'algú de la taula, millor','Idatzi puntu horretan dagoen zerbait. Mahaiko norbaitena bada, hobe'],

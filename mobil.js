@@ -14,7 +14,7 @@ class Mobil{
     this.sair=o.sair;this.join()}
   $(s){return this.bd.querySelector(s)}
   hi(){return this.bus.send({t:'hi',id:this.id,n:this.n,face:this.face})}
-  fondo(k){const p=papel(k);this.mo.style.setProperty('--bg',p.cor);this.mo.style.setProperty('--so',p.sombra);this.mo.style.setProperty('--pap',p.url);this.mo.style.setProperty('--pr',p.r)}
+  fondo(){const s=this.in&&this.s;pintaFondo(this.mo,s?s.cu:'',s?s.sk||'b':'b')}
   me(){return this.s?.pl.find(p=>p.id===this.id)}
   col(){this.mo.style.setProperty('--c',this.me()?.c||'#F7C331')}
   // ---- entrada
@@ -92,7 +92,7 @@ class Mobil{
   render(force){const S=this.s,c=S.scr;this.col();
     if(S.ph==='lobby'||S.ph==='end'){const vip=S.vip===this.id,k='L'+S.ph+vip+LG+JSON.stringify([S.cfg,S.voz,S.plan,S.pl.filter(p=>p.on).length]);if(k===this.key)return;
       if(document.activeElement?.id==='oq'){return}this.key=k;this.scr=null;this.volta=null;this.fondo();this.head();return vip?this.vip():this.lob()}
-    const key='P'+c.k;if(key===this.key&&!force){const p=this.me(),e=this.hd.querySelector('em');if(e)e.textContent=p.s;this.gan();return}
+    const key='P'+c.k+S.sk;if(key===this.key&&!force){const p=this.me(),e=this.hd.querySelector('em');if(e)e.textContent=p.s;this.gan();return}
     this.stop();this.key=key;this.scr=c;this.wimg=0;const m=this.mo.querySelector('.menu');if(m)m.remove();if(S.ask&&!(c.only&&!c.only.includes(this.id)))this.mo.querySelector('.msh')?.remove();this.head();this.misAbr();
     this.snt=S.done.includes(this.id)&&this.un!==c.k;
     const f=FASES[c.f],ob=f?c.f:c.o;this.fondo(ob);this.volta=null;
@@ -106,6 +106,7 @@ class Mobil{
     this.bd.className='bd vp';this.bd.innerHTML=`<h3>${tx('time')}</h3><div class="seg">${[10,15,30,45,60].map(m=>b('min',m,m+' min')).join('')}</div>
       <div class="seg two">${b('mode','ice',tx('ice'))}${b('mode','pals',tx('pals'))}</div>
       <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['mic','iMic'],['act','iAct'],['mis','iMis'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
+      <div class="seg tm">${[['mix','tMix'],['a','tA'],['b','tB'],['c','tC']].map(([v,t])=>b('tema',v,tx(t))).join('')}</div>
       <p class="pln">${n<3?tx('need3'):S.plan?tx('plan',{b:S.plan.b,m:S.plan.min})+(S.plan.turns?'. '+tx('turns',{k:S.plan.turns===1?tx('once'):tx('times',{n:S.plan.turns})}):''):''}</p>
       <button class="btn go" ${n<3?'disabled':''}>${tx(S.ph==='end'?'again':'start')}</button>${this.ownH()}`;
     this.bd.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>set({[e.dataset.k]:e.dataset.k==='min'?+e.dataset.v:e.dataset.v}));

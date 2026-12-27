@@ -61,3 +61,6 @@ As frases están en `voces/guion-gl.txt` (e `es`, `ca`, `eu`), unha por liña: `
 
 ## Misións
 `misions.js` leva tres fases (En que punto?, Partir a mesa, Unha soa palabra) e a misión secreta: cada móbil recibe unha ao empezar (`misDar`), márcase no sobre da cabeceira e resólvese ao final (`misFin`). As frases están nos bancos `punto`, `partir`, `palabra` e `mision` de `datos.js`.
+
+## Estética
+Hai tres mundos: **Revista**, **Mesa** e **Concurso**. Cada fase vai nun deles (`MUNDO`, en `arte.js`) coa súa cor (`TOM`); quen crea a partida pode deixar a mestura ou fixar un só. O aspecto está en `temas.css`; `estilo.css` leva só a colocación das pezas. As tipografías van en `fontes/` (Archivo, Bricolage Grotesque e Bungee, todas con licenza OFL).

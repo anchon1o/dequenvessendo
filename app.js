@@ -12,8 +12,8 @@ const clear=()=>{cur.forEach(x=>x.kill&&x.kill());cur=[]};
 const hosted=/claude/.test(location.hostname)||location.protocol==='file:'||location.protocol==='blob:'||location.origin==='null';
 try{const l=+localStorage.getItem('dqvs-lingua');if(l>=0&&l<4)LG=l}catch(e){}
 function saved(){try{const o=JSON.parse(sessionStorage.getItem('dqvs-partida'));return o&&Date.now()-o.t<72e5?o:null}catch(e){return null}}
-function proponer(){clear();const p=papel('autor');app.innerHTML=`<main class="home pg"><button class="bk">${IC.back}<span>${tx('back')}</span></button><div class="pf"></div></main>`;pele(app.firstChild,'autor');app.querySelector('.bk').onclick=()=>history.back();propor(app.querySelector('.pf'));history.pushState({p:1},'');onpopstate=()=>{onpopstate=null;home()}}
-const pele=(e,k)=>{const p=papel(k);e.style.setProperty('--bg',p.cor);e.style.setProperty('--so',p.sombra);e.style.setProperty('--pap',p.url);e.style.setProperty('--pr',p.r)};
+function proponer(){clear();app.innerHTML=`<main class="home pg"><button class="bk">${IC.back}<span>${tx('back')}</span></button><div class="pf"></div></main>`;pele(app.firstChild,'');app.querySelector('.bk').onclick=()=>history.back();propor(app.querySelector('.pf'));history.pushState({p:1},'');onpopstate=()=>{onpopstate=null;home()}}
+const pele=(e,k)=>pintaFondo(e,k,'b');
 function home(err){clear();document.documentElement.lang=IDIOMAS[LG];
   app.innerHTML=`<main class="home"><div class="lang"><button class="f0" aria-label="${NOM[LG]}" aria-expanded="false">${fl(LG)}</button><div class="fm" hidden>${[0,1,2,3].filter(i=>i!==LG).map(i=>`<button data-l="${i}" aria-label="${NOM[i]}">${fl(i)}</button>`).join('')}</div></div>
     ${VECINA()}<h1 class="logo">De quen<br>vés sendo</h1><p class="sb">${tx('sub')}</p>

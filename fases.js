@@ -61,7 +61,7 @@ Object.assign(Tele.prototype,{
     // non se repite ningún ata que saian todos os posibles
     this.evs=this.evs||[];let L=C.filter(c=>!this.evs.includes(c));if(!L.length){this.evs=this.evs.slice(-1);L=C.filter(c=>!this.evs.includes(c))}const k=this.uev&&C.includes(this.uev)?this.uev:mix(L)[0];this.uev=null;this.evs.push(k);
     let A=x,B=y;if(k==='axuda'){A=o[n-2];B=u;A.j++;B.j++}if(k==='roubo'){A=o[0];B=u;A.s-=100;B.s+=100}if(k==='agasallo')A=o[0];
-    this.bg();this.cero();this.dbl=false;this.lq=null;this.scr={k:this.scr.k+1,kind:'look'};this.sfx('fan');const dous=['rivais','alianza','caras','axuda','roubo'].includes(k),
+    this.bg('suceso');this.cero();this.dbl=false;this.lq=null;this.scr={k:this.scr.k+1,kind:'look'};this.sfx('fan');const dous=['rivais','alianza','caras','axuda','roubo'].includes(k),
      tar=(h,x)=>`<div class="suc">${VECINA()}<div><p class="ab">${tx('ev')}</p><h1>${h}</h1>${x}</div></div>`,un=p=>`<div class="tu">${this.photo(p.id,{r:-3})}</div>`,h=tx('ev_'+k,{a:esc(A.n),b:esc(B.n)});
     this.show(tar(h,k==='dobre'?'<b class="x2">×2</b>':k==='bote'?'<b class="x2">+200</b>':dous?`<div class="tu">${this.photo(A.id,{r:-3})}${this.photo(B.id,{r:3})}</div>`:k==='agasallo'?un(A):''),'s');this.com('sorpresa','',150);
     if(k==='agasallo'){const ou=o.filter(p=>p!==A),a=await this.ask({f:'suceso',kind:'opts',q:tx('ev_quen'),opts:ou.map(p=>p.n),only:[A.id]},22,1500);if(this.toEnd)return{k,A,B};B=ou[a[A.id]?.v??ou.length-1];A.s-=100;B.s+=100;B.g=100;this.show(tar(tx('ev_da',{a:esc(A.n),b:esc(B.n)}),un(B)),'s');this.sfx('rev');await this.wait(3800)}
@@ -73,11 +73,11 @@ Object.assign(Tele.prototype,{
   troca(A,B){const pon=(p,c)=>Object.assign(p,c),v=p=>({face:p.face,fc:p.fc,gen:p.gen});if(this.tro){this.tro.forEach(([p,c])=>pon(p,c));this.tro=null}else{const a=v(A),c=v(B);this.tro=[[A,a],[B,c]];pon(A,c);pon(B,a)}
     const m={};[A,B].forEach(p=>{if(p.fc)m[p.id]=p.fc});this.bus.all({t:'faces',f:m});this.push()},
   async remate({k,A,B}){if(k==='caras')return;
-    if(k==='bote'){const g=p=>p.s-(p.b0||0),o=this.on(),m=Math.max(0,...o.map(g)),G=o.filter(p=>m>0&&g(p)===m);if(!G.length)return;this.cero();const v=Math.round(200/G.length/10)*10;G.forEach(p=>{p.s+=v;p.g=v});this.bg();this.show(`<div class="suc fin2"><div><h1>${G.map(p=>tx('ev_ga',{a:esc(p.n),n:v})).slice(0,3).join('<br>')}</h1><div class="tu">${G.slice(0,4).map(p=>this.photo(p.id,{cls:'win'})).join('')}</div></div></div>`,'s');this.sfx('rev');await this.wait(4200);this.cero();return}
+    if(k==='bote'){const g=p=>p.s-(p.b0||0),o=this.on(),m=Math.max(0,...o.map(g)),G=o.filter(p=>m>0&&g(p)===m);if(!G.length)return;this.cero();const v=Math.round(200/G.length/10)*10;G.forEach(p=>{p.s+=v;p.g=v});this.bg('suceso');this.show(`<div class="suc fin2"><div><h1>${G.map(p=>tx('ev_ga',{a:esc(p.n),n:v})).slice(0,3).join('<br>')}</h1><div class="tu">${G.slice(0,4).map(p=>this.photo(p.id,{cls:'win'})).join('')}</div></div></div>`,'s');this.sfx('rev');await this.wait(4200);this.cero();return}
     if(k!=='rivais'&&k!=='alianza')return;const ga=A.s-(A.b0||0),gb=B.s-(B.b0||0);this.cero();let t;
     if(k==='alianza'){const m=Math.max(ga,gb);A.s=A.b0+m;B.s=B.b0+m;t=tx('ev_j',{a:esc(A.n),b:esc(B.n),n:m})}
     else if(ga===gb)t=tx('ev_e');else{const[g,p]=ga>gb?[A,B]:[B,A];const v=Math.min(100,Math.max(0,p.s));g.s+=v;p.s-=v;g.g=v;t=tx('ev_g',{a:esc(g.n),b:esc(p.n)}).replace('100',v)}
-    this.bg();this.show(`<div class="suc fin2"><div><h1>${t}</h1><div class="tu">${[A,B].map((p,i)=>this.photo(p.id,{r:i?3:-3,cls:k==='rivais'&&ga!==gb&&(i?gb>ga:ga>gb)?'win':''})).join('')}</div></div></div>`,'s');this.sfx('rev');await this.wait(4200);this.cero()}
+    this.bg('suceso');this.show(`<div class="suc fin2"><div><h1>${t}</h1><div class="tu">${[A,B].map((p,i)=>this.photo(p.id,{r:i?3:-3,cls:k==='rivais'&&ga!==gb&&(i?gb>ga:ga>gb)?'win':''})).join('')}</div></div></div>`,'s');this.sfx('rev');await this.wait(4200);this.cero()}
 });
 const FR='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20h26M21 9l11 11-11 11" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const reMic=()=>window.MediaRecorder&&navigator.mediaDevices?.getUserMedia;
