@@ -50,7 +50,7 @@ Las preguntas de `datos.js` que empiezan por `+` solo salen del 15 de diciembre 
 - `mobil.js`: pantallas del móvil y cámara.
 - `pintar.js`: herramienta de pintar y pegatinas.
 - `efectos.js`: espejos deformantes y filtros de la cámara.
-- `arte.js`: ficha de estilo (`ESTILO`), objetos de cada fase, la vecina y los papeles pintados.
+- `arte.js`: ficha de estilo (`ESTILO`), objetos de cada fase, la vecina y los cores de cada fase.
 - `voz.js`: la presentadora y sus comentarios.
 - `rede.js`: conexión. Con `?local=1` funciona entre pestañas del mismo navegador, sin internet.
 - `proba.js`: jugadores de mentira.
@@ -64,3 +64,17 @@ As frases están en `voces/guion-gl.txt` (e `es`, `ca`, `eu`), unha por liña: `
 
 ## Estética
 Hai tres mundos: **Revista**, **Mesa** e **Concurso**. Cada fase vai nun deles (`MUNDO`, en `arte.js`) coa súa cor (`TOM`); quen crea a partida pode deixar a mestura ou fixar un só. O aspecto está en `temas.css`; `estilo.css` leva só a colocación das pezas. As tipografías van en `fontes/` (Archivo, Bricolage Grotesque e Bungee, todas con licenza OFL).
+
+## Lugares
+Cada partida pasa por un ou varios lugares (`LUG`, en `lugares.js`): catro de Nadal (o sorteo, Noiteboa, Fin de Ano e Reis) e cinco para todo o ano (a voda, o bar, o cámping, a aula e o ascensor). Cada un trae:
+
+- a súa escena e un complemento para os retratos (`escenas.js`);
+- as súas preguntas (`preguntas-lugares.js`, unha por liña; as novas, ao final do seu lugar);
+- un imprevisto que só pasa alí (`e_*`, en `sitios.js`).
+
+En Nadal (do 15 de decembro ao 7 de xaneiro) saen sós os de Nadal, primeiro os de data máis próxima. Quen crea a partida pode escoller outra cousa no móbil.
+
+Os mp3 destas preguntas chámanse `fase_lugar_número` (por exemplo, `quen_voda_0`).
+
+## Recordo
+Ao rematar, cada móbil recibe un título propio e pode gardar un cartel coa súa cara, o posto e tres imaxes da noite (`recordos` e `cartel`, en `sitios.js`).

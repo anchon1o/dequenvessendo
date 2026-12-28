@@ -25,6 +25,15 @@ fase_carrete.mp3	De mi carrete. Busca una foto en tu móvil. Después adivinamos
 parte_0.mp3	Dibuja la cabeza
 parte_1.mp3	Dibuja el cuerpo
 parte_2.mp3	Dibuja las piernas
+lugar_lote.mp3	El sorteo de Navidad. Hoy os toca. Y si no, salud
+lugar_noite.mp3	La cena de Nochebuena. Tres platos, dos postres y un cuñado
+lugar_finde.mp3	Nochevieja. Pelad las uvas, que luego vienen las prisas
+lugar_reis.mp3	La noche de Reyes. Dejad agua para los camellos y algo más fuerte para los Reyes
+lugar_voda.mp3	La boda. Van tres horas de entrantes y aún no ha salido el pescado
+lugar_bar.mp3	El bar de la esquina. Una y nos vamos, dijeron. Hace cuatro horas
+lugar_camping.mp3	El camping. Alguien quedó en traer el martillo. Nadie trajo el martillo
+lugar_aula.mp3	Vuelta al aula. Sentaos donde os sentabais siempre, que así os veo bien
+lugar_asc.mp3	El ascensor parado. El técnico dice que tarda diez minutos. Dijo lo mismo ayer
 premio_know.mp3	Quien mejor conoce al grupo
 premio_lie.mp3	Quien mejor cuela trolas
 premio_art.mp3	Artista de la mesa
@@ -174,6 +183,51 @@ quen_57.mp3	¿Quién manda audios de cuatro minutos?
 quen_58.mp3	¿Quién propone el plan y luego no va?
 quen_59.mp3	¿A quién llamarías a las cuatro de la mañana?
 quen_60.mp3	¿Quién recuerda lo que dijiste hace cinco años, con la fecha?
+quen_lote_0.mp3	¿Quién cobraría el Gordo e iría a trabajar al día siguiente como si nada?
+quen_lote_1.mp3	¿Quién perdería el décimo premiado?
+quen_lote_2.mp3	¿Quién se gastaría el premio en algo que no cabe en casa?
+quen_lote_3.mp3	¿Quién compra lotería solo por si les toca a los demás?
+quen_lote_4.mp3	¿Quién diría «lo importante es la salud» llorando?
+quen_noite_0.mp3	¿Quién repite de todo y dice que no tiene hambre?
+quen_noite_1.mp3	¿Quién saca el tema que no hay que sacar en la cena?
+quen_noite_2.mp3	¿Quién se va justo cuando hay que recoger?
+quen_noite_3.mp3	¿Quién regala algo que en realidad quería para sí?
+quen_noite_4.mp3	¿Quién empieza a cantar villancicos sin que nadie se lo pida?
+quen_finde_0.mp3	¿Quién se atraganta antes de la cuarta uva?
+quen_finde_1.mp3	¿Quién deja los propósitos el dos de enero?
+quen_finde_2.mp3	¿Quién manda el mismo mensaje a cien personas?
+quen_finde_3.mp3	¿Quién amanece el día uno con zapatos de otra persona?
+quen_finde_4.mp3	¿Quién llora con las campanadas?
+quen_reis_0.mp3	¿Quién sigue mirando si hay algo debajo de la cama la noche de Reyes?
+quen_reis_1.mp3	¿Quién merece carbón este año?
+quen_reis_2.mp3	¿Quién se tira al suelo por un caramelo en la cabalgata?
+quen_reis_3.mp3	¿Quién compra los regalos el día cinco a las ocho de la tarde?
+quen_reis_4.mp3	¿Quién sería mejor camello en la cabalgata?
+quen_voda_0.mp3	¿Quién acaba con la corbata en la cabeza?
+quen_voda_1.mp3	¿Quién llora antes de que entren los novios?
+quen_voda_2.mp3	¿Quién se guarda los canapés en el bolso?
+quen_voda_3.mp3	¿Quién daría un discurso de veinte minutos sin que se lo pidan?
+quen_voda_4.mp3	¿Quién iría de blanco sin ser su boda?
+quen_bar_0.mp3	¿Quién desaparece cuando llega la cuenta?
+quen_bar_1.mp3	¿Quién dice «la última» cinco veces?
+quen_bar_2.mp3	¿Quién acaba hablando con un desconocido en la barra?
+quen_bar_3.mp3	¿Quién pide un vaso de agua y se queda tres horas?
+quen_bar_4.mp3	¿Quién llama por su nombre al camarero de todos los bares?
+quen_camping_0.mp3	¿Quién no sabría montar la tienda ni con las instrucciones?
+quen_camping_1.mp3	¿Quién ronca tanto que despierta a la parcela de al lado?
+quen_camping_2.mp3	¿Quién se lleva el secador al monte?
+quen_camping_3.mp3	¿Quién contaría una historia de miedo y pasaría más miedo que nadie?
+quen_camping_4.mp3	¿Quién se hace amigo de todo el camping en dos horas?
+quen_aula_0.mp3	¿Quién se sentaba en la última fila?
+quen_aula_1.mp3	¿Quién recordaba los deberes cuando la profe ya se iba?
+quen_aula_2.mp3	¿Quién copiaba mejor en los exámenes?
+quen_aula_3.mp3	¿Quién dijo «me ha salido fatal» y sacó un diez?
+quen_aula_4.mp3	¿Quién sería el terror de los sustitutos?
+quen_asc_0.mp3	¿Quién pierde la calma a los dos minutos?
+quen_asc_1.mp3	¿Quién pulsa todos los botones a la vez?
+quen_asc_2.mp3	¿A quién nos comeríamos primero?
+quen_asc_3.mp3	¿Quién contaría chistes malos hasta que llegara el técnico?
+quen_asc_4.mp3	¿Quién lleva en el bolso algo que nos salvaría?
 parella_0.mp3	¿Qué dos personas atracarían un banco y escaparían?
 parella_1.mp3	¿Qué dos personas montarían un bar juntas?
 parella_2.mp3	¿Quiénes acabarían discutiendo en un viaje largo en coche?
@@ -198,6 +252,15 @@ parella_20.mp3	¿Quiénes abrirían una academia de algo que no saben hacer?
 parella_21.mp3	¿Qué dos personas resolverían un crimen antes que la policía?
 parella_22.mp3	¿Qué dos personas harían la mejor sobremesa de seis horas?
 parella_23.mp3	¿Qué dos personas empiezan hablando del tiempo y acaban arreglando el mundo?
+parella_lote_0.mp3	¿Qué dos personas montarían un negocio desastroso con el premio?
+parella_noite_0.mp3	¿Qué dos personas acabarían hablando de política en el segundo plato?
+parella_finde_0.mp3	¿Qué dos personas se perderían las uvas por estar hablando?
+parella_reis_0.mp3	¿Qué dos personas irían disfrazadas de camello, una delante y otra detrás?
+parella_voda_0.mp3	¿Qué dos personas se casarían en Las Vegas por una apuesta?
+parella_bar_0.mp3	¿Qué dos personas arreglarían el mundo en una servilleta?
+parella_camping_0.mp3	¿Qué dos personas no pueden compartir tienda?
+parella_aula_0.mp3	¿Qué dos personas no podrían sentarse juntas en clase?
+parella_asc_0.mp3	¿Con qué dos personas no querrías quedarte aquí dentro, juntas?
 dilema_0.mp3	Playa, o Monte
 dilema_1.mp3	Madrugar, o Trasnochar
 dilema_2.mp3	Tortilla con cebolla, o Tortilla sin cebolla
@@ -239,6 +302,24 @@ dilema_37.mp3	Ser la persona más lista de la sala, o Ser la más graciosa
 dilema_38.mp3	Cenar con un desconocido, o Cenar a solas
 dilema_39.mp3	Confesar una mentira vieja, o Llevársela a la tumba
 dilema_40.mp3	Que le revisen el móvil, o Que le revisen la cuenta del banco
+dilema_lote_0.mp3	Decirlo en casa, o Callar hasta el verano
+dilema_lote_1.mp3	Un millón de golpe, o Mil al mes para siempre
+dilema_noite_0.mp3	Cordero, o Marisco
+dilema_noite_1.mp3	Cocinar para veinte, o Fregar para veinte
+dilema_finde_0.mp3	Fiesta hasta las ocho, o Cama a las doce y media
+dilema_finde_1.mp3	Uvas con pepitas, o Uvas de lata
+dilema_reis_0.mp3	Roscón con nata, o Roscón sin nada
+dilema_reis_1.mp3	Regalo útil, o Regalo absurdo
+dilema_voda_0.mp3	Barra libre, o Cena de siete platos
+dilema_voda_1.mp3	Boda de trescientas personas, o Boda de dos y un perro
+dilema_bar_0.mp3	Caña, o Vino
+dilema_bar_1.mp3	Barra, o Terraza
+dilema_camping_0.mp3	Tienda, o Caravana
+dilema_camping_1.mp3	Mosquitos, o Lluvia
+dilema_aula_0.mp3	Letras, o Ciencias
+dilema_aula_1.mp3	Examen oral, o Examen escrito
+dilema_asc_0.mp3	Hablar del tiempo, o Silencio total
+dilema_asc_1.mp3	Ocho pisos a pie, o Ascensor con un desconocido que canta
 escala_0.mp3	¿Cuánta puntualidad tiene?
 escala_1.mp3	¿Cuánto le gusta cocinar?
 escala_2.mp3	¿Cuánto miedo le dan las arañas?
@@ -270,6 +351,24 @@ escala_27.mp3	¿Qué tal improvisa una excusa?
 escala_28.mp3	¿Cuánto le gusta que le canten el cumpleaños?
 escala_29.mp3	¿Cuánto tarda en contestar los mensajes incómodos?
 escala_30.mp3	¿Cuánto le molesta que le toquen la comida?
+escala_lote_0.mp3	¿Cuánta suerte tiene?
+escala_lote_1.mp3	¿Cuánto compartiría el premio?
+escala_noite_0.mp3	¿Cuánto aguanta una sobremesa familiar?
+escala_noite_1.mp3	¿Cuánto se le nota cuando no le gusta un regalo?
+escala_finde_0.mp3	¿Cuánto cumple los propósitos de año nuevo?
+escala_finde_1.mp3	¿Cuánto aguanta de fiesta?
+escala_reis_0.mp3	¿Cuánto carbón lleva acumulado?
+escala_reis_1.mp3	¿Qué tal acierta con los regalos?
+escala_voda_0.mp3	¿Cuánto baila en una boda?
+escala_voda_1.mp3	¿Cuánto sabe comportarse en una mesa elegante?
+escala_bar_0.mp3	¿Cuánto invita?
+escala_bar_1.mp3	¿Cuánto habla cuando lleva dos?
+escala_camping_0.mp3	¿Cuánto aguantaría sin ducha?
+escala_camping_1.mp3	¿Cuánto se orienta en el monte?
+escala_aula_0.mp3	¿Qué nota le pondría su tutora en comportamiento?
+escala_aula_1.mp3	¿Cuánto estudiaba?
+escala_asc_0.mp3	¿Cuánto le agobian los sitios cerrados?
+escala_asc_1.mp3	¿Cuánto sirve en una emergencia?
 cantos_0.mp3	He llorado viendo una película de dibujos
 cantos_1.mp3	He copiado en un examen
 cantos_2.mp3	He hablado en voz alta sin nadie en casa esta semana
@@ -307,6 +406,24 @@ cantos_33.mp3	Tengo más de tres alarmas para levantarme
 cantos_34.mp3	He conocido a alguien de esta sala hace menos de un año
 cantos_35.mp3	He hecho como que no veía una llamada de esta gente
 cantos_36.mp3	He sabido un secreto de alguien de aquí y no he dicho nada
+cantos_lote_0.mp3	Ya me he gastado mentalmente un premio que no me tocó
+cantos_lote_1.mp3	Tengo una manía para que me dé suerte
+cantos_noite_0.mp3	He regalado algo que me habían regalado a mí
+cantos_noite_1.mp3	Me inventé una excusa para irme antes de una cena familiar
+cantos_finde_0.mp3	Me apunté a un gimnasio y fui menos de cinco veces
+cantos_finde_1.mp3	He empezado un año durmiendo
+cantos_reis_0.mp3	Abrí un regalo a escondidas y lo volví a cerrar
+cantos_reis_1.mp3	He devuelto un regalo y nunca lo he dicho
+cantos_voda_0.mp3	Fui a una boda sin saber el nombre de uno de los novios
+cantos_voda_1.mp3	Critiqué un vestido y después saludé con dos besos a quien lo llevaba
+cantos_bar_0.mp3	Me fui de un bar sin pagar, aunque fuera sin querer
+cantos_bar_1.mp3	Entré en un bar solo para usar el baño
+cantos_camping_0.mp3	He hecho mis necesidades detrás de un árbol
+cantos_camping_1.mp3	Me perdí y no lo reconocí
+cantos_aula_0.mp3	He falsificado una firma
+cantos_aula_1.mp3	Me han echado de clase alguna vez
+cantos_asc_0.mp3	He fingido hablar por teléfono para no saludar a alguien
+cantos_asc_1.mp3	He cerrado la puerta del ascensor viendo que venía alguien
 autor_0.mp3	Algo que nunca le dirías a tu madre
 autor_1.mp3	El mejor consejo que te han dado
 autor_2.mp3	¿Qué harías si fueras invisible una hora?
@@ -333,6 +450,15 @@ autor_22.mp3	El mejor sitio del mundo para echar la siesta
 autor_23.mp3	Si tuvieras un bar, ¿cómo se llamaría?
 autor_24.mp3	Lo que te diría tu yo de diez años si te viese hoy
 autor_25.mp3	Lo que mejor te cae de esta gente
+autor_lote_0.mp3	¿En qué gastarías el premio que no le contarías a nadie?
+autor_noite_0.mp3	Lo que más te molesta de las cenas de Navidad
+autor_finde_0.mp3	Un propósito para el año que viene que de verdad vayas a cumplir
+autor_reis_0.mp3	Lo que les pedirías a los Reyes si de verdad existieran
+autor_voda_0.mp3	El regalo de boda que harías si nadie supiera que es tuyo
+autor_bar_0.mp3	Lo que le contarías a un camarero y no a un amigo
+autor_camping_0.mp3	Lo más raro que te ha pasado durmiendo fuera de casa
+autor_aula_0.mp3	La excusa más loca que pusiste por no llevar los deberes
+autor_asc_0.mp3	Lo que confesarías si esto se fuera a caer
 trola_0.mp3	Una comida que no soporta
 trola_1.mp3	Lo que quería ser de peque
 trola_2.mp3	La canción que escucha a escondidas
@@ -365,6 +491,15 @@ trola_28.mp3	El nombre de su primer peluche o mascota
 trola_29.mp3	Una palabra que no sabe escribir a la primera
 trola_30.mp3	A quién le pediría un autógrafo
 trola_31.mp3	La última mentira piadosa que ha dicho
+trola_lote_0.mp3	Lo primero que haría si le tocara el Gordo
+trola_noite_0.mp3	El papel que le tocó en el belén de la escuela
+trola_finde_0.mp3	Un propósito que no ha cumplido nunca
+trola_reis_0.mp3	Lo que pidió a los Reyes y nunca le trajeron
+trola_voda_0.mp3	La canción con la que entraría a su boda
+trola_bar_0.mp3	Lo que pide cuando nadie le ve
+trola_camping_0.mp3	El bicho que más miedo le da
+trola_aula_0.mp3	El mote que tenía en la escuela
+trola_asc_0.mp3	Lo que hace en el ascensor cuando no hay nadie más
 titular_0.mp3	El titular del periódico de mañana sobre esta persona
 titular_1.mp3	El título de su autobiografía
 titular_2.mp3	Lo que dice su buzón de voz
@@ -388,6 +523,15 @@ titular_19.mp3	Lo que pone en la placa de la plaza que lleva su nombre
 titular_20.mp3	El refrán que inventó sin querer
 titular_21.mp3	El curso que daría en la universidad
 titular_22.mp3	Lo que diría su perro (o su planta) si hablase
+titular_lote_0.mp3	Lo que declara en la televisión con el cava en la mano
+titular_noite_0.mp3	Lo que dice al brindar, con dos copas de más
+titular_finde_0.mp3	El resumen de su año en una frase
+titular_reis_0.mp3	La carta que les escribió a los Reyes, resumida
+titular_voda_0.mp3	Lo que dice en el micrófono antes de que se lo quiten
+titular_bar_0.mp3	Lo que hay escrito sobre esta persona en la puerta del baño
+titular_camping_0.mp3	La reseña que deja del camping
+titular_aula_0.mp3	Lo que ponía el boletín de notas en las observaciones
+titular_asc_0.mp3	El mensaje que deja en el botón de emergencia
 cara_0.mp3	Tu cara en la foto del DNI
 cara_1.mp3	Acabas de pisar algo mojado con calcetines
 cara_2.mp3	Pruebas la sopa y quema, pero hay visita
@@ -415,6 +559,24 @@ cara_23.mp3	Te cantan el cumpleaños y no sabes dónde mirar
 cara_24.mp3	Heroína o héroe de la última escena
 cara_25.mp3	Te pillan con la mano en la caja de galletas
 cara_26.mp3	Alguien que acaba de perder el juicio en el tribunal
+cara_lote_0.mp3	Ha salido tu número, menos la última cifra
+cara_lote_1.mp3	Acaba de llamarte un primo que no tenías
+cara_noite_0.mp3	Te preguntan otra vez para cuándo los hijos
+cara_noite_1.mp3	Un jersey con renos, y te toca ponértelo
+cara_finde_0.mp3	Vas por la uva nueve y aún tienes la tres en la boca
+cara_finde_1.mp3	Día uno, ocho de la mañana, luz natural
+cara_reis_0.mp3	Has mordido la figura del roscón con una muela
+cara_reis_1.mp3	Un caramelo de la cabalgata en la frente
+cara_voda_0.mp3	El fotógrafo dice «naturales»
+cara_voda_1.mp3	Te han sentado con tu expareja
+cara_bar_0.mp3	El pincho llevaba algo que no reconoces
+cara_bar_1.mp3	Invitas tú, y acaban de entrar diez más
+cara_camping_0.mp3	Hay algo dentro del saco, y se mueve
+cara_camping_1.mp3	Sale la ducha fría y ya tienes el champú puesto
+cara_aula_0.mp3	Te sacan a la pizarra y no sabes nada
+cara_aula_1.mp3	Estás copiando y pasa la profe
+cara_asc_0.mp3	Alguien ha hecho algo, y huele
+cara_asc_1.mp3	Esto acaba de bajar medio metro de golpe
 pinta_0.mp3	Conviértelo en villano o villana de ópera
 pinta_1.mp3	Cincuenta años después
 pinta_2.mp3	Así salió de la peluquería
@@ -437,6 +599,8 @@ pinta_18.mp3	Personaje de dibujos de los años 30
 pinta_19.mp3	El cromo más buscado del álbum
 pinta_20.mp3	Alguien que vuelve de una fiesta medieval
 pinta_21.mp3	Conviértelo en postre
+pinta_noite_0.mp3	Conviértelo en árbol de Navidad
+pinta_camping_0.mp3	Tres semanas perdido en el monte
 relevo_0.mp3	Ponle algo en la cabeza
 relevo_1.mp3	Añade un animal
 relevo_2.mp3	Cambia el fondo: ¿dónde está?
@@ -455,6 +619,8 @@ relevo_14.mp3	Dale un enemigo
 relevo_15.mp3	Ponle un título a esto
 relevo_16.mp3	¿Qué hay en el sitio más vacío? Llénalo
 relevo_17.mp3	Está muy serio. Arréglalo
+relevo_reis_0.mp3	Añade algo que llevaría a la cabalgata
+relevo_asc_0.mp3	Lleva diez horas aquí dentro. Que se le note
 telepa_0.mp3	Algo que llevas a la playa
 telepa_1.mp3	Una fruta
 telepa_2.mp3	Algo que hay en todas las cocinas
@@ -480,6 +646,15 @@ telepa_21.mp3	Un número del 1 al 10
 telepa_22.mp3	El tema del que siempre acabamos hablando
 telepa_23.mp3	Lo que diría esta gente si llego tarde
 telepa_24.mp3	Algo que nunca falta en la mesa de Navidad
+telepa_lote_0.mp3	Algo que se compra la gente cuando le toca la lotería
+telepa_noite_0.mp3	Un dulce de Navidad
+telepa_finde_0.mp3	Un propósito de año nuevo
+telepa_reis_0.mp3	Un regalo típico de Reyes
+telepa_voda_0.mp3	Una canción que suena en todas las bodas
+telepa_bar_0.mp3	Una tapa
+telepa_camping_0.mp3	Algo que siempre se olvida al ir de camping
+telepa_aula_0.mp3	Algo que hay dentro de un estuche
+telepa_asc_0.mp3	Algo de lo que se habla en un ascensor
 tieu_0.mp3	¿Quién de los dos aguantaría más sin móvil?
 tieu_1.mp3	¿Quién de los dos cocina mejor?
 tieu_2.mp3	¿Quién de los dos lloraría antes en una película?
@@ -500,6 +675,15 @@ tieu_16.mp3	¿Quién de los dos guarda peor un secreto?
 tieu_17.mp3	¿Quién de los dos sabe más cosas del otro?
 tieu_18.mp3	¿Quién de los dos se fue antes de la última fiesta?
 tieu_19.mp3	¿Quién de los dos come más turrón?
+tieu_lote_0.mp3	¿Quién de los dos se fundiría antes el premio?
+tieu_noite_0.mp3	¿Quién de los dos aguantaría más sin discutir en la cena?
+tieu_finde_0.mp3	¿Quién de los dos se va antes de la fiesta?
+tieu_reis_0.mp3	¿Quién de los dos hace mejores regalos?
+tieu_voda_0.mp3	¿Quién de los dos se casaría antes sin pensarlo?
+tieu_bar_0.mp3	¿Quién de los dos paga más veces?
+tieu_camping_0.mp3	¿Quién de los dos saldría a mirar el ruido?
+tieu_aula_0.mp3	¿Quién de los dos sacaba mejores notas?
+tieu_asc_0.mp3	¿Quién de los dos abriría la puerta a la fuerza?
 carrete_0.mp3	La última foto de un plato de comida
 carrete_1.mp3	Una foto que no sabrías explicar
 carrete_2.mp3	La foto más bonita que has hecho este año
@@ -538,6 +722,15 @@ orde_20.mp3	De quien mejor cocina a quien quema el agua
 orde_21.mp3	De más a menos peligrosa en un juego de mesa
 orde_22.mp3	De quien más fotos tiene del grupo a quien no tiene ninguna
 orde_23.mp3	De quien organizaría la próxima quedada a quien solo preguntaría la hora
+orde_lote_0.mp3	De más a menos suerte en la vida
+orde_noite_0.mp3	De más a menos espíritu navideño
+orde_finde_0.mp3	Por orden de irse a dormir esta noche, del último al primero
+orde_reis_0.mp3	Por orden de quién se ha portado mejor este año
+orde_voda_0.mp3	Por orden de quién aguanta más en la pista de baile
+orde_bar_0.mp3	De quien más invita a quien menos
+orde_camping_0.mp3	Por orden de quién sobreviviría más en el monte
+orde_aula_0.mp3	De mejor a peor comportamiento en la escuela
+orde_asc_0.mp3	Por orden de quién mantendría la calma
 reto_0.mp3	Aguanta 20 segundos sin reír mientras todo el mundo te mira
 reto_1.mp3	Di el abecedario del revés hasta llegar a la P
 reto_2.mp3	Imita a alguien de esta sala hasta que adivinen quién es
@@ -572,6 +765,15 @@ reto_30.mp3	Explica una película conocida en tres palabras y que la adivinen
 reto_31.mp3	Finge que recibes la peor noticia del mundo, pero sonriendo
 reto_32.mp3	Imita cómo contesta al teléfono alguien de esta sala
 reto_33.mp3	Cuenta la historia de cómo conociste a alguien de esta sala, en quince segundos
+reto_lote_0.mp3	Canta un premio como los niños del sorteo
+reto_noite_0.mp3	Canta un villancico entero con voz de ópera
+reto_finde_0.mp3	Cuenta las doce campanadas como quien presenta en la tele
+reto_reis_0.mp3	Haz de rey mago y reparte tres regalos imaginarios entre la gente de la sala
+reto_voda_0.mp3	Haz un brindis por los novios a los que no conoces
+reto_bar_0.mp3	Canta la carta de tapas de un bar sin respirar
+reto_camping_0.mp3	Cuenta una historia de miedo de treinta segundos
+reto_aula_0.mp3	Recita la tabla del siete, sin parar y sin fallar
+reto_asc_0.mp3	Tranquiliza a todo el mundo haciendo de música de ascensor
 son_0.mp3	Una cafetera a punto de estallar
 son_1.mp3	Una vaca enamorada
 son_2.mp3	La sintonía de un telediario
@@ -602,6 +804,14 @@ son_26.mp3	El videojuego más barato del mundo
 son_27.mp3	Un tenor con un pie pillado en la puerta
 son_28.mp3	Una lavadora en el centrifugado
 son_29.mp3	Un monstruo que tiene cosquillas
+son_noite_0.mp3	Un corcho de cava saltando y dando en una lámpara
+son_finde_0.mp3	Doce uvas metidas en la boca y felicitando el año
+son_reis_0.mp3	Un camello que se niega a andar más
+son_voda_0.mp3	El trompetista de la orquesta a las seis de la mañana
+son_bar_0.mp3	La cafetera del bar calentando la leche
+son_camping_0.mp3	Un mosquito a las tres de la mañana
+son_aula_0.mp3	El timbre del recreo
+son_asc_0.mp3	Un ascensor viejo subiendo con cuatro personas de más
 punto_0.mp3	Cutre, o Elegante
 punto_1.mp3	Aburrido, o Emocionante
 punto_2.mp3	Huele mal, o Huele bien
@@ -650,3 +860,12 @@ partir_18.mp3	Te quedas con el coche de tus sueños, pero…
 partir_19.mp3	Eres invisible cuando quieras, pero…
 partir_20.mp3	Nos vamos todos juntos de viaje, pero…
 partir_21.mp3	Te toca el Gordo de Navidad, pero…
+partir_lote_0.mp3	Te tocan dos millones, pero tienes que decir en la tele que…
+partir_noite_0.mp3	La cena te sale perfecta, pero en el brindis…
+partir_finde_0.mp3	El año que viene te sale todo bien, pero…
+partir_reis_0.mp3	Los Reyes te traen todo lo que pides, pero…
+partir_voda_0.mp3	Te pagan la boda de tus sueños, pero…
+partir_bar_0.mp3	Bebes gratis toda la vida, pero…
+partir_camping_0.mp3	Un mes en el paraíso, pero…
+partir_aula_0.mp3	Apruebas todo sin estudiar, pero…
+partir_asc_0.mp3	Te sacamos de aquí ahora mismo, pero…

@@ -22,7 +22,7 @@ Object.assign(Tele.prototype,{
       this.sfx(pt>=200?'fan':'rev');this.com(pt>=200?'metade':'unanime','',500);await this.wait(5200)}},
   // Unha soa palabra: pistas dunha palabra; as repetidas bórranse
   async f_palabra(){this.pal=this.pal||{};const on=this.on(),p=mix(on).sort((a,b)=>(this.pal[a.id]||0)-(this.pal[b.id]||0))[0];this.pal[p.id]=(this.pal[p.id]||0)+1;
-    const ou=on.filter(x=>x!==p),quen=Math.random()<.45,O=mix(quen?mix(ou).slice(0,8).map(x=>x.n):[this.L(this.q('palabra')),...mix(BANCO.palabra.filter(b=>b.t[LG]&&(!b.c||this.cfg.mode==='pals')&&(!b.nd||NADAL)).map(b=>b.t[LG]))].filter((x,i,A)=>A.indexOf(x)===i).slice(0,6)),
+    const ou=on.filter(x=>x!==p),quen=Math.random()<.45,O=mix(quen?mix(ou).slice(0,8).map(x=>x.n):[this.L(this.q('palabra')),...mix(BANCO.palabra.filter(b=>b.t[LG]&&(!b.c||this.cfg.mode==='pals')&&(!b.nd||NADAL)&&(!b.lu||b.lu===this.lu)).map(b=>b.t[LG]))].filter((x,i,A)=>A.indexOf(x)===i).slice(0,6)),
      // no caso das palabras, a boa é a que saíu do banco; coas persoas, unha calquera
      X=quen?mix(O)[0]:this.L(BANCO.palabra[this.used.palabra[this.used.palabra.length-1]]),priv={};this.lq=null;ou.forEach(x=>priv[x.id]=X);
     const cab=(h,s)=>`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><h1>${h}</h1><p class="ab">${s}</p></div></div>`;

@@ -25,6 +25,15 @@ fase_carrete.mp3	Nire argazkietatik. Bilatu argazki bat zure mugikorrean. Gero n
 parte_0.mp3	Marraztu burua
 parte_1.mp3	Marraztu gorputza
 parte_2.mp3	Marraztu hankak
+lugar_lote.mp3	Gabonetako zozketa. Gaur tokatuko zaizue. Eta bestela, osasuna
+lugar_noite.mp3	Gabon gaueko afaria. Hiru plater, bi postre eta koinatu bat
+lugar_finde.mp3	Urtezahar gaua. Zuritu mahatsak, gero presak datoz eta
+lugar_reis.mp3	Errege gaua. Utzi ura gameluentzat eta zerbait gogorragoa Erregeentzat
+lugar_voda.mp3	Ezkontza. Hiru ordu hasierakoekin eta arraina oraindik atera gabe
+lugar_bar.mp3	Izkinako taberna. Bat eta bagoaz, esan zuten. Duela lau ordu
+lugar_camping.mp3	Kanpina. Norbaitek mailua ekarri behar zuen. Inork ez du mailurik ekarri
+lugar_aula.mp3	Ikasgelara itzulera. Eseri beti esertzen zineten lekuan, horrela ondo ikusten zaituztet
+lugar_asc.mp3	Igogailu geldia. Teknikariak hamar minutu dela dio. Atzo gauza bera esan zuen
 premio_know.mp3	Taldea ondoen ezagutzen duena
 premio_lie.mp3	Gezurti onena
 premio_art.mp3	Mahaiko artista
@@ -167,6 +176,51 @@ quen_57.mp3	Nork bidaltzen ditu lau minutuko audioak?
 quen_58.mp3	Nork proposatzen du plana eta gero ez da joaten?
 quen_59.mp3	Nori deituko zenioke goizeko lauretan?
 quen_60.mp3	Nork gogoratzen du duela bost urte esan zenuena, data eta guzti?
+quen_lote_0.mp3	Nork kobratuko luke sari nagusia eta joango litzateke biharamunean lanera ezer gertatu ez balitz bezala?
+quen_lote_1.mp3	Nork galduko luke saritutako dezimoa?
+quen_lote_2.mp3	Nork gastatuko luke saria etxean sartzen ez den zerbaitetan?
+quen_lote_3.mp3	Nork erosten du loteria besteei tokatuko zaien beldurrez soilik?
+quen_lote_4.mp3	Nork esango luke «osasuna da garrantzitsuena» negarrez?
+quen_noite_0.mp3	Nork errepikatzen du denetik eta goserik ez duela dio?
+quen_noite_1.mp3	Nork ateratzen du afarian atera behar ez den gaia?
+quen_noite_2.mp3	Nor joaten da jasotzeko orduan?
+quen_noite_3.mp3	Nork oparitzen du berak nahi zuen zerbait?
+quen_noite_4.mp3	Nor hasten da gabon-kantak abesten inork eskatu gabe?
+quen_finde_0.mp3	Nori trabatzen zaio eztarrian laugarren mahatsa baino lehen?
+quen_finde_1.mp3	Nork uzten ditu asmo onak urtarrilaren bian?
+quen_finde_2.mp3	Nork bidaltzen die mezu bera ehun lagunri?
+quen_finde_3.mp3	Nor esnatzen da urtarrilaren batean beste baten zapatekin?
+quen_finde_4.mp3	Nork egiten du negar kanpaikadekin?
+quen_reis_0.mp3	Nork begiratzen du oraindik ohe azpian Errege gauean?
+quen_reis_1.mp3	Nork merezi du ikatza aurten?
+quen_reis_2.mp3	Nor botatzen da lurrera gozoki batengatik kabalkadan?
+quen_reis_3.mp3	Nork erosten ditu opariak urtarrilaren bostean arratsaldeko zortzietan?
+quen_reis_4.mp3	Nor litzateke gamelurik onena kabalkadan?
+quen_voda_0.mp3	Nork amaitzen du gorbata buruan duela?
+quen_voda_1.mp3	Nork egiten du negar ezkongaiak sartu aurretik?
+quen_voda_2.mp3	Nork gordetzen ditu kanapeak poltsan?
+quen_voda_3.mp3	Nork emango luke hogei minutuko hitzaldia inork eskatu gabe?
+quen_voda_4.mp3	Nor joango litzateke zuriz bere ezkontza izan gabe?
+quen_bar_0.mp3	Nor desagertzen da kontua iristean?
+quen_bar_1.mp3	Nork esaten du «azkena» bost aldiz?
+quen_bar_2.mp3	Nork amaitzen du barran ezezagun batekin hizketan?
+quen_bar_3.mp3	Nork eskatzen du baso bat ur eta geratzen da hiru orduz?
+quen_bar_4.mp3	Nork deitzen die izenez taberna guztietako zerbitzariei?
+quen_camping_0.mp3	Nork ez luke jakingo kanpin-denda muntatzen ezta argibideekin ere?
+quen_camping_1.mp3	Nork egiten du hainbeste zurrunga non ondoko partzela esnatzen duen?
+quen_camping_2.mp3	Nork eramaten du ile-lehorgailua mendira?
+quen_camping_3.mp3	Nork kontatuko luke beldurrezko istorio bat eta izango luke inork baino beldur handiagoa?
+quen_camping_4.mp3	Nor egiten da kanpin osoaren lagun bi ordutan?
+quen_aula_0.mp3	Nor esertzen zen azken ilaran?
+quen_aula_1.mp3	Nork gogorarazten zituen etxeko lanak irakaslea bazihoanean?
+quen_aula_2.mp3	Nork kopiatzen zuen hobeto azterketetan?
+quen_aula_3.mp3	Nork esan zuen «oso gaizki atera zait» eta atera zuen hamarra?
+quen_aula_4.mp3	Nor izango litzateke ordezkoen beldurra?
+quen_asc_0.mp3	Nork galtzen du lasaitasuna bi minutura?
+quen_asc_1.mp3	Nork sakatzen ditu botoi guztiak batera?
+quen_asc_2.mp3	Nor jango genuke lehenengo?
+quen_asc_3.mp3	Nork kontatuko lituzke txiste txarrak teknikaria iritsi arte?
+quen_asc_4.mp3	Nork darama poltsan salbatuko gintuzkeen zerbait?
 parella_0.mp3	Zein bi pertsonak lapurtuko lukete banku bat eta ihes egin?
 parella_1.mp3	Zein bi pertsonak irekiko lukete taberna bat elkarrekin?
 parella_2.mp3	Zein bi haserretuko lirateke autoz bidaia luze batean?
@@ -191,6 +245,15 @@ parella_20.mp3	Nortzuek irekiko lukete egiten ez dakiten zerbaiten akademia bat?
 parella_21.mp3	Zein bi pertsonak argituko lukete krimen bat poliziak baino lehen?
 parella_22.mp3	Zein bi pertsonak egingo lukete sei orduko mahai-ondorik onena?
 parella_23.mp3	Zein bi pertsona hasten dira eguraldiaz hizketan eta mundua konpontzen amaitzen dute?
+parella_lote_0.mp3	Zein bi pertsonak jarriko lukete negozio negargarri bat sariarekin?
+parella_noite_0.mp3	Zein bi pertsona hasiko lirateke politikaz hizketan bigarren platerean?
+parella_finde_0.mp3	Zein bi pertsonak galduko lituzkete mahatsak berriketan egoteagatik?
+parella_reis_0.mp3	Zein bi pertsona joango lirateke gameluz mozorrotuta, bat aurrean eta bestea atzean?
+parella_voda_0.mp3	Zein bi pertsona ezkonduko lirateke Las Vegasen apustu batengatik?
+parella_bar_0.mp3	Zein bi pertsonak konponduko lukete mundua paperezko zapi batean?
+parella_camping_0.mp3	Zein bi pertsonak ezin dute denda partekatu?
+parella_aula_0.mp3	Zein bi pertsona ezingo lirateke elkarrekin eseri ikasgelan?
+parella_asc_0.mp3	Zein bi pertsonarekin ez zenuke hemen itxita geratu nahi, biak batera?
 dilema_0.mp3	Hondartza, edo Mendia
 dilema_1.mp3	Goiz jaiki, edo Berandu oheratu
 dilema_2.mp3	Tortilla tipularekin, edo Tortilla tipularik gabe
@@ -232,6 +295,24 @@ dilema_37.mp3	Gelako azkarrena izan, edo Gelako barregarriena izan
 dilema_38.mp3	Ezezagun batekin afaldu, edo Bakarrik afaldu
 dilema_39.mp3	Gezur zahar bat aitortu, edo Hilobira eraman
 dilema_40.mp3	Mugikorra begiratzea, edo Bankuko kontua begiratzea
+dilema_lote_0.mp3	Etxean esan, edo Udara arte isildu
+dilema_lote_1.mp3	Milioi bat kolpean, edo Mila hilean betiko
+dilema_noite_0.mp3	Arkumea, edo Itsaskia
+dilema_noite_1.mp3	Hogeirentzat kozinatu, edo Hogeiren ontziak garbitu
+dilema_finde_0.mp3	Festa zortziak arte, edo Ohera hamabi eta erdietan
+dilema_finde_1.mp3	Mahats haziduna, edo Latako mahatsa
+dilema_reis_0.mp3	Erroskoia esnegainarekin, edo Erroskoia ezer gabe
+dilema_reis_1.mp3	Opari erabilgarria, edo Opari zentzugabea
+dilema_voda_0.mp3	Barra librea, edo Zazpi plateretako afaria
+dilema_voda_1.mp3	Hirurehun laguneko ezkontza, edo Bi lagun eta txakur bat
+dilema_bar_0.mp3	Zurito, edo Ardoa
+dilema_bar_1.mp3	Barra, edo Terraza
+dilema_camping_0.mp3	Denda, edo Karabana
+dilema_camping_1.mp3	Eltxoak, edo Euria
+dilema_aula_0.mp3	Letrak, edo Zientziak
+dilema_aula_1.mp3	Ahozko azterketa, edo Idatzizko azterketa
+dilema_asc_0.mp3	Eguraldiaz hitz egin, edo Isiltasun osoa
+dilema_asc_1.mp3	Zortzi solairu oinez, edo Igogailua kantari dabilen ezezagun batekin
 escala_0.mp3	Zenbateko puntualtasuna du?
 escala_1.mp3	Zenbat gustatzen zaio sukaldatzea?
 escala_2.mp3	Zenbateko beldurra die armiarmei?
@@ -263,6 +344,24 @@ escala_27.mp3	Nola inprobisatzen du aitzakia bat?
 escala_28.mp3	Zenbat gustatzen zaio zorionak abestea?
 escala_29.mp3	Zenbat berandutzen da mezu deserosoei erantzuten?
 escala_30.mp3	Zenbat gogaitzen du janaria ukitzeak?
+escala_lote_0.mp3	Zenbat zorte du?
+escala_lote_1.mp3	Zenbat partekatuko luke saria?
+escala_noite_0.mp3	Zenbat jasaten du familiako mahaiondoa?
+escala_noite_1.mp3	Zenbat nabaritzen zaio opari bat gustatzen ez zaionean?
+escala_finde_0.mp3	Zenbat betetzen ditu urte berriko asmoak?
+escala_finde_1.mp3	Zenbat irauten du parrandan?
+escala_reis_0.mp3	Zenbat ikatz du pilatuta?
+escala_reis_1.mp3	Zenbateraino asmatzen du opariekin?
+escala_voda_0.mp3	Zenbat dantzatzen du ezkontza batean?
+escala_voda_1.mp3	Zenbateraino daki portatzen mahai dotore batean?
+escala_bar_0.mp3	Zenbat gonbidatzen du?
+escala_bar_1.mp3	Zenbat hitz egiten du bi edan ondoren?
+escala_camping_0.mp3	Zenbat iraungo luke dutxarik gabe?
+escala_camping_1.mp3	Zenbat orientatzen da mendian?
+escala_aula_0.mp3	Zer nota jarriko lioke tutoreak portaeran?
+escala_aula_1.mp3	Zenbat ikasten zuen?
+escala_asc_0.mp3	Zenbat larritzen dute leku itxiek?
+escala_asc_1.mp3	Zenbaterako balio du larrialdi batean?
 cantos_0.mp3	Negar egin dut marrazki bizidunekin
 cantos_1.mp3	Azterketa batean kopiatu dut
 cantos_2.mp3	Aste honetan ozen hitz egin dut etxean inor gabe
@@ -300,6 +399,24 @@ cantos_33.mp3	Hiru alarma baino gehiago ditut jaikitzeko
 cantos_34.mp3	Gela honetako norbait duela urtebete baino gutxiago ezagutu dut
 cantos_35.mp3	Jende honen dei bat ikusi ez banu bezala egin dut
 cantos_36.mp3	Hemengo norbaiten sekretu bat jakin dut eta ez dut ezer esan
+cantos_lote_0.mp3	Tokatu ez zaidan sari bat gastatu dut buruan
+cantos_lote_1.mp3	Zortea ekartzeko mania bat dut
+cantos_noite_0.mp3	Niri oparitutako zerbait oparitu dut
+cantos_noite_1.mp3	Aitzakia bat asmatu nuen familiako afari batetik lehenago joateko
+cantos_finde_0.mp3	Gimnasio batean izena eman eta bost aldiz baino gutxiago joan nintzen
+cantos_finde_1.mp3	Urte bat lotan hasi dut
+cantos_reis_0.mp3	Opari bat ezkutuan ireki eta berriro itxi nuen
+cantos_reis_1.mp3	Opari bat itzuli dut eta inoiz ez dut esan
+cantos_voda_0.mp3	Ezkontza batera joan nintzen ezkongai baten izena jakin gabe
+cantos_voda_1.mp3	Soineko bat kritikatu eta gero bi musu eman nizkion zeramanari
+cantos_bar_0.mp3	Taberna batetik ordaindu gabe joan nintzen, nahi gabe bada ere
+cantos_bar_1.mp3	Taberna batera komuna erabiltzera soilik sartu nintzen
+cantos_camping_0.mp3	Zuhaitz baten atzean egin ditut nire beharrak
+cantos_camping_1.mp3	Galdu eta ez nuen aitortu
+cantos_aula_0.mp3	Sinadura bat faltsutu dut
+cantos_aula_1.mp3	Noizbait bota naute ikasgelatik
+cantos_asc_0.mp3	Telefonoz hitz egiten ari naizela itxuratu dut norbait ez agurtzeko
+cantos_asc_1.mp3	Igogailuko atea itxi dut norbait zetorrela ikusita
 autor_0.mp3	Zure amari inoiz esango ez zeniokeen zerbait
 autor_1.mp3	Eman dizuten aholkurik onena
 autor_2.mp3	Zer egingo zenuke ordubetez ikusezina bazina?
@@ -326,6 +443,15 @@ autor_22.mp3	Munduko tokirik onena siesta egiteko
 autor_23.mp3	Taberna bat bazenu, nola deituko litzateke?
 autor_24.mp3	Zure hamar urteko niak esango lizukeena gaur ikusiko bazintu
 autor_25.mp3	Jende honetatik gehien gustatzen zaizuna
+autor_lote_0.mp3	Zertan gastatuko zenuke saria, inori esan gabe?
+autor_noite_0.mp3	Gabonetako afarietan gehien gogaitzen zaituena
+autor_finde_0.mp3	Datorren urterako benetan beteko duzun asmo bat
+autor_reis_0.mp3	Erregeei eskatuko zeniekeena benetan existituko balira
+autor_voda_0.mp3	Egingo zenukeen ezkontza-oparia, inork zurea dela jakingo ez balu
+autor_bar_0.mp3	Zerbitzari bati kontatuko zeniokeena, baina ez lagun bati
+autor_camping_0.mp3	Etxetik kanpo lo egitean gertatu zaizun gauzarik arraroena
+autor_aula_0.mp3	Etxeko lanak ez eramateagatik jarri zenuen aitzakiarik zoroena
+autor_asc_0.mp3	Aitortuko zenukeena hau eroriko balitz
 trola_0.mp3	Jasaten ez duen janari bat
 trola_1.mp3	Txikitan zer izan nahi zuen
 trola_2.mp3	Ezkutuan entzuten duen abestia
@@ -358,6 +484,15 @@ trola_28.mp3	Bere lehen pelutxearen edo maskotaren izena
 trola_29.mp3	Lehenengoan idazten ez dakien hitz bat
 trola_30.mp3	Nori eskatuko liokeen autografoa
 trola_31.mp3	Esan duen azken gezur errukitsua
+trola_lote_0.mp3	Sari nagusia tokatuz gero egingo lukeen lehen gauza
+trola_noite_0.mp3	Eskolako jaiotzan tokatu zitzaion papera
+trola_finde_0.mp3	Inoiz bete ez duen asmo bat
+trola_reis_0.mp3	Erregeei eskatu eta inoiz ekarri ez ziotena
+trola_voda_0.mp3	Bere ezkontzara sartzeko aukeratuko lukeen abestia
+trola_bar_0.mp3	Inork ikusten ez duenean eskatzen duena
+trola_camping_0.mp3	Beldur gehien ematen dion zomorroa
+trola_aula_0.mp3	Eskolan zuen ezizena
+trola_asc_0.mp3	Igogailuan bakarrik doanean egiten duena
 titular_0.mp3	Biharko egunkariko titularra pertsona honi buruz
 titular_1.mp3	Bere autobiografiaren izenburua
 titular_2.mp3	Bere erantzungailuak dioena
@@ -381,6 +516,15 @@ titular_19.mp3	Bere izena daraman plazako plakan jartzen duena
 titular_20.mp3	Nahi gabe asmatu zuen esaera zaharra
 titular_21.mp3	Unibertsitatean emango lukeen ikastaroa
 titular_22.mp3	Bere txakurrak (edo landareak) esango lukeena hitz egingo balu
+titular_lote_0.mp3	Telebistan dioena, kaba eskuan duela
+titular_noite_0.mp3	Topa egitean dioena, bi kopa sobera edanda
+titular_finde_0.mp3	Bere urtearen laburpena esaldi batean
+titular_reis_0.mp3	Erregeei idatzi zien gutuna, laburtuta
+titular_voda_0.mp3	Mikrofonoan dioena kendu aurretik
+titular_bar_0.mp3	Pertsona honi buruz komuneko atean idatzita dagoena
+titular_camping_0.mp3	Kanpinari buruz uzten duen iritzia
+titular_aula_0.mp3	Noten buletineko oharretan jartzen zuena
+titular_asc_0.mp3	Larrialdietako botoian uzten duen mezua
 cara_0.mp3	Zure aurpegia NANaren argazkian
 cara_1.mp3	Galtzerdiekin zerbait bustia zapaldu berri duzu
 cara_2.mp3	Zopa dastatu eta erretzen du, baina bisita dago
@@ -408,6 +552,24 @@ cara_23.mp3	Zorionak abesten dizute eta ez dakizu nora begiratu
 cara_24.mp3	Azken eszenako heroia
 cara_25.mp3	Gaileta-kutxan eskua sartuta harrapatu zaituzte
 cara_26.mp3	Epaiketa galdu berri duen abokatua
+cara_lote_0.mp3	Zure zenbakia atera da, azken zifra izan ezik
+cara_lote_1.mp3	Ez zenuen lehengusu batek deitu dizu
+cara_noite_0.mp3	Berriro galdetu dizute umeak noizko
+cara_noite_1.mp3	Elur-oreinen jertse bat, eta jantzi egin behar
+cara_finde_0.mp3	Bederatzigarren mahatsean zoaz eta hirugarrena oraindik ahoan
+cara_finde_1.mp3	Urtarrilak bat, goizeko zortziak, eguzki-argia
+cara_reis_0.mp3	Erroskoiko irudia hagin batekin hozkatu duzu
+cara_reis_1.mp3	Kabalkadako gozoki bat bekokian
+cara_voda_0.mp3	Argazkilariak «natural» esan du
+cara_voda_1.mp3	Zure bikotekide ohiarekin eseri zaituzte
+cara_bar_0.mp3	Pintxoak ezagutzen ez duzun zerbait zuen
+cara_bar_1.mp3	Zuk gonbidatzen duzu, eta beste hamar sartu berri dira
+cara_camping_0.mp3	Zerbait dago lozakuaren barruan, eta mugitzen ari da
+cara_camping_1.mp3	Dutxa hotz atera da eta xanpua jarrita duzu
+cara_aula_0.mp3	Arbelera atera zaituzte eta ez dakizu ezer
+cara_aula_1.mp3	Kopiatzen ari zara eta irakaslea pasatu da
+cara_asc_0.mp3	Norbaitek zerbait egin du, eta usaina dago
+cara_asc_1.mp3	Hau metro erdi jaitsi da kolpetik
 pinta_0.mp3	Bihurtu operako gaizkile
 pinta_1.mp3	Berrogeita hamar urte geroago
 pinta_2.mp3	Horrela atera zen ile-apaindegitik
@@ -430,6 +592,8 @@ pinta_18.mp3	30eko hamarkadako marrazki bizidunetako pertsonaia
 pinta_19.mp3	Albumeko kromorik bilatuena
 pinta_20.mp3	Erdi Aroko festa batetik datorren norbait
 pinta_21.mp3	Bihurtu postre
+pinta_noite_0.mp3	Bihurtu Gabonetako zuhaitz
+pinta_camping_0.mp3	Hiru aste mendian galduta
 relevo_0.mp3	Jarri zerbait buruan
 relevo_1.mp3	Gehitu animalia bat
 relevo_2.mp3	Aldatu atzealdea: non dago?
@@ -448,6 +612,8 @@ relevo_14.mp3	Eman etsai bat
 relevo_15.mp3	Jarri izenburu bat honi
 relevo_16.mp3	Zer dago tokirik hutsenean? Bete ezazu
 relevo_17.mp3	Oso serio dago. Konpondu
+relevo_reis_0.mp3	Gehitu kabalkadara eramango lukeen zerbait
+relevo_asc_0.mp3	Hamar ordu daramatza hemen barruan. Nabaritu dakiola
 telepa_0.mp3	Hondartzara eramaten duzun zerbait
 telepa_1.mp3	Fruta bat
 telepa_2.mp3	Sukalde guztietan dagoen zerbait
@@ -473,6 +639,15 @@ telepa_21.mp3	1etik 10erako zenbaki bat
 telepa_22.mp3	Beti hizpide izaten dugun gaia
 telepa_23.mp3	Jende honek esango lukeena berandu iritsiz gero
 telepa_24.mp3	Gabonetako mahaian inoiz falta ez den zerbait
+telepa_lote_0.mp3	Loteria tokatzean jendeak erosten duen zerbait
+telepa_noite_0.mp3	Gabonetako gozoki bat
+telepa_finde_0.mp3	Urte berriko asmo bat
+telepa_reis_0.mp3	Errege eguneko ohiko opari bat
+telepa_voda_0.mp3	Ezkontza guztietan entzuten den abesti bat
+telepa_bar_0.mp3	Pintxo bat
+telepa_camping_0.mp3	Kanpinera joatean beti ahazten den zerbait
+telepa_aula_0.mp3	Estutxe baten barruan dagoen zerbait
+telepa_asc_0.mp3	Igogailu batean hizpide den zerbait
 tieu_0.mp3	Bietatik nork iraungo luke gehiago mugikorrik gabe?
 tieu_1.mp3	Bietatik nork kozinatzen du hobeto?
 tieu_2.mp3	Bietatik nork egingo luke negar lehenago film batean?
@@ -493,6 +668,15 @@ tieu_16.mp3	Bietatik nork gordetzen du okerrago sekretu bat?
 tieu_17.mp3	Bietatik nork daki gauza gehiago besteaz?
 tieu_18.mp3	Bietatik nor joan zen lehenago azken festatik?
 tieu_19.mp3	Bietatik nork jaten du turroi gehiago?
+tieu_lote_0.mp3	Bietatik nork xahutuko luke lehenago saria?
+tieu_noite_0.mp3	Bietatik nork iraungo luke gehiago afarian eztabaidatu gabe?
+tieu_finde_0.mp3	Bietatik nor joaten da lehenago festatik?
+tieu_reis_0.mp3	Bietatik nork egiten ditu opari hobeak?
+tieu_voda_0.mp3	Bietatik nor ezkonduko litzateke lehenago pentsatu gabe?
+tieu_bar_0.mp3	Bietatik nork ordaintzen du gehiagotan?
+tieu_camping_0.mp3	Bietatik nor irtengo litzateke zarata begiratzera?
+tieu_aula_0.mp3	Bietatik nork ateratzen zituen nota hobeak?
+tieu_asc_0.mp3	Bietatik nork irekiko luke atea indarrez?
 carrete_0.mp3	Janari-plater baten azken argazkia
 carrete_1.mp3	Azaltzen jakingo ez zenukeen argazki bat
 carrete_2.mp3	Aurten egin duzun argazkirik politena
@@ -531,6 +715,15 @@ orde_20.mp3	Ondoen kozinatzen duenetik ura erretzen duenera
 orde_21.mp3	Mahai-joko batean arriskutsuenetik gutxien arriskutsuenera
 orde_22.mp3	Taldearen argazki gehien duenetik bat ere ez duenera
 orde_23.mp3	Hurrengo elkartzea antolatuko lukeenetik ordua bakarrik galdetuko lukeenera
+orde_lote_0.mp3	Bizitzan zorte gehien duenetik gutxien duenera
+orde_noite_0.mp3	Gabon-espiritu gehien duenetik gutxien duenera
+orde_finde_0.mp3	Gaur lotara joateko ordenan, azkenetik lehenera
+orde_reis_0.mp3	Aurten hobekien portatu denetik okerren portatu denera
+orde_voda_0.mp3	Dantzalekuan gehien irauten duenetik gutxien irauten duenera
+orde_bar_0.mp3	Gehien gonbidatzen duenetik gutxien gonbidatzen duenera
+orde_camping_0.mp3	Mendian gehien iraungo lukeenetik gutxien iraungo lukeenera
+orde_aula_0.mp3	Eskolan hobekien portatzen zenetik okerren portatzen zenera
+orde_asc_0.mp3	Lasaitasunari gehien eutsiko lionetik gutxien eutsiko lionera
 reto_0.mp3	Eutsi 20 segundo barrerik egin gabe denek begiratzen dizuten bitartean
 reto_1.mp3	Esan alfabetoa atzekoz aurrera P letraraino
 reto_2.mp3	Imitatu gela honetako norbait nor den asmatu arte
@@ -565,6 +758,15 @@ reto_30.mp3	Azaldu film ezagun bat hiru hitzetan eta asma dezatela
 reto_31.mp3	Itxuratu munduko albisterik txarrena jasotzen duzula, baina irribarrez
 reto_32.mp3	Imitatu gela honetako norbaitek telefonoa nola hartzen duen
 reto_33.mp3	Kontatu nola ezagutu zenuen gela honetako norbait, hamabost segundotan
+reto_lote_0.mp3	Abestu sari bat zozketako haurren moduan
+reto_noite_0.mp3	Abestu gabon-kanta oso bat operako ahotsarekin
+reto_finde_0.mp3	Kontatu hamabi kanpaikadak telebistako aurkezlearen moduan
+reto_reis_0.mp3	Egin errege mago eta banatu irudimenezko hiru opari gelakoen artean
+reto_voda_0.mp3	Egin topa ezagutzen ez dituzun ezkongaien alde
+reto_bar_0.mp3	Esan taberna bateko pintxo guztiak arnasarik hartu gabe
+reto_camping_0.mp3	Kontatu hogeita hamar segundoko beldurrezko istorio bat
+reto_aula_0.mp3	Esan zazpiko taula, gelditu eta huts egin gabe
+reto_asc_0.mp3	Lasaitu denak igogailuko musikarena eginez
 son_0.mp3	Lehertzear dagoen kafe-ontzia
 son_1.mp3	Behi maitemindu bat
 son_2.mp3	Albistegi baten sintonia
@@ -595,6 +797,14 @@ son_26.mp3	Munduko bideojokorik merkeena
 son_27.mp3	Oina atean harrapatuta duen tenor bat
 son_28.mp3	Garbigailu bat zentrifugatzen
 son_29.mp3	Kilimak dituen munstro bat
+son_noite_0.mp3	Kaba-tapoi bat jauzika eta lanpara bat jotzen
+son_finde_0.mp3	Hamabi mahats ahoan eta urte berria zoriontzen
+son_reis_0.mp3	Gehiago ibili nahi ez duen gamelu bat
+son_voda_0.mp3	Orkestrako tronpeta-jolea goizeko seietan
+son_bar_0.mp3	Tabernako kafe-makina esnea berotzen
+son_camping_0.mp3	Eltxo bat goizeko hiruretan
+son_aula_0.mp3	Jolastorduko txirrina
+son_asc_0.mp3	Igogailu zahar bat igotzen, lau pertsona sobera dituela
 punto_0.mp3	Kaskarra, edo Dotorea
 punto_1.mp3	Aspergarria, edo Zirraragarria
 punto_2.mp3	Usain txarra, edo Usain ona
@@ -643,3 +853,12 @@ partir_18.mp3	Zure ametsetako autoa duzu, baina…
 partir_19.mp3	Ikusezin izan zaitezke nahi duzunean, baina…
 partir_20.mp3	Denok elkarrekin bidaiatzen dugu, baina…
 partir_21.mp3	Gabonetako Sari Nagusia tokatzen zaizu, baina…
+partir_lote_0.mp3	Bi milioi tokatu zaizkizu, baina telebistan esan behar duzu…
+partir_noite_0.mp3	Afaria bikain atera zaizu, baina topa egitean…
+partir_finde_0.mp3	Datorren urtean dena ondo aterako zaizu, baina…
+partir_reis_0.mp3	Erregeek eskatzen duzun guztia ekarriko dizute, baina…
+partir_voda_0.mp3	Ametsetako ezkontza ordaintzen dizute, baina…
+partir_bar_0.mp3	Bizitza osoan doan edango duzu, baina…
+partir_camping_0.mp3	Hilabete paradisuan, baina…
+partir_aula_0.mp3	Dena gaindituko duzu ikasi gabe, baina…
+partir_asc_0.mp3	Oraintxe aterako zaitugu hemendik, baina…

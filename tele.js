@@ -16,7 +16,7 @@ const SUBJ=['dilema','escala','trola'];
 function planear(cfg,n){
   let ok=Object.keys(FASES).filter(k=>Object.keys(NEED).every(x=>cfg[x]!==false||!NEED[x].includes(k))&&!((k==='parella'||k==='infil'||k==='palabra')&&n<4));
   const final=['pinta','cadaver','quen'].find(k=>ok.includes(k)),heavy=['cara','pinta','relevo','cadaver','carrete','telef'],size={punto:1,partir:1,palabra:n<7?2:1,orde:2,infil:n<7?2:1,reto:2,telef:1,tres:1,son:1,telepa:2,tieu:3,carrete:1,quen:3,parella:2,dilema:2,escala:2,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
-  const mis=cfg.mis===false?0:cfg.min<15?70:110,T=cfg.min*60-100-mis,over=k=>14+(heavy.includes(k)?0:4);
+  const mis=cfg.mis===false?0:cfg.min<15?70:110,T=cfg.min*60-100-mis-lugN(cfg)*62,over=k=>14+(heavy.includes(k)?0:4);
   let bag=[],pl=[{k:'cantos',n:2}],t=DUR.cantos(n)*2+over('cantos')+DUR[final](n)*(final==='quen'?3:1)+over(final);
   const slots=()=>pl.reduce((a,b)=>a+(SUBJ.includes(b.k)?b.n:0),0),falta=()=>Math.max(0,n-slots());
   for(let g=0;g<200;g++){
@@ -34,14 +34,14 @@ function planear(cfg,n){
   // se dúas iguais quedan pegadas, sepáraas
   for(let i=2;i<pl.length;i++)if(pl[i].k===pl[i-1].k){const j=pl.findIndex((b,j)=>j>i&&b.k!==pl[i].k);if(j>0)[pl[i],pl[j]]=[pl[j],pl[i]]}
   pl.push({k:final,n:final==='quen'?3:1,last:true});
-  const s=slots();return{pl,min:Math.round((t+100+mis)/60),turns:Math.floor(s/n)}}
+  const s=slots();return{pl,min:Math.round((t+100+mis+Math.min(lugN(cfg),pl.length>>1)*62)/60),turns:Math.floor(s/n)}}
 
 class Tele{
   constructor(root,mkbus,code,o={}){
-    Object.assign(this,{root,code,demo:!!o.demo,P:[],ph:'lobby',scr:{k:0},ans:{},used:{},own:[],album:[],stat:{},cfg:{min:15,mode:'ice',foto:true,pint:true,text:true,voz:true,mic:true,act:true,mis:true,tema:'mix'},left:0});
+    Object.assign(this,{root,code,demo:!!o.demo,P:[],ph:'lobby',scr:{k:0},ans:{},used:{},own:[],album:[],stat:{},cfg:{min:15,mode:'ice',foto:true,pint:true,text:true,voz:true,mic:true,act:true,mis:true,tema:'mix',lug:NADAL?'nadal':'auto'},left:0});
     try{this.used=JSON.parse(localStorage.getItem('dqvs-usadas'))||{}}catch(e){}
-    root.innerHTML=`<div class="tv"><div class="cab"></div><div class="tvin"><div class="stage"></div><div class="feet"></div></div><div class="corner"></div><div class="say"><p aria-live="polite"></p>${VECINA()}</div></div>`;
-    this.st=root.querySelector('.stage');this.feet=root.querySelector('.feet');this.cor=root.querySelector('.corner');this.tv=root.querySelector('.tv');this.cab=root.querySelector('.cab');
+    root.innerHTML=`<div class="tv"><div class="esc"></div><div class="cab"></div><div class="tvin"><div class="stage"></div><div class="feet"></div></div><div class="corner"></div><div class="say"><p aria-live="polite"></p>${VECINA()}</div></div>`;
+    this.st=root.querySelector('.stage');this.feet=root.querySelector('.feet');this.cor=root.querySelector('.corner');this.tv=root.querySelector('.tv');this.cab=root.querySelector('.cab');this.es=root.querySelector('.esc');
     this.bus=mkbus(m=>this.msg(m),on=>{this.net=on;if(this.ph==='lobby')this.lobby()});
     this.sy=root.querySelector('.say');this.syp=root.querySelector('.say p');this.lobby();this.props();this.iv=setInterval(()=>this.tick(),250);
     this.sala=o.lang;}
@@ -78,7 +78,7 @@ class Tele{
       if(m.t==='pause'){this.paused=!this.paused;this.tv.classList.toggle('paused',this.paused);if(this.paused)VOZ.stop();this.push()}
       if(m.t==='skip'){this.skip=true}
       if(m.t==='end'){this.toEnd=true;this.skip=true}}}
-  pub(){const s=this.scr;return{t:'st',lang:LG,sk:this.sk,cu:this.cur,ph:this.ph,vip:this.P.find(x=>x.on)?.id,voz:VOZ.hai(),cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,g:this.asking?0:p.g||0,j:p.j,e:p.e,on:p.on})),
+  pub(){const s=this.scr;return{t:'st',lang:LG,sk:this.sk,cu:this.cur,lu:this.lz,ph:this.ph,vip:this.P.find(x=>x.on)?.id,voz:VOZ.hai(),cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,g:this.asking?0:p.g||0,j:p.j,e:p.e,on:p.on})),
     plan:this.ph==='lobby'&&this.on().length>2?(({pl,min,turns})=>({b:pl.length,min,turns}))(this.plan()):null,
     scr:{...s,imgs:undefined,needs:s.imgs?Object.keys(s.imgs):0},left:this.asking?this.left:0,done:Object.keys(this.ans),ask:!!this.asking}}
   plan(){const k=JSON.stringify([this.cfg,this.on().length]);if(this._pk!==k){this._pk=k;this._pl=planear(this.cfg,this.on().length)}return this._pl}
@@ -103,29 +103,29 @@ class Tele{
   count(id,k,n=1){(this.stat[k]=this.stat[k]||{})[id]=(this.stat[k][id]||0)+n}
   // o que se vai sabendo de cadaquén; sae ao final. w: canto conta (o máis persoal, primeiro)
   sei(id,q,a,w=1){(this.sab=this.sab||{})[id]=[...(this.sab[id]||[]),{q,a,w:w+Math.random()*.9}]}
-  q(k){const all=BANCO[k],u=this.used[k]=this.used[k]||[],ok=i=>(!all[i].c||this.cfg.mode==='pals')&&(!all[i].nd||NADAL)&&!!all[i].t[LG];
+  q(k){const all=BANCO[k],u=this.used[k]=this.used[k]||[],lu=this.lu,na=NADAL||LUG[lu]?.nd,ok=i=>(!all[i].c||this.cfg.mode==='pals')&&(!all[i].nd||na)&&(!all[i].lu||all[i].lu===lu)&&!!all[i].t[LG];
     if(k==='quen'&&this.own.length&&Math.random()<.7)return (this.lq={k:'x'},this.own.splice(Math.random()*this.own.length|0,1)[0]);
-    let f=all.map((_,i)=>i).filter(i=>ok(i)&&!u.includes(i));const nd=f.filter(i=>all[i].nd);if(nd.length&&Math.random()<.35)f=nd;if(!f.length){this.used[k]=[];f=all.map((_,i)=>i).filter(ok)}
-    const i=f[Math.random()*f.length|0];this.used[k].push(i);this.lq={k:all[i].pub?'x':k+'_'+i};try{localStorage.setItem('dqvs-usadas',JSON.stringify(this.used))}catch(e){}return all[i]}
+    let f=all.map((_,i)=>i).filter(i=>ok(i)&&!u.includes(i));const ml=lu?f.filter(i=>all[i].lu===lu):[],nd=f.filter(i=>all[i].nd);if(ml.length&&Math.random()<.92)f=ml;else if(nd.length&&Math.random()<.35)f=nd;if(!f.length){this.used[k]=u.filter(i=>all[i]?.lu&&all[i].lu!==lu);f=all.map((_,i)=>i).filter(ok)}
+    const i=f[Math.random()*f.length|0];this.used[k].push(i);this.lq={k:all[i].pub?'x':all[i].k||k+'_'+i};try{localStorage.setItem('dqvs-usadas',JSON.stringify(this.used))}catch(e){}return all[i]}
   vz(){VOZ.on=!this.mute&&this.cfg.voz}
   // comentario da presentadora: óese e sae escrito; vai en cola
   com(c,name,ms=700){clearTimeout(this.ct);const t0=Date.now(),ph=this.ph;this.cola=true;const f=()=>{if(this.dead||this.paused||this.asking&&c!=='presa'||Date.now()-t0>9000||this.skip&&c!=='fin'){this.cola=false;return}
     // nunca corta a frase anterior: agarda a que remate (se entra moita xente de golpe, só saúda á última)
     if(VOZ.busy||Date.now()-(this.lc||0)<1800){this.ct=setTimeout(f,120);return}
     this.cola=false;this.lc=Date.now();const l=VOZ.line(c,name);VOZ.say(l.key,l.text);this.syp.textContent=l.text;this.sy.className='say on';clearTimeout(this.ch);this.ch=setTimeout(()=>this.sy.className='say',5500)};this.ct=setTimeout(f,ms)}
-  snap(pl,i){const o={t:Date.now(),code:this.code,lg:LG,cfg:this.cfg,pl,i,stat:this.stat,sab:this.sab,own:this.own,P:this.P.map(({id,n,c,face,fc,s,j,e,sub,r,mi})=>({id,n,c,face,fc,s,j,e,sub,r,mi}))};
+  snap(pl,i){const o={t:Date.now(),lus:this.lus,vis:this.vis,ino:this.ino,code:this.code,lg:LG,cfg:this.cfg,pl,i,stat:this.stat,sab:this.sab,own:this.own,P:this.P.map(({id,n,c,face,fc,s,j,e,sub,r,mi})=>({id,n,c,face,fc,s,j,e,sub,r,mi}))};
     if(this.demo)return;try{sessionStorage.setItem('dqvs-partida',JSON.stringify({...o,album:this.album}))}catch(e){try{sessionStorage.setItem('dqvs-partida',JSON.stringify(o))}catch(e){}}}
-  async resume(o){this.cfg=o.cfg;this.stat=o.stat;this.sab=o.sab||{};this.own=o.own||[];this.album=o.album||[];this.P=o.P.map(p=>({...p,on:false,seen:0,d:0}));this.ph='play';this.scr={k:Date.now()%1e6*100,kind:'look'};this.vz();this.bg();this.corner();this.foot();this.push();
+  async resume(o){this.cfg=o.cfg;this.stat=o.stat;this.sab=o.sab||{};this.lus=o.lus||[];this.vis=o.vis||[];this.ino=o.ino;this.own=o.own||[];this.album=o.album||[];this.P=o.P.map(p=>({...p,on:false,seen:0,d:0}));this.ph='play';this.scr={k:Date.now()%1e6*100,kind:'look'};this.vz();this.bg();this.corner();this.foot();this.push();
     this.show(`<div class="intro"><h1>${tx('lost')}</h1></div>`);for(let i=0;i<60&&this.on().length<this.P.length;i++)await new Promise(r=>setTimeout(r,250));if(!this.dead)this.play(o)}
   subject(){const o=mix(this.on()).sort((a,b)=>a.sub-b.sub);const p=o[0];p.sub++;return p}
-  bg(k=''){this.cur=TOM[k]?k:'';this.sk=mundo(this.cur,this.cfg.tema);pintaFondo(this.tv,this.cur,this.sk);this.cab.textContent=FASES[k]?FASES[k].n[LG]:k==='mision'?tx('misT'):'De quen vés sendo'}
+  bg(k=''){this.cur=TOM[k]?k:'';this.lz=this.lu&&(FASES[k]||k==='lugar')?this.lu:null;this.sk=mundo(k==='lugar'?'quen':this.cur,this.cfg.tema);pintaFondo(this.tv,this.cur,this.sk,this.lz);this.tv.classList.remove('cheg');this.tv.classList.toggle('nlu',!!this.lz);if(this.lz!==this.ez){this.ez=this.lz;this.es.innerHTML=this.lz?escena(this.lz,'fo'):''}this.cab.textContent=k==='lugar'?LUG[this.lu].n[LG]:FASES[k]?FASES[k].n[LG]:k==='mision'?tx('misT'):'De quen vés sendo'}
   // cando sae todo o grupo xunto, os retratos fan de mesa, de atril ou de portada, e a tira de abaixo sobra
   show(h,cls=''){this.st.className='stage '+cls;this.st.innerHTML=h;const qe=this.st.querySelector(':scope>.q');if(qe&&qe.textContent===this.cab.textContent)qe.classList.add('rp');const w=this.st.querySelector(':scope>.wallp:not(.gal)'),n=w?w.querySelectorAll('.ft[data-p]').length:0,T=!!w&&n>1&&n<=8&&n===w.children.length&&n>=Math.min(this.on().length,3)&&!w.querySelector('.di');this.tv.classList.toggle('todos',T);if(T)w.style.cssText=`--n:${n};--fw:${Math.min(11.6,57/n-.5).toFixed(1)}em`;this.foot()}
-  photo(id,o={}){const p=this.p(id);if(!p)return'';return`<figure class="ft ${o.cls||''}" data-p="${p.id}" style="--r:${o.r??p.r}deg;--c:${p.c}"><div class="im">${p.face?`<img src="${p.face}" alt="">`:`<b class="ini">${esc(p.n[0]||'?')}</b>`}</div>${o.nn?'':`<figcaption>${esc(p.n)}</figcaption>`}${o.nn?'':`<i class="mk">${p.s}</i>`}${o.x||''}</figure>`}
+  photo(id,o={}){const p=this.p(id);if(!p)return'';return`<figure class="ft ${o.cls||''}" data-p="${p.id}" style="--r:${o.r??p.r}deg;--c:${p.c}"><div class="im">${p.face?`<img src="${p.face}" alt="">`:`<b class="ini">${esc(p.n[0]||'?')}</b>`}</div>${this.lz&&!o.nc?complem(this.lz,this.P.indexOf(p)):''}${o.nn?'':`<figcaption>${esc(p.n)}</figcaption>`}${o.nn?'':`<i class="mk">${p.s}</i>`}${o.x||''}</figure>`}
   chip(id,j){const p=this.p(id);return p?`<span class="chip${j?' jk':''}" style="--c:${p.c}">${j?XURO:''}${esc(p.n)}</span>`:''}
   pic(src,o={}){return`<figure class="ft pic ${o.cls||''}" style="--r:${o.r??rot()}deg;--c:#fff"><div class="im" ${o.ar?`style="aspect-ratio:${o.ar}"`:''}>${src?`<img src="${src}" alt="">`:''}</div>${o.l?`<b class="let">${o.l}</b>`:''}${o.cap?`<figcaption>${o.cap}</figcaption>`:''}${o.x||''}</figure>`}
   who(p,q){return`<div class="who">${this.photo(p.id,{cls:'big',nn:1})}<div><p class="ab">${tx('about',{n:esc(p.n)})}</p><h1>${esc(q)}</h1></div></div>`}
-  gn(p){return p.g&&!this.asking?`<em class="gn">${p.gj?XURO:''}+${p.g}</em>`:''}
+  gn(p){return p.g&&!this.asking?`<em class="gn">${p.gj?XURO:''}${p.g>0?'+':''}${p.g}</em>`:''}
   foot(){if(this.ph==='lobby'||this.ph==='end'){this.feet.innerHTML='';return}
     this.feet.classList.toggle('mm',this.P.length>8);this.feet.classList.toggle('es',!!this.asking);this.feet.innerHTML=this.P.map(p=>`<div class="fp ${this.ans[p.id]?'ok':''} ${p.on?'':'off'}" style="--c:${p.c}">${p.face?`<img src="${p.face}" alt="">`:`<b>${esc(p.n[0])}</b>`}${this.gn(p)}<span>${esc(p.n)}</span></div>`).join('');
     if(this.tv.classList.contains('todos'))this.st.querySelectorAll('.wallp>.ft').forEach(f=>{const p=this.p(f.dataset.p);if(!p)return;f.classList.toggle('ok',!!this.ans[p.id]);const g=f.querySelector('.gn'),h=this.gn(p);if(!h)g?.remove();else if(!g){f.insertAdjacentHTML('beforeend',h);const m=f.querySelector('.mk');if(m)m.textContent=p.s}})}
@@ -143,10 +143,11 @@ class Tele{
     j.forEach(x=>{const t=['','','',''],i=IDIOMAS.indexOf(x.lingua);if(i<0||!BANCO[x.fase]||x.fase==='dilema'&&x.texto.split(' / ').length!==2)return;t[i]=x.texto;BANCO[x.fase].push({t,pub:1})})}catch(e){}}
   async play(o){let pl,i0=0;
     this.ph='play';this.toEnd=false;this.dbl=false;this.vz();
-    if(o){pl=o.pl;i0=o.i}else{this.album=[];this.stat={};this.sab={};this.P=this.P.filter(p=>p.on);this.P.forEach(p=>{p.s=0;p.j=3;p.e=1;p.sub=0;p.d=0;p.mi=null});this.mv=0;pl=this.plan().pl;this._pk=0;
+    if(o){pl=o.pl;i0=o.i}else{this.album=[];this.stat={};this.sab={};this.P=this.P.filter(p=>p.on);this.P.forEach(p=>{p.s=0;p.j=3;p.e=1;p.sub=0;p.d=0;p.mi=null});this.mv=0;this.lu=null;this.vis=[];this.ino=0;pl=this.plan().pl;this.lus=lugares(this.cfg,pl.length,this.used);this._pk=0;
       this.bg();this.foot();this.corner();this.scr={k:this.scr.k+1,kind:'look'};this.push();this.show(`<div class="wallp" ${ancho(this.P.length,11)}>${this.P.map(p=>this.photo(p.id)).join('')}</div>`);this.com('inicio','',100);await this.wait(4200);if(this.cfg.mis&&!this.dead&&!this.toEnd)await this.misIni()}
     for(let n=i0;n<pl.length;n++){const b=pl[n];if(this.dead)return;if(this.toEnd||this.on().length<2)break;this.snap(pl,n);
-      const ev=n>0&&n%3===2&&!b.last&&this.on().length>2?await this.suceso():null;this.dbl=!!b.last||ev?.k==='dobre';this.P.forEach(p=>p.b0=p.s);await this.intro(b.k,b.last);
+      const lg=this.lus?.find(c=>n>=c.a&&n<=c.z);if(lg&&n===lg.a)await this.chega(lg.k);else if(lg)this.lu=lg.k;
+      let ev=null;if(lg&&n===lg.i&&this.on().length>2)await this.evLugar(lg.k);else if(n>0&&n%3===2&&!b.last&&n!==lg?.a&&this.on().length>2)ev=await this.suceso();if(this.dead)return;if(this.toEnd)break;this.dbl=!!b.last||ev?.k==='dobre';this.P.forEach(p=>p.b0=p.s);await this.intro(b.k,b.last);
       for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++){this.cero();await this['f_'+b.k]()}
       if(this.tro)this.troca(ev.A,ev.B);if(ev&&!this.toEnd&&!this.dead)await this.remate(ev);this.scr={k:this.scr.k+1,kind:'look'};
       if(!b.last&&!this.toEnd&&n%2===1)await this.rank()}
@@ -154,7 +155,7 @@ class Tele{
   async intro(k,last){this.cero();this.bg(k);const f=FASES[k];this.scr={k:this.scr.k+1,kind:'look',f:k};this.foot();this.corner();this.push();this.sfx('intro');
     this.show(`<div class="intro fa">${obx(k)}<div><h1>${f.n[LG]}</h1><p>${f.h[LG]}</p>${last?`<p class="lst">${tx('last')}</p>`:''}</div></div>`);VOZ.say('fase_'+k,(f.n[LG]+'. '+f.h[LG]).replace('?.','?'));await this.wait(4500);if(last){this.com('final','',0);await this.wait(3000)}}
   async rank(){this.cero();this.bg('rank');const o=[...this.P].sort((a,b)=>b.s-a.s),mx=Math.max(1,o[0].s),nm=this.P.filter(p=>p.mi?.v).length;this.sfx('intro');
-    this.show(`<h2>${tx('rank')}</h2><div class="rk">${o.map(p=>`<div class="rr" style="--c:${p.c}">${this.photo(p.id,{nn:1,r:0})}<b>${esc(p.n)}</b><i style="width:${8+p.s/mx*62}%"></i><em>${p.s}</em></div>`).join('')}</div>${this.P.some(p=>p.mi)?`<p class="qs">${tx('misS',{n:nm,m:this.P.filter(p=>p.mi).length})}</p>`:''}`);this.P.forEach(p=>p.d=0);this.com(nm>(this.mv||0)?'raro':'rango',o[0].n);this.mv=nm;await this.wait(6500)}
+    this.show(`<h2>${tx('rank')}</h2><div class="rk">${o.map(p=>`<div class="rr" style="--c:${p.c}">${this.photo(p.id,{nn:1,r:0})}<b>${esc(p.n)}</b><i style="width:${8+Math.max(0,p.s)/mx*62}%"></i><em>${p.s}</em></div>`).join('')}</div>${this.P.some(p=>p.mi)?`<p class="qs">${tx('misS',{n:nm,m:this.P.filter(p=>p.mi).length})}</p>`:''}`);this.P.forEach(p=>p.d=0);this.com(nm>(this.mv||0)?'raro':'rango',o[0].n);this.mv=nm;await this.wait(6500)}
   // con moita xente, no resultado saen só as persoas votadas
   rv(on,t,k){return on.length<7?on:on.filter(p=>t[p.id]||p.id===k)}
   tally(a,f){const r={};for(const id in a){const ks=f?f(a[id].v):[a[id].v];ks.forEach(k=>(r[k]=r[k]||[]).push(id))}return r}
@@ -283,7 +284,7 @@ class Tele{
     const G=[];for(const c of C)if(c.by.length){const w=await join3(c.s);G.push({by:[...new Set(c.by)],img:w,ar:'1/2',cap:name});}
     for(const g of G){if(this.toEnd)break;this.show(`<div class="unr">${this.pic(g.img,{ar:'1/2',r:0,cls:'roll'})}</div>`);this.sfx('roll');await this.wait(5200)}
     if(this.toEnd)return;await this.gallery(name,G,false,true,true)}
-  async fin(){this.toEnd=false;this.skip=false;this.dbl=false;this.bg('album');const o=[...this.P].sort((a,b)=>b.s-a.s),top=k=>{const s=this.stat[k]||{},b=Object.keys(s).sort((x,y)=>s[y]-s[x])[0];return b&&s[b]?b:null};
+  async fin(){this.lu=null;this.toEnd=false;this.skip=false;this.dbl=false;this.bg('album');const o=[...this.P].sort((a,b)=>b.s-a.s),top=k=>{const s=this.stat[k]||{},b=Object.keys(s).sort((x,y)=>s[y]-s[x])[0];return b&&s[b]?b:null};
     this.scr={k:this.scr.k+1,kind:'look'};this.push();this.sfx('intro');
     this.show(`<div class="intro"><h1>${tx('end')}</h1></div>`);this.com('fin','',300);try{sessionStorage.removeItem('dqvs-partida')}catch(e){}await this.wait(4500);if(this.dead)return;
     const aw=['know','lie','art','star','open'].map(k=>[k,top(k)]).filter(x=>x[1]&&this.p(x[1]));
@@ -293,7 +294,7 @@ class Tele{
       sb.forEach(([p,x])=>this.album.push({tx:x.a,cap:x.q+' · '+p.n}));this.com('apren','',200);await this.wait(5500+sb.length*1500);if(this.dead)return}
     this.bg('rank');for(const[k,id]of aw){VOZ.say('premio_'+k,tx('aw_'+k)+(VOZ.pack().length?'':': '+this.p(id).n));this.show(`<div class="duo one">${this.photo(id,{cls:'big win'})}</div><h1 class="q">${tx('aw_'+k)}</h1>`);this.sfx('rev');await this.wait(3800);if(this.dead)return}
     this.show(`<div class="pod">${[1,0,2].map(i=>o[i]?`<div class="pp p${i}">${this.photo(o[i].id,{cls:i?'':'win'})}<div style="--c:${o[i].c}"><b>${i+1}</b><em>${o[i].s}</em></div></div>`:'').join('')}</div>`);this.sfx('fan');await this.wait(8000);if(this.dead)return;
-    this.ph='end';this.bg('album');this.com('adeus');this.foot();this.push();this.corner();
+    this.ph='end';this.bg('album');this.recordos(o);this.com('adeus');this.foot();this.push();this.corner();
     this.show(`<div class="alb"><h2>${tx('album')}</h2>${this.demo||!this.album.some(a=>a.img)?'':`<button class="btn sv">${tx('save')}</button>`}<div class="roller"><div class="rin">${this.album.map(a=>a.img?this.pic(a.img,{ar:a.ar,cap:esc(a.cap)}):`<div class="li"><b>${esc(a.tx)}</b><small>${esc(a.cap)}</small></div>`).join('')||''}</div></div>
       <div class="rk mini">${o.map((p,i)=>`<div class="rr" style="--c:${p.c}"><b>${i+1}. ${esc(p.n)}</b><em>${p.s}</em></div>`).join('')}</div></div>`);
     const s=this.st.querySelector('.sv');if(s)s.onclick=()=>this.saveAlbum();
@@ -305,7 +306,7 @@ class Tele{
   // ---- son
   sfx(k){if(this.mute)return;try{const A=this.ac=this.ac||new(window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended'){A.resume();}
     const n=(f,t,d,ty='triangle',v=.12)=>{const o=A.createOscillator(),g=A.createGain(),T=A.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,T);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.012);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g).connect(A.destination);o.start(T);o.stop(T+d+.02)};
-    ({in:()=>[392,587].forEach((f,i)=>n(f,i*.09,.25)),pop:()=>n(520+Math.random()*300,0,.1,'sine',.1),tic:()=>n(880,0,.06,'square',.04),intro:()=>[262,330,392,523].forEach((f,i)=>n(f,i*.1,.35)),rev:()=>[523,659,784,1047].forEach((f,i)=>n(f,i*.06,.5)),roll:()=>[...Array(9)].forEach((_,i)=>n(220+i*30,i*.45,.12,'square',.03)),fan:()=>[523,523,523,698,880,784,880,1047].forEach((f,i)=>n(f,[0,.14,.28,.42,.7,.98,1.120,1.260][i],i>6?1.2:.3))})[k]?.()}catch(e){}}
+    ({in:()=>[392,587].forEach((f,i)=>n(f,i*.09,.25)),campa:()=>{n(392,0,1.6,'sine',.2);n(784,0,1.1,'sine',.1);n(1050,0,.7,'triangle',.05)},pop:()=>n(520+Math.random()*300,0,.1,'sine',.1),tic:()=>n(880,0,.06,'square',.04),intro:()=>[262,330,392,523].forEach((f,i)=>n(f,i*.1,.35)),rev:()=>[523,659,784,1047].forEach((f,i)=>n(f,i*.06,.5)),roll:()=>[...Array(9)].forEach((_,i)=>n(220+i*30,i*.45,.12,'square',.03)),fan:()=>[523,523,523,698,880,784,880,1047].forEach((f,i)=>n(f,[0,.14,.28,.42,.7,.98,1.120,1.260][i],i>6?1.2:.3))})[k]?.()}catch(e){}}
   kill(){this.dead=true;VOZ.stop();clearInterval(this.iv);this.bus.off()}
 }
 // imaxes auxiliares

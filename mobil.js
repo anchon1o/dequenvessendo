@@ -14,7 +14,7 @@ class Mobil{
     this.sair=o.sair;this.join()}
   $(s){return this.bd.querySelector(s)}
   hi(){return this.bus.send({t:'hi',id:this.id,n:this.n,face:this.face})}
-  fondo(){const s=this.in&&this.s;pintaFondo(this.mo,s?s.cu:'',s?s.sk||'b':'b')}
+  fondo(){const s=this.in&&this.s;pintaFondo(this.mo,s?s.cu:'',s?s.sk||'b':'b',s?s.lu:null)}
   me(){return this.s?.pl.find(p=>p.id===this.id)}
   col(){this.mo.style.setProperty('--c',this.me()?.c||'#F7C331')}
   // ---- entrada
@@ -68,9 +68,9 @@ class Mobil{
     else if(m.t==='img'){this.imgs={[m.key]:m.img};if(this.wimg&&this.scr?.k===m.key)this.render(true)}
     else if(m.t==='th'){if(this.ths?.k!==m.k)this.ths={k:m.k,l:[]};this.ths.l[m.i]=m.img;if(this.scr?.k===m.k){const e=this.bd.querySelector(`.os [data-i="${m.i}"] .th`);if(e)e.innerHTML=`<img src="${m.img}" alt="">`}}
     else if(m.t==='spy'){const e=this.$('.spy');if(e&&this.scr?.k===m.k){e.textContent=m.r.length?tx('spy1')+' '+m.r.map(x=>x[0]+' '+x[1]).join(', '):tx('spy0');if(m.r.length)this.$('.ey')?.remove()}}
-    else if(m.t==='mis')this.misGot(m.m);
+    else if(m.t==='mis')this.misGot(m.m);else if(m.t==='rec'){this.rc=m.r;this.key='';if(this.s)this.render()}
     else if(m.t==='full'){this.in=false;this.join()}
-    else if(m.t==='st'){this.ls=Date.now();this.s=m;if(m.lang!==LG&&!this.demo)setLG(m.lang);if(!this.in)return;
+    else if(m.t==='st'){this.ls=Date.now();if(m.ph==='play'&&this.s?.ph!=='play')this.rc=null;this.s=m;if(m.lang!==LG&&!this.demo)setLG(m.lang);if(!this.in)return;
       if(!this.me()){if(Date.now()-(this.lh||0)>3000){this.lh=Date.now();this.hi()}return}
       this.end=Date.now()+m.left;this.lost();this.render()}}
   lost(){const l=this.in&&this.s&&Date.now()-(this.ls||0)>13000;this.mo.classList.toggle('lost',!!l);this.mo.dataset.lost=tx('lost')}
@@ -86,31 +86,31 @@ class Mobil{
   wait(t,sub,k,cb){this.bd.className='bd wt';this.bd.innerHTML=`<div>${k&&OBX[k]?obx(k):''}<h2>${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${cb?`<button class="btn alt ch">${tx('change')}</button>`:''}</div><p class="gan" aria-live="polite"></p>`;this.gan();
     if(cb)this.$('.ch').onclick=cb}
   // o que gañaches nesta rolda
-  gan(){const e=this.$('.gan'),p=this.me();if(!e||!p)return;const g=this.s.ask?0:p.g;if(e.dataset.g==g)return;e.dataset.g=g;e.textContent=g?'+'+g:''}
+  gan(){const e=this.$('.gan'),p=this.me();if(!e||!p)return;const g=this.s.ask?0:p.g;if(e.dataset.g==g)return;e.dataset.g=g;e.textContent=g?(g>0?'+':'')+g:''}
   send(v,j){this.stop();this.snt=true;const k=this.scr.k,f=async()=>{const ok=await this.bus.send({t:'a',id:this.id,k,v,j});if(!ok&&this.scr.k===k)f()};f();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}this.last={k,v};this.un=null;this.enviado()}
-  enviado(){const c=this.scr;this.wait(tx('sent'),tx('look'),FASES[c.f]?c.f:c.o,()=>{this.bus.send({t:'un',id:this.id,k:c.k});this.un=c.k;this.snt=false;this.render(true)})}
+  enviado(){const c=this.scr;this.wait(tx('sent'),tx('look'),FASES[c.f]?c.f:c.o,c.kind==='uvas'?null:()=>{this.bus.send({t:'un',id:this.id,k:c.k});this.un=c.k;this.snt=false;this.render(true)})}
   render(force){const S=this.s,c=S.scr;this.col();
     if(S.ph==='lobby'||S.ph==='end'){const vip=S.vip===this.id,k='L'+S.ph+vip+LG+JSON.stringify([S.cfg,S.voz,S.plan,S.pl.filter(p=>p.on).length]);if(k===this.key)return;
       if(document.activeElement?.id==='oq'){return}this.key=k;this.scr=null;this.volta=null;this.fondo();this.head();return vip?this.vip():this.lob()}
-    const key='P'+c.k+S.sk;if(key===this.key&&!force){const p=this.me(),e=this.hd.querySelector('em');if(e)e.textContent=p.s;this.gan();return}
+    const key='P'+c.k+S.sk+S.lu;if(key===this.key&&!force){const p=this.me(),e=this.hd.querySelector('em');if(e)e.textContent=p.s;this.gan();return}
     this.stop();this.key=key;this.scr=c;this.wimg=0;const m=this.mo.querySelector('.menu');if(m)m.remove();if(S.ask&&!(c.only&&!c.only.includes(this.id)))this.mo.querySelector('.msh')?.remove();this.head();this.misAbr();
     this.snt=S.done.includes(this.id)&&this.un!==c.k;
     const f=FASES[c.f],ob=f?c.f:c.o;this.fondo(ob);this.volta=null;
     if(this.snt&&S.ask)return this.enviado();
-    if(!S.ask||c.kind==='look'||(c.only&&!c.only.includes(this.id)))return this.wait(f&&c.kind==='look'?f.n[LG]:tx('look'),f&&c.kind==='look'?f.h[LG]:'',ob);
+    if(!S.ask||c.kind==='look'||(c.only&&!c.only.includes(this.id)))return c.lg?this.wait(LUG[c.lg].n[LG],LUG[c.lg].f[LG]):this.wait(f&&c.kind==='look'?f.n[LG]:tx('look'),f&&c.kind==='look'?f.h[LG]:'',ob);
     this['k_'+c.kind](c)}
-  lob(){const S=this.s,v=S.pl.find(p=>p.id===S.vip);this.bd.className='bd lb';this.bd.innerHTML=`${VECINA()}<p>${S.ph==='end'?tx('end'):tx('vipW',{n:esc(v?.n||'')})}</p>`+(S.ph==='end'?'<div class="pf"></div>':'')+this.ownH();if(S.ph==='end')propor(this.$('.pf'),this.n);this.ownB()}
+  lob(){const S=this.s,v=S.pl.find(p=>p.id===S.vip);this.bd.className='bd lb';this.bd.innerHTML=`${VECINA()}<p>${S.ph==='end'?tx('end'):tx('vipW',{n:esc(v?.n||'')})}</p>`+this.recH()+(S.ph==='end'?'<div class="pf"></div>':'')+this.ownH();if(S.ph==='end')propor(this.$('.pf'),this.n);this.ownB();this.recB()}
   ownH(){return this.demo||this.ow>1||this.s.ph==='end'?'':`<div class="own"><label for="oq">${tx('ownq')}</label><div class="row"><input id="oq" maxlength="80" placeholder="${tx('ownp')}"><button class="btn alt oqb">${tx('send')}</button></div><p class="okm"></p></div>`}
   ownB(){const b=this.$('.oqb');if(b)b.onclick=()=>{const i=this.$('#oq'),q=i.value.trim();if(q.length<6)return;this.ow=(this.ow||0)+1;this.bus.send({t:'own',id:this.id,q});i.value='';i.blur();this.$('.okm').textContent=tx('ownok')}}
   vip(){const S=this.s,c=S.cfg,n=S.pl.filter(p=>p.on).length,set=o=>this.bus.send({t:'cfg',id:this.id,cfg:o}),b=(k,v,t)=>`<button data-k="${k}" data-v="${v}" class="${String(c[k])===String(v)?'on':''}">${t}</button>`;
     this.bd.className='bd vp';this.bd.innerHTML=`<h3>${tx('time')}</h3><div class="seg">${[10,15,30,45,60].map(m=>b('min',m,m+' min')).join('')}</div>
       <div class="seg two">${b('mode','ice',tx('ice'))}${b('mode','pals',tx('pals'))}</div>
       <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['mic','iMic'],['act','iAct'],['mis','iMis'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
-      <div class="seg tm">${[['mix','tMix'],['a','tA'],['b','tB'],['c','tC']].map(([v,t])=>b('tema',v,tx(t))).join('')}</div>
+      <div class="sel2">${[['tema','tEs',[['mix','tMix'],['a','tA'],['b','tB'],['c','tC']].map(([v,t])=>[v,tx(t)])],['lug','tLu',[['auto',tx('luAuto')],['nadal',tx('luNadal')],...LUOUT.concat(LUNADAL).map(k=>[k,LUG[k].n[LG]]),['non',tx('luNon')]]]].map(([k,t,O])=>`<label><small>${tx(t)}</small><select data-s="${k}">${O.map(([v,n])=>`<option value="${v}" ${c[k]===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div>
       <p class="pln">${n<3?tx('need3'):S.plan?tx('plan',{b:S.plan.b,m:S.plan.min})+(S.plan.turns?'. '+tx('turns',{k:S.plan.turns===1?tx('once'):tx('times',{n:S.plan.turns})}):''):''}</p>
-      <button class="btn go" ${n<3?'disabled':''}>${tx(S.ph==='end'?'again':'start')}</button>${this.ownH()}`;
+      ${this.recH()}<button class="btn go" ${n<3?'disabled':''}>${tx(S.ph==='end'?'again':'start')}</button>${this.ownH()}`;
     this.bd.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>set({[e.dataset.k]:e.dataset.k==='min'?+e.dataset.v:e.dataset.v}));
-    this.bd.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>set({[e.dataset.g]:!c[e.dataset.g]}));
+    this.bd.querySelectorAll('[data-s]').forEach(e=>e.onchange=()=>set({[e.dataset.s]:e.value}));this.recB();this.bd.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>set({[e.dataset.g]:!c[e.dataset.g]}));
     this.$('.go').onclick=()=>this.bus.send({t:'start',id:this.id});this.ownB()}
   // ---- respostas
   q(c){const me=c.who===this.id||c.duo?.includes(this.id);return`<div class="qq">${c.note||me&&c.me?`<p class="nt ${me&&c.me?'mine':''}">${esc(me&&c.me?c.me:c.note)}</p>`:''}${c.q?`<h2>${esc(c.q)}</h2>`:''}${c.priv?.[this.id]?`<p class="pv">${c.pl?`<small>${esc(c.pl)}</small>`:''}${esc(c.priv[this.id])}</p>`:''}</div>`}
