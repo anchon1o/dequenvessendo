@@ -22,7 +22,7 @@ fase_palabra.mp3	Una sola palabra. Una persona adivina con las pistas del resto.
 fase_telepa.mp3	Telepatía. Escribid todos la misma palabra, sin hablar. Cuanta más gente coincida, más puntos.
 fase_tieu.mp3	Tú o yo. Dos personas contestan por separado. ¿Coincidirán?
 fase_carrete.mp3	De mi carrete. Busca una foto en tu móvil. Después adivinamos de quién es.
-fase_gale.mp3	Enseña eso. Busca en tu móvil la foto que te pedimos. Después preguntamos sobre ella.
+fase_gale.mp3	Enseña eso. Trae una foto, o dibújala. Después preguntamos sobre ella.
 parte_0.mp3	Dibuja la cabeza
 parte_1.mp3	Dibuja el cuerpo
 parte_2.mp3	Dibuja las piernas
@@ -35,77 +35,54 @@ lugar_bar.mp3	El bar de la esquina. Una y nos vamos, dijeron. Hace cuatro horas
 lugar_camping.mp3	El camping. Alguien quedó en traer el martillo. Nadie trajo el martillo
 lugar_aula.mp3	Vuelta al aula. Sentaos donde os sentabais siempre, que así os veo bien
 lugar_asc.mp3	El ascensor parado. El técnico dice que tarda diez minutos. Dijo lo mismo ayer
-gale_pais_0.mp3	¿Quién se perdería aquí en la primera media hora?
-gale_pais_1.mp3	¿Quién aguantaría un mes viviendo aquí, sin cobertura?
-gale_pais_2.mp3	¿Cuánto le gustaría volver mañana mismo?
-gale_pais_3.mp3	Aquí, mejor, Ir en solitario, o Ir con gente
-gale_pais_4.mp3	Título de la película que se rueda aquí
-gale_pais_5.mp3	¿Dónde se hizo esta foto?
-gale_edif_0.mp3	¿Quién viviría aquí sin quejarse nunca?
-gale_edif_1.mp3	¿A quién echarían de aquí por hacer ruido?
-gale_edif_2.mp3	¿Qué nota le pone como sitio para vivir?
-gale_edif_3.mp3	Con este edificio haría, Un museo, o Un hotel
-gale_edif_4.mp3	El anuncio para venderlo, en una frase
-gale_edif_5.mp3	¿Por qué le hizo una foto?
-gale_grup_0.mp3	¿Quién de nosotros encajaría mejor en este grupo?
-gale_grup_1.mp3	¿Quién acabaría liderando a esta gente en diez minutos?
-gale_grup_2.mp3	¿Cuánto le apetece volver a juntar a este grupo?
-gale_grup_3.mp3	Con esta gente, mejor, Una cena larga, o Un viaje corto
-gale_grup_4.mp3	El nombre de este grupo si fueran una orquesta
-gale_grup_5.mp3	¿Qué pasó justo después de esta foto?
-gale_pers_0.mp3	¿Con quién de nosotros se llevaría mejor?
-gale_pers_1.mp3	¿Quién se parece más, sin querer?
-gale_pers_2.mp3	¿Cuánto le contaría un secreto a esta persona?
-gale_pers_3.mp3	Esta persona es más de, Hablar, o Escuchar
-gale_pers_4.mp3	¿Qué está pensando en esta foto?
-gale_pers_5.mp3	¿De qué se conocen?
-gale_self_0.mp3	¿Quién tardaría más en hacer este selfi?
-gale_self_1.mp3	¿Qué nota se pone en esta foto?
-gale_self_2.mp3	¿Cuántas fotos tuvo que hacer para que saliera esta?
-gale_self_3.mp3	Esta foto es para, El perfil, o Que no la vea nadie
-gale_self_4.mp3	El texto que le pondría un influencer
-gale_self_5.mp3	¿Adónde iba ese día?
-gale_anim_0.mp3	¿Quién sería este animal en otra vida?
-gale_anim_1.mp3	¿A quién le haría más caso este animal?
-gale_anim_2.mp3	¿Cuánto manda este animal?
-gale_anim_3.mp3	Este animal prefiere, Dormir, o Liarla
-gale_anim_4.mp3	¿Qué está pensando ahora mismo?
-gale_anim_5.mp3	¿Cómo se llama, o cómo le llamaría?
-gale_prat_0.mp3	¿Quién se lo comería entero y pediría otro?
-gale_prat_1.mp3	¿Quién le pondría pegas a esto?
-gale_prat_2.mp3	¿Qué nota le pone a este plato?
-gale_prat_3.mp3	Este plato, Lo hizo en casa, o Lo pagó
-gale_prat_4.mp3	El nombre que tendría en un restaurante carísimo
-gale_prat_5.mp3	¿Cuánto costó, o cuánto se tardó en hacerlo?
-gale_obxe_0.mp3	¿Quién lo rompería en menos de una semana?
-gale_obxe_1.mp3	¿Quién se lo llevaría a su casa sin decir nada?
-gale_obxe_2.mp3	¿Cuánto le dolería perderlo?
-gale_obxe_3.mp3	Esto, Fue un regalo, o Lo compró
-gale_obxe_4.mp3	Invéntale otro uso
-gale_obxe_5.mp3	¿De dónde salió?
-gale_viax_0.mp3	¿Quién perdería la maleta en este viaje?
-gale_viax_1.mp3	¿Quién llevaría un horario impreso para este viaje?
-gale_viax_2.mp3	¿Cuánto repetiría este viaje?
-gale_viax_3.mp3	De este viaje se queda con, El sitio, o La compañía
-gale_viax_4.mp3	La postal que mandarías desde aquí
-gale_viax_5.mp3	¿Qué salió mal en este viaje?
-gale_fest_0.mp3	¿Quién se iría al final del todo de esta fiesta?
-gale_fest_1.mp3	¿Quién acabaría durmiendo en una silla aquí?
-gale_fest_2.mp3	¿Qué tal lo pasó, de verdad?
-gale_fest_3.mp3	A la hora de esta foto quería, Quedarse, o Irse a casa
-gale_fest_4.mp3	Lo que sonaba en este momento, inventado
-gale_fest_5.mp3	¿Qué se celebraba?
-gale_vell_0.mp3	¿Quién de nosotros ha cambiado menos desde entonces?
-gale_vell_1.mp3	¿Cuánto le gusta la ropa que llevaba ese día?
-gale_vell_2.mp3	Volvería a esa época, Ahora mismo, o Ni en broma
-gale_vell_3.mp3	El consejo que le darías a quien sale en la foto
-gale_vell_4.mp3	¿Qué quería ser de mayor en aquella época?
-gale_casa_0.mp3	¿Quién se quedaría a vivir en esta casa sin preguntar?
-gale_casa_1.mp3	¿Quién empezaría a ordenar esto nada más entrar?
-gale_casa_2.mp3	¿Cuánto de ordenado está esto un día normal?
-gale_casa_3.mp3	En este rincón, lo que más hace, Descansar, o Trabajar
-gale_casa_4.mp3	El anuncio de este rincón en una web de alquileres
-gale_casa_5.mp3	¿Qué hay justo fuera de la foto?
+foto_luga_0.mp3	¿Quién se quedaría aquí a vivir sin pensarlo?
+foto_luga_1.mp3	¿A quién echarían de este sitio?
+foto_luga_2.mp3	¿Qué nota tiene este sitio para una fiesta?
+foto_luga_3.mp3	En este sitio pasa, Una comedia, o Una de miedo
+foto_luga_4.mp3	El cartel que habría en la entrada
+foto_luga_5.mp3	¿A qué huele aquí? Una palabra
+foto_pais_0.mp3	¿Quién se perdería aquí en la primera media hora?
+foto_pais_1.mp3	¿Quién aguantaría un mes viviendo aquí, sin cobertura?
+foto_pais_2.mp3	¿Cuánto apetece estar aquí ahora mismo?
+foto_pais_3.mp3	Aquí, mejor, Una siesta, o Una caminata
+foto_pais_4.mp3	Título de la película que se rueda aquí
+foto_pais_5.mp3	Algo que llevarías aquí. Una palabra
+foto_edif_0.mp3	¿Quién viviría aquí sin quejarse nunca?
+foto_edif_1.mp3	¿Quién presidiría esta comunidad de vecinos?
+foto_edif_2.mp3	¿Qué nota le ponéis al edificio?
+foto_edif_3.mp3	Con este edificio haría, Un museo, o Un hotel
+foto_edif_4.mp3	El anuncio para venderlo, en una frase
+foto_edif_5.mp3	¿Qué hay en el sótano? Una palabra
+foto_obxe_0.mp3	¿Quién lo rompería en menos de una semana?
+foto_obxe_1.mp3	¿Quién se lo llevaría a su casa sin decir nada?
+foto_obxe_2.mp3	¿Cuánto sirve en una isla desierta?
+foto_obxe_3.mp3	Esto acaba, En el salón, o En el trastero
+foto_obxe_4.mp3	Invéntale otro uso
+foto_obxe_5.mp3	Si hablara, ¿qué diría? Una palabra
+foto_anim_0.mp3	¿Quién sería este animal en otra vida?
+foto_anim_1.mp3	¿A quién le haría más caso este animal?
+foto_anim_2.mp3	¿Cuánto manda este animal en casa?
+foto_anim_3.mp3	Este animal está pensando en, Comer, o Huir
+foto_anim_4.mp3	¿Qué está pensando ahora mismo?
+foto_anim_5.mp3	Ponle nombre. Una palabra
+foto_grup_0.mp3	¿Quién de nosotros encajaría mejor en este grupo?
+foto_grup_1.mp3	¿Quién acabaría liderando a esta gente en diez minutos?
+foto_grup_2.mp3	¿Cuánto de fiar parece esta gente?
+foto_grup_3.mp3	Esta gente va, De fiesta, o De reunión
+foto_grup_4.mp3	El nombre de este grupo si fueran una orquesta
+foto_grup_5.mp3	¿De qué están hablando? Una palabra
+foto_pers_0.mp3	¿Con quién de nosotros se llevaría mejor?
+foto_pers_1.mp3	¿Quién le copiaría la ropa?
+foto_pers_2.mp3	¿Qué nota tiene la pose?
+foto_pers_3.mp3	Con esta cara va a, Pedir un favor, o Confesar algo
+foto_pers_4.mp3	¿Qué está pensando en esta foto?
+foto_pers_5.mp3	¿Qué acaba de decir? Una palabra
+foto_prat_0.mp3	¿Quién se lo comería entero y pediría otro?
+foto_prat_1.mp3	¿Quién le pondría pegas a esto?
+foto_prat_2.mp3	¿Qué nota le ponéis a este plato?
+foto_prat_3.mp3	Este plato pide, Repetir, o Una pizza
+foto_prat_4.mp3	El nombre que tendría en un restaurante carísimo
+foto_prat_5.mp3	¿Qué le falta? Una palabra
 premio_know.mp3	Quien mejor conoce al grupo
 premio_lie.mp3	Quien mejor cuela trolas
 premio_art.mp3	Artista de la mesa

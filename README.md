@@ -80,7 +80,7 @@ Os mp3 destas preguntas chámanse `fase_lugar_número` (por exemplo, `quen_voda_
 Ao rematar, cada móbil recibe un título propio e pode gardar un cartel coa súa cara, o posto e tres imaxes da noite (`recordos` e `cartel`, en `sitios.js`).
 
 ## Fotos da galería
-En «Ensina iso» (`galeria.js`) cada móbil recibe tres peticións (un animal, un prato, un edificio…), escolle unha foto e o xogo pregunta sobre ela. Hai 12 temas e cinco tipos de pregunta; engádense nas listas de `GALE`.
+En «Ensina iso» (`galeria.js`) cada móbil recibe tres peticións (un lugar, un animal, un prato…) e escolle como traer a imaxe: da galería, feita no momento, debuxada ou posta polo xogo (`imaxeXogo`). Ninguén ten que dar permisos para xogar, e se ninguén trae nada, pon o xogo as que falten. As preguntas (`GALE`) teñen que poder contestarse só mirando a imaxe, sen saber nada de quen a trouxo.
 
 As fotos redúcense no móbil (así pérdense tamén a localización e os demais datos ocultos), van cifradas ata a tele e só están na memoria da partida: non entran no álbum que se garda, nin nos recordos, nin na copia para recuperar a partida.
 
