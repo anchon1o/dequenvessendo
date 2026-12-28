@@ -86,3 +86,6 @@ As fotos redúcense no móbil (así pérdense tamén a localización e os demais
 
 ## Cifrado
 Todo o que vai entre móbiles e tele pasa por Supabase Realtime cifrado con AES-GCM (`rede.js`). A tele crea unha chave en cada partida e dálla a cada móbil cun intercambio ECDH; se a tele se recarga, os móbiles pídena outra vez sós.
+
+## Cámara
+`camara.js` leva tres fases: **Caza fotográfica** (saír buscar o que se pide coa cámara), **O espello** (unha persoa pon unha cara e o resto cópiaa) e **Ponlle letra** (textos para fotos que xa saíron nesa partida). En todas se pode pasar da cámara de diante á de atrás, usar os espellos e filtros de `efectos.js` ou debuxar en vez de facer a foto. As preguntas están nos bancos `cazaf` e `meme`, no mesmo ficheiro.

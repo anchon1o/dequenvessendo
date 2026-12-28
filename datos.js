@@ -297,6 +297,11 @@ O que pon na placa da praza que leva o seu nome|Lo que pone en la placa de la pl
 O refrán que inventou sen querer|El refrán que inventó sin querer|El refrany que es va inventar sense voler|Nahi gabe asmatu zuen esaera zaharra
 O curso que daría na universidade|El curso que daría en la universidad|El curs que faria a la universitat|Unibertsitatean emango lukeen ikastaroa
 O que diría o seu can (ou a súa planta) se falase|Lo que diría su perro (o su planta) si hablase|El que diria el seu gos (o la seva planta) si parlés|Bere txakurrak (edo landareak) esango lukeena hitz egingo balu
+O delito polo que acabaría no cárcere|El delito por el que acabaría en la cárcel|El delicte pel qual acabaria a la presó|Kartzelara eramango lukeen delitua
+A escusa que lle daría ao xuíz|La excusa que le daría al juez|L'excusa que donaria al jutge|Epaileari emango liokeen aitzakia
+A mensaxe que mandou ao grupo equivocado|El mensaje que mandó al grupo equivocado|El missatge que va enviar al grup equivocat|Talde okerrera bidali zuen mezua
+O que atoparían na súa casa se entrase a policía|Lo que encontrarían en su casa si entrara la policía|El que trobarien a casa seva si hi entrés la policia|Polizia sartuko balitz, bere etxean aurkituko luketena
+O seu perfil nunha web de citas, nunha frase|Su perfil en una web de citas, en una frase|El seu perfil en un web de cites, en una frase|Bere profila hitzorduen webgune batean, esaldi batean
 `),
 cara:bank(`
 A túa cara na foto do DNI|Tu cara en la foto del DNI|La teva cara a la foto del DNI|Zure aurpegia NANaren argazkian

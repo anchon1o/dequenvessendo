@@ -23,6 +23,9 @@ fase_telepa.mp3	Telepatia. Idatzi denok hitz bera, hitz egin gabe. Zenbat eta je
 fase_tieu.mp3	Zu ala ni. Bi pertsonak nork bere aldetik erantzuten dute. Bat etorriko dira?
 fase_carrete.mp3	Nire argazkietatik. Bilatu argazki bat zure mugikorrean. Gero norena den asmatuko dugu.
 fase_gale.mp3	Erakutsi hori. Ekarri argazki bat, edo marraztu. Gero hari buruz galdetuko dugu.
+fase_cazaf.mp3	Argazki-ehiza. Irten ehizara mugikorrarekin eta ekarri eskatutakoaren argazkia. Onena bozkatzen da.
+fase_espello.mp3	Ispilua. Pertsona batek aurpegi bat jartzen du. Besteek kopiatu. Ondoen egiten duenak irabazten du.
+fase_meme.mp3	Jarri hitzak. Partidako argazki bat agertuko da. Idatzi testu bat eta onena bozkatzen da.
 parte_0.mp3	Marraztu burua
 parte_1.mp3	Marraztu gorputza
 parte_2.mp3	Marraztu hankak
@@ -41,48 +44,85 @@ foto_luga_2.mp3	Zer nota merezi du leku honek festa baterako?
 foto_luga_3.mp3	Leku honetan gertatzen da, Komedia bat, edo Beldurrezko bat
 foto_luga_4.mp3	Sarreran egongo litzatekeen kartela
 foto_luga_5.mp3	Zer usain dago hemen? Hitz bat
+foto_luga_6.mp3	Non ezkutatuko zenuke zerbait hemen?
+foto_luga_7.mp3	Zer gertatu zen hemen bart?
+foto_luga_8.mp3	Hona etortzen da jendea, Lehen hitzordura, Bakeak egitera, Ezkutatzera, edo Doan jatera
+foto_luga_9.mp3	Zein bi pertsona amaituko lirateke hemen oihuka?
 foto_pais_0.mp3	Nor galduko litzateke hemen lehen ordu erdian?
 foto_pais_1.mp3	Nork iraungo luke hilabete hemen bizitzen, estaldurarik gabe?
 foto_pais_2.mp3	Zenbat gogo dago orain bertan hemen egoteko?
 foto_pais_3.mp3	Hemen, hobeto, Siesta bat, edo Ibilaldi bat
 foto_pais_4.mp3	Hemen filmatzen den filmaren izenburua
 foto_pais_5.mp3	Hona ekarriko zenukeen zerbait. Hitz bat
+foto_pais_6.mp3	Non jarriko zenuke denda?
+foto_pais_7.mp3	Hemen galtzen zarenean bidaltzen duzun mezua
+foto_pais_8.mp3	Hemen falta da, Taberna bat, Eserleku bat, Isiltasuna, edo Behi bat
+foto_pais_9.mp3	Zein bi pertsona bidaliko zenituzke hona maparik gabe?
 foto_edif_0.mp3	Nor biziko litzateke hemen inoiz kexatu gabe?
 foto_edif_1.mp3	Nor izango litzateke auzokide elkarte honetako burua?
 foto_edif_2.mp3	Zer nota jartzen diozue eraikinari?
 foto_edif_3.mp3	Eraikin honekin egingo nuke, Museo bat, edo Hotel bat
 foto_edif_4.mp3	Saltzeko iragarkia, esaldi batean
 foto_edif_5.mp3	Zer dago sotoan? Hitz bat
+foto_edif_6.mp3	Nondik sartuko zinateke inork ikusi gabe?
+foto_edif_7.mp3	Zergatik dago itxita 1987tik?
+foto_edif_8.mp3	Hemen bizi da, Familia arrunt bat, Klan bat, Mamu bat, edo Influencer bat
+foto_edif_9.mp3	Zein bi pertsona lirateke etxe honetako auzokiderik txarrenak?
 foto_obxe_0.mp3	Nork hautsiko luke astebete baino lehen?
 foto_obxe_1.mp3	Nork eramango luke etxera ezer esan gabe?
 foto_obxe_2.mp3	Zenbaterako balio du uharte huts batean?
 foto_obxe_3.mp3	Hau amaituko da, Egongelan, edo Trastelekuan
 foto_obxe_4.mp3	Asmatu beste erabilera bat
 foto_obxe_5.mp3	Hitz egingo balu, zer esango luke? Hitz bat
+foto_obxe_6.mp3	Nondik helduko zenioke?
+foto_obxe_7.mp3	Zergatik dago debekatuta hiru herrialdetan?
+foto_obxe_8.mp3	Honek balio du, Bi euro, Ehun euro, Eskatzen dutena, edo Zuri ordaindu behar dizute
+foto_obxe_9.mp3	Zein bi pertsona borrokatuko lirateke honengatik?
 foto_anim_0.mp3	Nor izango litzateke animalia hau beste bizitza batean?
 foto_anim_1.mp3	Nori egingo lioke kasu gehien animalia honek?
 foto_anim_2.mp3	Zenbat agintzen du animalia honek etxean?
 foto_anim_3.mp3	Animalia hau pentsatzen ari da, Jatea, edo Ihes egitea
 foto_anim_4.mp3	Zer ari da pentsatzen orain bertan?
 foto_anim_5.mp3	Jarri izena. Hitz bat
+foto_anim_6.mp3	Nondik laztanduko zenuke?
+foto_anim_7.mp3	Atxilotu berri dute. Zer egin du?
+foto_anim_8.mp3	Pertsona balitz, animalia hau izango litzateke, Nagusia, Artista, Politikaria, edo Influencerra
+foto_anim_9.mp3	Zein bi pertsonak galduko lukete egun bat baino lehen?
 foto_grup_0.mp3	Gutako nor sartuko litzateke hobekien talde honetan?
 foto_grup_1.mp3	Nork gidatuko luke jende hau hamar minututan?
 foto_grup_2.mp3	Zenbateraino dirudi fidagarria jende honek?
 foto_grup_3.mp3	Jende hau doa, Festara, edo Bilerara
 foto_grup_4.mp3	Talde honen izena orkestra bat balitz
 foto_grup_5.mp3	Zertaz ari dira? Hitz bat
+foto_grup_6.mp3	Seinalatu nork agintzen duen hemen
+foto_grup_7.mp3	Seinalatu inork gonbidatu ez zuena
+foto_grup_8.mp3	Elkarrekin atxilotu dituzte. Zer egin zuten?
+foto_grup_9.mp3	Talde hau da, Banda bat, Sekta bat, Bulego bat, edo Familia bat
+foto_grup_10.mp3	Gutako zein bi pertsona datoz hobekien argazki honetan?
+foto_grup_11.mp3	Gutako zein bi pertsonak lapurtuko liekete diru-zorroa?
+foto_grup_12.mp3	Gutako nor botako lukete talde honetatik?
 foto_pers_0.mp3	Gutako norekin konponduko litzateke hobekien?
 foto_pers_1.mp3	Nork kopiatuko lioke arropa?
 foto_pers_2.mp3	Zer nota merezi du poseak?
 foto_pers_3.mp3	Aurpegi horrekin doa, Mesede bat eskatzera, edo Zerbait aitortzera
 foto_pers_4.mp3	Zer ari da pentsatzen argazki honetan?
 foto_pers_5.mp3	Zer esan berri du? Hitz bat
+foto_pers_6.mp3	Kartzelan balego, zergatik izango litzateke?
+foto_pers_7.mp3	Kartzelan duen ezizena
+foto_pers_8.mp3	Epaiketan esango luke, Ez naiz ni izan, Berriro egingo nuke, Nahi gabe izan zen, edo Abokatu bat nahi dut
+foto_pers_9.mp3	Seinalatu salatzen duen xehetasuna
+foto_pers_10.mp3	Gutako zein bi pertsona izango lirateke bere konplizeak?
+foto_pers_11.mp3	Gutako nork eramango lioke ogitarteko bat kartzelara?
 foto_prat_0.mp3	Nork jango luke osorik eta eskatuko luke beste bat?
 foto_prat_1.mp3	Nork jarriko lizkioke eragozpenak honi?
 foto_prat_2.mp3	Zer nota jartzen diozue plater honi?
 foto_prat_3.mp3	Plater honek eskatzen du, Errepikatzea, edo Pizza bat
 foto_prat_4.mp3	Jatetxe garesti batean izango lukeen izena
 foto_prat_5.mp3	Zer falta zaio? Hitz bat
+foto_prat_6.mp3	Nondik hasiko zinateke?
+foto_prat_7.mp3	Izar bakarreko iritzia
+foto_prat_8.mp3	Honek zapore hau du, Etxea, Ospitalea, Ezkontza, edo Astelehena
+foto_prat_9.mp3	Zein bi pertsona borrokatuko lirateke azken zatiagatik?
 premio_know.mp3	Taldea ondoen ezagutzen duena
 premio_lie.mp3	Gezurti onena
 premio_art.mp3	Mahaiko artista
@@ -565,6 +605,11 @@ titular_19.mp3	Bere izena daraman plazako plakan jartzen duena
 titular_20.mp3	Nahi gabe asmatu zuen esaera zaharra
 titular_21.mp3	Unibertsitatean emango lukeen ikastaroa
 titular_22.mp3	Bere txakurrak (edo landareak) esango lukeena hitz egingo balu
+titular_23.mp3	Kartzelara eramango lukeen delitua
+titular_24.mp3	Epaileari emango liokeen aitzakia
+titular_25.mp3	Talde okerrera bidali zuen mezua
+titular_26.mp3	Polizia sartuko balitz, bere etxean aurkituko luketena
+titular_27.mp3	Bere profila hitzorduen webgune batean, esaldi batean
 titular_lote_0.mp3	Telebistan dioena, kaba eskuan duela
 titular_noite_0.mp3	Topa egitean dioena, bi kopa sobera edanda
 titular_finde_0.mp3	Bere urtearen laburpena esaldi batean
@@ -911,3 +956,35 @@ partir_bar_0.mp3	Bizitza osoan doan edango duzu, baina…
 partir_camping_0.mp3	Hilabete paradisuan, baina…
 partir_aula_0.mp3	Dena gaindituko duzu ikasi gabe, baina…
 partir_asc_0.mp3	Oraintxe aterako zaitugu hemendik, baina…
+cazaf_0.mp3	Jaten ez den zerbait gorri
+cazaf_1.mp3	Gela honetako gauzarik itsusiena
+cazaf_2.mp3	Aurpegi baten antza duen zerbait
+cazaf_3.mp3	Gela honetako zapatarik ibilienak
+cazaf_4.mp3	Hamar urte baino gehiago hemen daramatzan zerbait
+cazaf_5.mp3	Eskuekin egiten dakizun itzalik onena
+cazaf_6.mp3	Zer den jakin ezin den bezain gertutik ateratako zerbait
+cazaf_7.mp3	Oraintxe salduko zenukeen zerbait
+cazaf_8.mp3	Zuen lehen diskoaren azala
+cazaf_9.mp3	Garestia dirudien baina ez den zerbait
+cazaf_10.mp3	Artelan bat mahai gainean dagoenarekin
+cazaf_11.mp3	Zure eskua animaliarena egiten
+cazaf_12.mp3	Eskura duzun gauzarik alferrikakoena
+cazaf_13.mp3	Krimen baten froga
+cazaf_14.mp3	Jende honek bakarrik ulertuko duen zerbait
+cazaf_15.mp3	Gelako norbait estatua ospetsu bat balitz bezala
+cazaf_16.mp3	Zure profilik onena, behetik ikusita
+cazaf_17.mp3	Inork garbitzen ez duen txoko bat
+cazaf_18.mp3	Etxeko apaingarririk itsusiena
+cazaf_19.mp3	Afaritik geratu dena
+meme_0.mp3	Jarri argazki-oin bat
+meme_1.mp3	Zer gertatzen ari da hemen?
+meme_2.mp3	Hau museo batean dago. Zein da izenburua?
+meme_3.mp3	Liburu baten azala da. Zein da izenburua?
+meme_4.mp3	Zure izebaren iruzkina argazki honetan
+meme_5.mp3	Hau epaiketa bateko froga da. Zer leporatzen da?
+meme_6.mp3	Argazki hau eramango lukeen iragarkia
+meme_7.mp3	Zer gertatu zen segundo bat geroago?
+meme_8.mp3	Argazkilariak esan zuena ikustean
+meme_9.mp3	Amaitu: «Nire aurpegia … denean»
+meme_10.mp3	Argazki honekin egunkariak jarriko lukeen titularra
+meme_11.mp3	Argazki honekin batera doan barkamena

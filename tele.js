@@ -15,7 +15,7 @@ const SUBJ=['dilema','escala','trola'];
 // Reparte as fases segundo tempo, xente e opcións; cada persoa é protagonista as mesmas veces
 function planear(cfg,n){
   let ok=Object.keys(FASES).filter(k=>Object.keys(NEED).every(x=>cfg[x]!==false||!NEED[x].includes(k))&&!((k==='parella'||k==='infil'||k==='palabra')&&n<4));
-  const curta=cfg.min<=15,final=mix(curta?['pinta','gale','gale']:['pinta','pinta','cadaver','relevo']).find(k=>ok.includes(k))||'quen',abre=mix(['cantos','quen','parella','telepa','tieu']).find(k=>ok.includes(k)&&k!==final),heavy=['cara','pinta','relevo','cadaver','carrete','telef','gale'],size={punto:1,partir:1,palabra:n<7?2:1,orde:2,infil:n<7?2:1,reto:2,telef:1,tres:1,son:1,telepa:2,tieu:3,carrete:1,gale:1,quen:3,parella:2,dilema:2,escala:2,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
+  const curta=cfg.min<=15,final=mix(curta?['pinta','gale','espello','cazaf']:['pinta','pinta','cadaver','relevo']).find(k=>ok.includes(k))||'quen',abre=mix(['cantos','quen','parella','telepa','tieu']).find(k=>ok.includes(k)&&k!==final),heavy=['cara','pinta','relevo','cadaver','carrete','telef','gale','cazaf','espello'],size={punto:1,partir:1,palabra:n<7?2:1,orde:2,infil:n<7?2:1,reto:2,telef:1,tres:1,son:1,telepa:2,tieu:3,carrete:1,gale:1,cazaf:1,espello:1,meme:1,quen:3,parella:2,dilema:2,escala:2,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
   const mis=cfg.mis===false?0:cfg.min<15?70:110,T=cfg.min*60-100-mis-lugN(cfg)*62,over=k=>14+(heavy.includes(k)?0:4);
   let bag=[],pl=[{k:abre,n:2}],t=DUR[abre](n)*2+over(abre)+DUR[final](n)*(final==='quen'?3:1)+over(final);
   const slots=()=>pl.reduce((a,b)=>a+(SUBJ.includes(b.k)?b.n:0),0),falta=()=>curta?0:Math.max(0,n-slots());
@@ -33,6 +33,7 @@ function planear(cfg,n){
   while(pl.length>2&&pl[pl.length-1].k===final){const x=pl.pop();pl.splice(pl.length>>1,0,x)}
   // se dúas iguais quedan pegadas, sepáraas
   for(let i=2;i<pl.length;i++)if(pl[i].k===pl[i-1].k){const j=pl.findIndex((b,j)=>j>i&&b.k!==pl[i].k);if(j>0)[pl[i],pl[j]]=[pl[j],pl[i]]}
+  {const m=pl.findIndex(b=>b.k==='meme'),f=pl.findIndex(b=>['cara','cazaf','espello'].includes(b.k));if(m>=0&&f>m){const x=pl.splice(m,1)[0];pl.splice(f,0,x)}}
   pl.push({k:final,n:final==='quen'?3:1,last:true});
   const s=slots();return{pl,min:Math.round((t+100+mis+Math.min(lugN(cfg),pl.length>>1)*62)/60),turns:Math.floor(s/n)}}
 

@@ -23,6 +23,9 @@ fase_telepa.mp3	Telepatia. Escriviu tots la mateixa paraula, sense parlar. Com m
 fase_tieu.mp3	Tu o jo. Dues persones responen per separat. Coincidiran?
 fase_carrete.mp3	Del meu carret. Busca una foto al teu mòbil. Després endevinem de qui és.
 fase_gale.mp3	Ensenya això. Porta una foto, o dibuixa-la. Després preguntem sobre ella.
+fase_cazaf.mp3	Cacera fotogràfica. Surt a caçar amb el mòbil i torna amb una foto del que es demana. Es vota la millor.
+fase_espello.mp3	El mirall. Una persona fa una cara. La resta la copia. Guanya qui la clavi.
+fase_meme.mp3	Posa-hi lletra. Surt una foto de la partida. Escriu-hi un text i es vota el millor.
 parte_0.mp3	Dibuixa el cap
 parte_1.mp3	Dibuixa el cos
 parte_2.mp3	Dibuixa les cames
@@ -41,48 +44,85 @@ foto_luga_2.mp3	Quina nota té aquest lloc per a una festa?
 foto_luga_3.mp3	En aquest lloc hi passa, Una comèdia, o Una de por
 foto_luga_4.mp3	El cartell que hi hauria a l'entrada
 foto_luga_5.mp3	De què fa olor aquí? Una paraula
+foto_luga_6.mp3	On amagaries alguna cosa aquí?
+foto_luga_7.mp3	Què va passar aquí ahir a la nit?
+foto_luga_8.mp3	Aquí s'hi va, De primera cita, A fer les paus, A amagar-se, o A menjar gratis
+foto_luga_9.mp3	Quines dues persones acabarien a crits aquí?
 foto_pais_0.mp3	Qui es perdria aquí la primera mitja hora?
 foto_pais_1.mp3	Qui aguantaria un mes vivint aquí, sense cobertura?
 foto_pais_2.mp3	Quant ve de gust ser aquí ara mateix?
 foto_pais_3.mp3	Aquí, millor, Una migdiada, o Una caminada
 foto_pais_4.mp3	Títol de la pel·lícula que es roda aquí
 foto_pais_5.mp3	Una cosa que portaries aquí. Una paraula
+foto_pais_6.mp3	On muntaries la tenda?
+foto_pais_7.mp3	El missatge que envies quan et perds aquí
+foto_pais_8.mp3	Aquí falta, Un bar, Un banc, Silenci, o Una vaca
+foto_pais_9.mp3	Quines dues persones enviaries aquí sense mapa?
 foto_edif_0.mp3	Qui viuria aquí sense queixar-se mai?
 foto_edif_1.mp3	Qui presidiria aquesta comunitat de veïns?
 foto_edif_2.mp3	Quina nota poseu a l'edifici?
 foto_edif_3.mp3	Amb aquest edifici faria, Un museu, o Un hotel
 foto_edif_4.mp3	L'anunci per vendre'l, en una frase
 foto_edif_5.mp3	Què hi ha al soterrani? Una paraula
+foto_edif_6.mp3	Per on entraries sense que et veiessin?
+foto_edif_7.mp3	Per què és tancat des del 1987?
+foto_edif_8.mp3	Aquí hi viu, Una família normal, Un clan, Un fantasma, o Un influencer
+foto_edif_9.mp3	Quines dues persones serien el pitjor veïnat d'aquesta casa?
 foto_obxe_0.mp3	Qui el trencaria en menys d'una setmana?
 foto_obxe_1.mp3	Qui se l'emportaria a casa sense dir res?
 foto_obxe_2.mp3	Quant serveix en una illa deserta?
 foto_obxe_3.mp3	Això acaba, Al menjador, o Al traster
 foto_obxe_4.mp3	Inventa-li un altre ús
 foto_obxe_5.mp3	Si parlés, què diria? Una paraula
+foto_obxe_6.mp3	Per on l'agafaries?
+foto_obxe_7.mp3	Per què està prohibit en tres països?
+foto_obxe_8.mp3	Això val, Dos euros, Cent euros, El que demanin, o T'han de pagar
+foto_obxe_9.mp3	Quines dues persones es barallarien per això?
 foto_anim_0.mp3	Qui seria aquest animal en una altra vida?
 foto_anim_1.mp3	A qui faria més cas aquest animal?
 foto_anim_2.mp3	Quant mana aquest animal a casa?
 foto_anim_3.mp3	Aquest animal està pensant en, Menjar, o Fugir
 foto_anim_4.mp3	Què està pensant ara mateix?
 foto_anim_5.mp3	Posa-li nom. Una paraula
+foto_anim_6.mp3	Per on l'acariciaries?
+foto_anim_7.mp3	L'acaben de detenir. Què ha fet?
+foto_anim_8.mp3	De persona, aquest animal seria, Cap, Artista, Polític, o Influencer
+foto_anim_9.mp3	Quines dues persones el perdrien en menys d'un dia?
 foto_grup_0.mp3	Qui de nosaltres encaixaria millor en aquest grup?
 foto_grup_1.mp3	Qui acabaria liderant aquesta gent en deu minuts?
 foto_grup_2.mp3	Com de fiar sembla aquesta gent?
 foto_grup_3.mp3	Aquesta gent va, De festa, o De reunió
 foto_grup_4.mp3	El nom d'aquest grup si fossin una orquestra
 foto_grup_5.mp3	De què parlen? Una paraula
+foto_grup_6.mp3	Assenyala qui mana aquí
+foto_grup_7.mp3	Assenyala qui no va convidar ningú
+foto_grup_8.mp3	Els han detingut junts. Què havien fet?
+foto_grup_9.mp3	Aquest grup és, Una banda, Una secta, Una oficina, o Una família
+foto_grup_10.mp3	Quines dues persones de nosaltres peguen més en aquesta foto?
+foto_grup_11.mp3	Quines dues persones de nosaltres els robarien la cartera?
+foto_grup_12.mp3	A qui de nosaltres farien fora d'aquest grup?
 foto_pers_0.mp3	Amb qui de nosaltres s'avindria més?
 foto_pers_1.mp3	Qui li copiaria la roba?
 foto_pers_2.mp3	Quina nota té la posa?
 foto_pers_3.mp3	Amb aquesta cara va a, Demanar un favor, o Confessar alguna cosa
 foto_pers_4.mp3	Què està pensant en aquesta foto?
 foto_pers_5.mp3	Què acaba de dir? Una paraula
+foto_pers_6.mp3	Si fos a la presó, per què seria?
+foto_pers_7.mp3	El seu malnom a la presó
+foto_pers_8.mp3	Al judici diria, No he estat jo, Ho tornaria a fer, Va ser sense voler, o Vull un advocat
+foto_pers_9.mp3	Assenyala el detall que la delata
+foto_pers_10.mp3	Quines dues persones de nosaltres serien els seus còmplices?
+foto_pers_11.mp3	Qui de nosaltres li portaria un entrepà a la presó?
 foto_prat_0.mp3	Qui se'l menjaria sencer i en demanaria un altre?
 foto_prat_1.mp3	Qui hi trobaria pegues?
 foto_prat_2.mp3	Quina nota poseu a aquest plat?
 foto_prat_3.mp3	Aquest plat demana, Repetir, o Una pizza
 foto_prat_4.mp3	El nom que tindria en un restaurant caríssim
 foto_prat_5.mp3	Què hi falta? Una paraula
+foto_prat_6.mp3	Per on començaries?
+foto_prat_7.mp3	La ressenya d'una estrella
+foto_prat_8.mp3	Això té gust de, Casa, Hospital, Casament, o Dilluns
+foto_prat_9.mp3	Quines dues persones es barallarien per l'últim tros?
 premio_know.mp3	Qui millor coneix el grup
 premio_lie.mp3	Qui millor cola mentides
 premio_art.mp3	Artista de la taula
@@ -565,6 +605,11 @@ titular_19.mp3	El que diu la placa de la plaça que porta el seu nom
 titular_20.mp3	El refrany que es va inventar sense voler
 titular_21.mp3	El curs que faria a la universitat
 titular_22.mp3	El que diria el seu gos (o la seva planta) si parlés
+titular_23.mp3	El delicte pel qual acabaria a la presó
+titular_24.mp3	L'excusa que donaria al jutge
+titular_25.mp3	El missatge que va enviar al grup equivocat
+titular_26.mp3	El que trobarien a casa seva si hi entrés la policia
+titular_27.mp3	El seu perfil en un web de cites, en una frase
 titular_lote_0.mp3	El que declara a la televisió amb el cava a la mà
 titular_noite_0.mp3	El que diu en brindar, amb dues copes de més
 titular_finde_0.mp3	El resum del seu any en una frase
@@ -911,3 +956,35 @@ partir_bar_0.mp3	Beus gratis tota la vida, però…
 partir_camping_0.mp3	Un mes al paradís, però…
 partir_aula_0.mp3	Ho aproves tot sense estudiar, però…
 partir_asc_0.mp3	Et traiem d'aquí ara mateix, però…
+cazaf_0.mp3	Alguna cosa vermella que no es mengi
+cazaf_1.mp3	La cosa més lletja d'aquesta sala
+cazaf_2.mp3	Alguna cosa que sembli una cara
+cazaf_3.mp3	Les sabates amb més vida d'aquesta sala
+cazaf_4.mp3	Alguna cosa que faci més de deu anys que és aquí
+cazaf_5.mp3	La millor ombra que sàpigues fer amb les mans
+cazaf_6.mp3	Alguna cosa tan de prop que no se sàpiga què és
+cazaf_7.mp3	Alguna cosa que vendries ara mateix
+cazaf_8.mp3	La portada del vostre primer disc
+cazaf_9.mp3	Alguna cosa que sembli cara i no ho sigui
+cazaf_10.mp3	Una obra d'art amb el que hi hagi damunt la taula
+cazaf_11.mp3	La teva mà fent d'animal
+cazaf_12.mp3	L'objecte més inútil que tinguis a mà
+cazaf_13.mp3	La prova d'un crim
+cazaf_14.mp3	Alguna cosa que només entengui aquesta gent
+cazaf_15.mp3	Algú de la sala com si fos una estàtua famosa
+cazaf_16.mp3	El teu millor perfil, vist des de baix
+cazaf_17.mp3	Un racó que ningú no neteja
+cazaf_18.mp3	L'adorn amb més mal gust de la casa
+cazaf_19.mp3	El que ha quedat del sopar
+meme_0.mp3	Posa-hi un peu de foto
+meme_1.mp3	Què està passant aquí?
+meme_2.mp3	Això és en un museu. Com es titula?
+meme_3.mp3	És la portada d'un llibre. Quin és el títol?
+meme_4.mp3	El comentari de la teva tia en aquesta foto
+meme_5.mp3	Això és una prova en un judici. De què s'acusa?
+meme_6.mp3	L'anunci que portaria aquesta foto
+meme_7.mp3	Què va passar un segon després?
+meme_8.mp3	El que va dir el fotògraf en veure-la
+meme_9.mp3	Acaba: «La meva cara quan…»
+meme_10.mp3	El titular del diari amb aquesta foto
+meme_11.mp3	La disculpa que acompanya aquesta foto

@@ -23,6 +23,9 @@ fase_telepa.mp3	Telepatía. Escribid todos la misma palabra, sin hablar. Cuanta 
 fase_tieu.mp3	Tú o yo. Dos personas contestan por separado. ¿Coincidirán?
 fase_carrete.mp3	De mi carrete. Busca una foto en tu móvil. Después adivinamos de quién es.
 fase_gale.mp3	Enseña eso. Trae una foto, o dibújala. Después preguntamos sobre ella.
+fase_cazaf.mp3	Caza fotográfica. Sal de caza con el móvil y vuelve con una foto de lo que se pide. Se vota la mejor.
+fase_espello.mp3	El espejo. Una persona pone una cara. El resto la copia. Gana quien la clave.
+fase_meme.mp3	Ponle letra. Sale una foto de la partida. Escríbele un texto y se vota el mejor.
 parte_0.mp3	Dibuja la cabeza
 parte_1.mp3	Dibuja el cuerpo
 parte_2.mp3	Dibuja las piernas
@@ -41,48 +44,85 @@ foto_luga_2.mp3	¿Qué nota tiene este sitio para una fiesta?
 foto_luga_3.mp3	En este sitio pasa, Una comedia, o Una de miedo
 foto_luga_4.mp3	El cartel que habría en la entrada
 foto_luga_5.mp3	¿A qué huele aquí? Una palabra
+foto_luga_6.mp3	¿Dónde esconderías algo aquí?
+foto_luga_7.mp3	¿Qué pasó aquí anoche?
+foto_luga_8.mp3	Aquí se va, De primera cita, A hacer las paces, A esconderse, o A comer gratis
+foto_luga_9.mp3	¿Qué dos personas acabarían a gritos aquí?
 foto_pais_0.mp3	¿Quién se perdería aquí en la primera media hora?
 foto_pais_1.mp3	¿Quién aguantaría un mes viviendo aquí, sin cobertura?
 foto_pais_2.mp3	¿Cuánto apetece estar aquí ahora mismo?
 foto_pais_3.mp3	Aquí, mejor, Una siesta, o Una caminata
 foto_pais_4.mp3	Título de la película que se rueda aquí
 foto_pais_5.mp3	Algo que llevarías aquí. Una palabra
+foto_pais_6.mp3	¿Dónde montarías la tienda?
+foto_pais_7.mp3	El mensaje que mandas cuando te pierdes aquí
+foto_pais_8.mp3	Aquí falta, Un bar, Un banco, Silencio, o Una vaca
+foto_pais_9.mp3	¿A qué dos personas mandarías aquí sin mapa?
 foto_edif_0.mp3	¿Quién viviría aquí sin quejarse nunca?
 foto_edif_1.mp3	¿Quién presidiría esta comunidad de vecinos?
 foto_edif_2.mp3	¿Qué nota le ponéis al edificio?
 foto_edif_3.mp3	Con este edificio haría, Un museo, o Un hotel
 foto_edif_4.mp3	El anuncio para venderlo, en una frase
 foto_edif_5.mp3	¿Qué hay en el sótano? Una palabra
+foto_edif_6.mp3	¿Por dónde entrarías sin que te vieran?
+foto_edif_7.mp3	¿Por qué lleva cerrado desde 1987?
+foto_edif_8.mp3	Aquí vive, Una familia normal, Un clan, Un fantasma, o Un influencer
+foto_edif_9.mp3	¿Qué dos personas serían el peor vecindario de esta casa?
 foto_obxe_0.mp3	¿Quién lo rompería en menos de una semana?
 foto_obxe_1.mp3	¿Quién se lo llevaría a su casa sin decir nada?
 foto_obxe_2.mp3	¿Cuánto sirve en una isla desierta?
 foto_obxe_3.mp3	Esto acaba, En el salón, o En el trastero
 foto_obxe_4.mp3	Invéntale otro uso
 foto_obxe_5.mp3	Si hablara, ¿qué diría? Una palabra
+foto_obxe_6.mp3	¿Por dónde lo cogerías?
+foto_obxe_7.mp3	¿Por qué está prohibido en tres países?
+foto_obxe_8.mp3	Esto vale, Dos euros, Cien euros, Lo que pidan, o Tienen que pagarte
+foto_obxe_9.mp3	¿Qué dos personas se pelearían por esto?
 foto_anim_0.mp3	¿Quién sería este animal en otra vida?
 foto_anim_1.mp3	¿A quién le haría más caso este animal?
 foto_anim_2.mp3	¿Cuánto manda este animal en casa?
 foto_anim_3.mp3	Este animal está pensando en, Comer, o Huir
 foto_anim_4.mp3	¿Qué está pensando ahora mismo?
 foto_anim_5.mp3	Ponle nombre. Una palabra
+foto_anim_6.mp3	¿Por dónde lo acariciarías?
+foto_anim_7.mp3	Acaban de detenerlo. ¿Qué ha hecho?
+foto_anim_8.mp3	De persona, este animal sería, Jefe, Artista, Político, o Influencer
+foto_anim_9.mp3	¿Qué dos personas lo perderían en menos de un día?
 foto_grup_0.mp3	¿Quién de nosotros encajaría mejor en este grupo?
 foto_grup_1.mp3	¿Quién acabaría liderando a esta gente en diez minutos?
 foto_grup_2.mp3	¿Cuánto de fiar parece esta gente?
 foto_grup_3.mp3	Esta gente va, De fiesta, o De reunión
 foto_grup_4.mp3	El nombre de este grupo si fueran una orquesta
 foto_grup_5.mp3	¿De qué están hablando? Una palabra
+foto_grup_6.mp3	Señala a quien manda aquí
+foto_grup_7.mp3	Señala a quien no invitó nadie
+foto_grup_8.mp3	Los han detenido juntos. ¿Qué habían hecho?
+foto_grup_9.mp3	Este grupo es, Una banda, Una secta, Una oficina, o Una familia
+foto_grup_10.mp3	¿Qué dos personas de nosotros pegan más en esta foto?
+foto_grup_11.mp3	¿Qué dos personas de nosotros les robarían la cartera?
+foto_grup_12.mp3	¿A quién de nosotros echarían de este grupo?
 foto_pers_0.mp3	¿Con quién de nosotros se llevaría mejor?
 foto_pers_1.mp3	¿Quién le copiaría la ropa?
 foto_pers_2.mp3	¿Qué nota tiene la pose?
 foto_pers_3.mp3	Con esta cara va a, Pedir un favor, o Confesar algo
 foto_pers_4.mp3	¿Qué está pensando en esta foto?
 foto_pers_5.mp3	¿Qué acaba de decir? Una palabra
+foto_pers_6.mp3	Si estuviera en la cárcel, ¿por qué sería?
+foto_pers_7.mp3	Su mote en la cárcel
+foto_pers_8.mp3	En el juicio diría, No he sido yo, Lo volvería a hacer, Fue sin querer, o Quiero un abogado
+foto_pers_9.mp3	Señala el detalle que la delata
+foto_pers_10.mp3	¿Qué dos personas de nosotros serían sus cómplices?
+foto_pers_11.mp3	¿Quién de nosotros le llevaría un bocadillo a la cárcel?
 foto_prat_0.mp3	¿Quién se lo comería entero y pediría otro?
 foto_prat_1.mp3	¿Quién le pondría pegas a esto?
 foto_prat_2.mp3	¿Qué nota le ponéis a este plato?
 foto_prat_3.mp3	Este plato pide, Repetir, o Una pizza
 foto_prat_4.mp3	El nombre que tendría en un restaurante carísimo
 foto_prat_5.mp3	¿Qué le falta? Una palabra
+foto_prat_6.mp3	¿Por dónde empezarías?
+foto_prat_7.mp3	La reseña de una estrella
+foto_prat_8.mp3	Esto sabe a, Casa, Hospital, Boda, o Lunes
+foto_prat_9.mp3	¿Qué dos personas se pelearían por el último trozo?
 premio_know.mp3	Quien mejor conoce al grupo
 premio_lie.mp3	Quien mejor cuela trolas
 premio_art.mp3	Artista de la mesa
@@ -572,6 +612,11 @@ titular_19.mp3	Lo que pone en la placa de la plaza que lleva su nombre
 titular_20.mp3	El refrán que inventó sin querer
 titular_21.mp3	El curso que daría en la universidad
 titular_22.mp3	Lo que diría su perro (o su planta) si hablase
+titular_23.mp3	El delito por el que acabaría en la cárcel
+titular_24.mp3	La excusa que le daría al juez
+titular_25.mp3	El mensaje que mandó al grupo equivocado
+titular_26.mp3	Lo que encontrarían en su casa si entrara la policía
+titular_27.mp3	Su perfil en una web de citas, en una frase
 titular_lote_0.mp3	Lo que declara en la televisión con el cava en la mano
 titular_noite_0.mp3	Lo que dice al brindar, con dos copas de más
 titular_finde_0.mp3	El resumen de su año en una frase
@@ -918,3 +963,35 @@ partir_bar_0.mp3	Bebes gratis toda la vida, pero…
 partir_camping_0.mp3	Un mes en el paraíso, pero…
 partir_aula_0.mp3	Apruebas todo sin estudiar, pero…
 partir_asc_0.mp3	Te sacamos de aquí ahora mismo, pero…
+cazaf_0.mp3	Algo rojo que no se coma
+cazaf_1.mp3	La cosa más fea de esta sala
+cazaf_2.mp3	Algo que parezca una cara
+cazaf_3.mp3	Los zapatos con más vida de esta sala
+cazaf_4.mp3	Algo que lleve aquí más de diez años
+cazaf_5.mp3	La mejor sombra que sepas hacer con las manos
+cazaf_6.mp3	Algo tan de cerca que no se sepa qué es
+cazaf_7.mp3	Algo que venderías ahora mismo
+cazaf_8.mp3	La portada de vuestro primer disco
+cazaf_9.mp3	Algo que parezca caro y no lo sea
+cazaf_10.mp3	Una obra de arte con lo que haya encima de la mesa
+cazaf_11.mp3	Tu mano haciendo de animal
+cazaf_12.mp3	El objeto más inútil que tengas a mano
+cazaf_13.mp3	La prueba de un crimen
+cazaf_14.mp3	Algo que solo entienda esta gente
+cazaf_15.mp3	Alguien de la sala como si fuera una estatua famosa
+cazaf_16.mp3	Tu mejor perfil, visto desde abajo
+cazaf_17.mp3	Un rincón que nadie limpia
+cazaf_18.mp3	El adorno con peor gusto de la casa
+cazaf_19.mp3	Lo que ha quedado de la cena
+meme_0.mp3	Ponle un pie de foto
+meme_1.mp3	¿Qué está pasando aquí?
+meme_2.mp3	Esto está en un museo. ¿Cómo se titula?
+meme_3.mp3	Es la portada de un libro. ¿Cuál es el título?
+meme_4.mp3	El comentario de tu tía en esta foto
+meme_5.mp3	Esto es una prueba en un juicio. ¿De qué se acusa?
+meme_6.mp3	El anuncio que llevaría esta foto
+meme_7.mp3	¿Qué pasó un segundo después?
+meme_8.mp3	Lo que dijo el fotógrafo al verla
+meme_9.mp3	Acaba: «Mi cara cuando…»
+meme_10.mp3	El titular del periódico con esta foto
+meme_11.mp3	La disculpa que acompaña esta foto

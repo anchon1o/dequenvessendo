@@ -23,6 +23,9 @@ fase_telepa.mp3	Telepatía. Escribide todos a mesma palabra, sen falar. Canta m�
 fase_tieu.mp3	Ti ou eu. Dúas persoas contestan por separado. Coincidirán?
 fase_carrete.mp3	Do meu carrete. Busca unha foto no teu móbil. Despois adiviñamos de quen é.
 fase_gale.mp3	Ensina iso. Trae unha foto, ou debúxaa. Despois preguntamos sobre ela.
+fase_cazaf.mp3	Caza fotográfica. Sae á caza co móbil e volve cunha foto do que se pide. Vótase a mellor.
+fase_espello.mp3	O espello. Unha persoa pon unha cara. O resto cópiaa. Gaña quen a crave.
+fase_meme.mp3	Ponlle letra. Sae unha foto da partida. Escríbelle un texto e vótase o mellor.
 parte_0.mp3	Debuxa a cabeza
 parte_1.mp3	Debuxa o corpo
 parte_2.mp3	Debuxa as pernas
@@ -41,48 +44,85 @@ foto_luga_2.mp3	Que nota ten este sitio para unha festa?
 foto_luga_3.mp3	Neste sitio pasa, Unha comedia, ou Unha de medo
 foto_luga_4.mp3	O cartel que habería na entrada
 foto_luga_5.mp3	A que cheira aquí? Unha palabra
+foto_luga_6.mp3	Onde esconderías algo aquí?
+foto_luga_7.mp3	Que pasou aquí a noite pasada?
+foto_luga_8.mp3	Aquí vaise, De primeira cita, A facer as paces, A agocharse, ou A comer gratis
+foto_luga_9.mp3	Que dúas persoas acabarían a berros aquí?
 foto_pais_0.mp3	Quen se perdería aquí na primeira media hora?
 foto_pais_1.mp3	Quen aguantaría un mes vivindo aquí, sen cobertura?
 foto_pais_2.mp3	Canto apetece estar aquí agora mesmo?
 foto_pais_3.mp3	Aquí, mellor, Unha sesta, ou Unha camiñada
 foto_pais_4.mp3	Título da película que se roda aquí
 foto_pais_5.mp3	Algo que levarías aquí. Unha palabra
+foto_pais_6.mp3	Onde montarías a tenda?
+foto_pais_7.mp3	A mensaxe que mandas cando te perdes aquí
+foto_pais_8.mp3	Aquí falta, Un bar, Un banco, Silencio, ou Unha vaca
+foto_pais_9.mp3	Que dúas persoas mandarías aquí sen mapa?
 foto_edif_0.mp3	Quen viviría aquí sen queixarse nunca?
-foto_edif_1.mp3	Quen sería presidente ou presidenta desta comunidade?
+foto_edif_1.mp3	Quen presidiría esta comunidade?
 foto_edif_2.mp3	Que nota lle poñedes ao edificio?
 foto_edif_3.mp3	Con este edificio faría, Un museo, ou Un hotel
 foto_edif_4.mp3	O anuncio para vendelo, nunha frase
 foto_edif_5.mp3	Que hai no soto? Unha palabra
+foto_edif_6.mp3	Por onde entrarías sen que te visen?
+foto_edif_7.mp3	Por que leva pechado desde 1987?
+foto_edif_8.mp3	Aquí vive, Unha familia normal, Un clan, Unha pantasma, ou Un influencer
+foto_edif_9.mp3	Que dúas persoas serían a peor veciñanza desta casa?
 foto_obxe_0.mp3	Quen o rompería en menos dunha semana?
 foto_obxe_1.mp3	Quen o levaría para a súa casa sen dicir nada?
 foto_obxe_2.mp3	Canto serve nunha illa deserta?
 foto_obxe_3.mp3	Isto acaba, No salón, ou No faiado
 foto_obxe_4.mp3	Invéntalle outro uso
 foto_obxe_5.mp3	Se falase, que diría? Unha palabra
+foto_obxe_6.mp3	Por onde o collerías?
+foto_obxe_7.mp3	Por que está prohibido en tres países?
+foto_obxe_8.mp3	Isto vale, Dous euros, Cen euros, O que pidan, ou Teñen que pagarche
+foto_obxe_9.mp3	Que dúas persoas se pelexarían por isto?
 foto_anim_0.mp3	Quen sería este animal noutra vida?
 foto_anim_1.mp3	A quen lle faría máis caso este animal?
 foto_anim_2.mp3	Canto manda este animal na casa?
 foto_anim_3.mp3	Este animal está a pensar en, Comer, ou Fuxir
 foto_anim_4.mp3	Que está a pensar agora mesmo?
 foto_anim_5.mp3	Ponlle nome. Unha palabra
+foto_anim_6.mp3	Por onde o acariñarías?
+foto_anim_7.mp3	Acaban de detelo. Que fixo?
+foto_anim_8.mp3	De persoa, este animal sería, Xefe, Artista, Político, ou Influencer
+foto_anim_9.mp3	Que dúas persoas o perderían en menos dun día?
 foto_grup_0.mp3	Quen de nós encaixaría mellor neste grupo?
 foto_grup_1.mp3	Quen acabaría liderando esta xente en dez minutos?
 foto_grup_2.mp3	Canto de fiar parece esta xente?
 foto_grup_3.mp3	Esta xente vai, De festa, ou De reunión
 foto_grup_4.mp3	O nome deste grupo se fosen unha orquestra
 foto_grup_5.mp3	De que están a falar? Unha palabra
+foto_grup_6.mp3	Sinala a quen manda aquí
+foto_grup_7.mp3	Sinala a quen non convidou ninguén
+foto_grup_8.mp3	Detivéronos xuntos. Que fixeran?
+foto_grup_9.mp3	Este grupo é, Unha banda, Unha secta, Unha oficina, ou Unha familia
+foto_grup_10.mp3	Que dúas persoas de nós pegan máis nesta foto?
+foto_grup_11.mp3	Que dúas persoas de nós lles roubarían a carteira?
+foto_grup_12.mp3	A quen de nós botarían deste grupo?
 foto_pers_0.mp3	Con quen de nós se levaría mellor?
 foto_pers_1.mp3	Quen lle copiaría a roupa?
 foto_pers_2.mp3	Que nota ten a pose?
 foto_pers_3.mp3	Con esta cara vai, Pedir un favor, ou Confesar algo
 foto_pers_4.mp3	En que está a pensar nesta foto?
 foto_pers_5.mp3	Que acaba de dicir? Unha palabra
+foto_pers_6.mp3	Se estivese no cárcere, por que sería?
+foto_pers_7.mp3	O seu alcume na prisión
+foto_pers_8.mp3	No xuízo diría, Non fun eu, Volveríao facer, Foi sen querer, ou Quero un avogado
+foto_pers_9.mp3	Sinala o detalle que a delata
+foto_pers_10.mp3	Que dúas persoas de nós serían as súas cómplices?
+foto_pers_11.mp3	Quen de nós lle levaría un bocadillo ao cárcere?
 foto_prat_0.mp3	Quen o comería enteiro e pediría outro?
 foto_prat_1.mp3	Quen lle poría pegas a isto?
 foto_prat_2.mp3	Que nota lle poñedes a este prato?
 foto_prat_3.mp3	Este prato pide, Repetir, ou Unha pizza
 foto_prat_4.mp3	O nome que tería nun restaurante carísimo
 foto_prat_5.mp3	Que lle falta? Unha palabra
+foto_prat_6.mp3	Por onde empezarías?
+foto_prat_7.mp3	A reseña dunha estrela
+foto_prat_8.mp3	Isto sabe a, Casa, Hospital, Voda, ou Luns
+foto_prat_9.mp3	Que dúas persoas se pelexarían polo último anaco?
 premio_know.mp3	Quen mellor coñece ao grupo
 premio_lie.mp3	Maior troleiro ou troleira
 premio_art.mp3	Artista da mesa
@@ -572,6 +612,11 @@ titular_19.mp3	O que pon na placa da praza que leva o seu nome
 titular_20.mp3	O refrán que inventou sen querer
 titular_21.mp3	O curso que daría na universidade
 titular_22.mp3	O que diría o seu can (ou a súa planta) se falase
+titular_23.mp3	O delito polo que acabaría no cárcere
+titular_24.mp3	A escusa que lle daría ao xuíz
+titular_25.mp3	A mensaxe que mandou ao grupo equivocado
+titular_26.mp3	O que atoparían na súa casa se entrase a policía
+titular_27.mp3	O seu perfil nunha web de citas, nunha frase
 titular_lote_0.mp3	O que declara na televisión co cava na man
 titular_noite_0.mp3	O que di ao brindar, con dúas copas de máis
 titular_finde_0.mp3	O resumo do seu ano nunha frase
@@ -918,3 +963,35 @@ partir_bar_0.mp3	Bebes gratis toda a vida, pero…
 partir_camping_0.mp3	Un mes no paraíso, pero…
 partir_aula_0.mp3	Aprobas todo sen estudar, pero…
 partir_asc_0.mp3	Sacámoste de aquí agora mesmo, pero…
+cazaf_0.mp3	Algo vermello que non se coma
+cazaf_1.mp3	A cousa máis fea desta sala
+cazaf_2.mp3	Algo que pareza unha cara
+cazaf_3.mp3	Os zapatos con máis vida desta sala
+cazaf_4.mp3	Algo que leve aquí máis de dez anos
+cazaf_5.mp3	A mellor sombra que saibas facer coas mans
+cazaf_6.mp3	Algo tan de preto que non se saiba que é
+cazaf_7.mp3	Algo que venderías agora mesmo
+cazaf_8.mp3	A portada do voso primeiro disco
+cazaf_9.mp3	Algo que pareza caro e non o sexa
+cazaf_10.mp3	Unha obra de arte co que haxa enriba da mesa
+cazaf_11.mp3	A túa man facendo de animal
+cazaf_12.mp3	O obxecto máis inútil que teñas a man
+cazaf_13.mp3	A proba dun crime
+cazaf_14.mp3	Algo que só entenda esta xente
+cazaf_15.mp3	Alguén da sala coma se fose unha estatua famosa
+cazaf_16.mp3	O teu mellor perfil, visto desde abaixo
+cazaf_17.mp3	Un recuncho que ninguén limpa
+cazaf_18.mp3	O adorno con peor gusto da casa
+cazaf_19.mp3	O que quedou da cea
+meme_0.mp3	Ponlle un pé de foto
+meme_1.mp3	Que está a pasar aquí?
+meme_2.mp3	Isto está nun museo. Como se titula?
+meme_3.mp3	É a portada dun libro. Cal é o título?
+meme_4.mp3	O comentario da túa tía nesta foto
+meme_5.mp3	Isto é unha proba nun xuízo. De que se acusa?
+meme_6.mp3	O anuncio que levaría esta foto
+meme_7.mp3	Que pasou un segundo despois?
+meme_8.mp3	O que dixo o fotógrafo ao vela
+meme_9.mp3	Remata: «A miña cara cando…»
+meme_10.mp3	O titular do xornal con esta foto
+meme_11.mp3	A desculpa que acompaña esta foto
