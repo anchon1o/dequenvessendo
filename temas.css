@@ -197,3 +197,13 @@ input,textarea{border-radius:var(--rd)}.mo input:not([type=range]),.mo textarea,
 .chg h1{white-space:nowrap;text-wrap:nowrap}.fila{bottom:21%}.fila.duas{flex-wrap:wrap;align-content:flex-end;inset-inline:16%}.fila.duas .ft{width:min(6.6em,calc((66cqw/var(--n)) - .8em))}
 .tv:has(.feet.mm) .stage .q{font-size:2.5em;max-width:19em}
 .chg,.chg h1{max-width:none}.chg p{max-width:26em;margin-inline:auto}.btn.rcb{background:var(--gold);color:var(--ink)}
+
+/* ---- fotos da galería ---- */
+.cr.ga>div:last-child{min-width:0}.cr.ga .q{text-align:left;align-self:stretch}.cr.ga .ab{margin:0 0 .3em}.gnum{display:block;font:var(--wd) 7em/1 var(--fd);color:var(--hl);margin:.1em 0}.gvs{align-items:center;margin-top:.5em}.gvs b{font:var(--wd) 1.4em/1 var(--fd);min-width:2.4em}
+.cr.ga .ops{grid-template-columns:1fr;gap:.6em;margin-top:.8em}.cr.ga .ls{grid-template-columns:1fr;gap:.45em;margin-top:.7em}.cr.ga .ls .li{font-size:1.25em;padding:.4em .7em}.cr.ga .ls .vs{padding-top:.15em}.cr.ga .ls small{display:inline;margin-left:.6em}
+.gct{grid-template-columns:repeat(3,1fr)!important}.gct button{font-size:14px;line-height:1.12;min-height:50px;padding:4px 6px}
+.tv .cr.ga>div:last-child{justify-items:start;gap:.5em;flex:0 1 29em}.tv .cr.ga .ops{grid-template-columns:1fr;width:100%}.tv .cr.ga .op{font-size:1.5em;padding:.6em .8em}.tv .cr.ga .ls{width:100%}
+.tv .cr.ga:has(.ls) .q,.tv .cr.ga:has(.vs) .q{font-size:2.1em;line-height:1}.sk-c .cr.ga:has(.ls) .q,.sk-c .cr.ga:has(.vs) .q{font-size:1.3em}
+.cr.ga .ls .li{display:flex;flex-wrap:wrap;align-items:center;gap:.15em .6em}.cr.ga .ls .li small{margin:0}.cr.ga .ls .li .vs{padding:0;margin-left:auto}.cr.ga .ls:has(.vs) .li{font-size:1.1em;padding:.32em .6em}.cr.ga .ls:has(.vs){gap:.32em;margin-top:.3em}
+.tv:has(.cr.ga) .say{bottom:auto;top:.35em;right:5.5em;transform:translateY(-180%)}.tv:has(.cr.ga) .say.on{transform:none}.tv:has(.cr.ga) .say .vec,.tv:has(.cr.ga) .say p::after{display:none}.tv:has(.cr.ga) .say p{margin:0;max-width:34em;font-size:1.2em;padding:.35em .8em}
+.tv .cr.ga .wallp .ft figcaption{font-size:.92em;padding-inline:.3em}

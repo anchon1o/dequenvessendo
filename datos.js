@@ -860,7 +860,6 @@ telN:['Escribe o que cres que escribirán os demais','Escribe lo que crees que e
 pickf:['Escoller foto','Elegir foto','Triar foto','Aukeratu argazkia'],
 otherf:['Outra','Otra','Una altra','Beste bat'],
 pass:['Paso','Paso','Passo','Pasatzen naiz'],
-galH:['Sae na tele. Non se garda en internet.','Sale en la tele. No se guarda en internet.','Surt a la tele. No es desa a internet.','Telebistan agertuko da. Ez da interneten gordetzen.'],
 whoseP:['De quen é esta foto?','¿De quién es esta foto?','De qui és aquesta foto?','Norena da argazki hau?'],
 learn:['O que aprendemos hoxe','Lo que hemos aprendido hoy','El que hem après avui','Gaur ikasi duguna'],
 table:['Segundo a mesa','Según la mesa','Segons la taula','Mahaiaren arabera'],

@@ -78,3 +78,11 @@ Os mp3 destas preguntas chámanse `fase_lugar_número` (por exemplo, `quen_voda_
 
 ## Recordo
 Ao rematar, cada móbil recibe un título propio e pode gardar un cartel coa súa cara, o posto e tres imaxes da noite (`recordos` e `cartel`, en `sitios.js`).
+
+## Fotos da galería
+En «Ensina iso» (`galeria.js`) cada móbil recibe tres peticións (un animal, un prato, un edificio…), escolle unha foto e o xogo pregunta sobre ela. Hai 12 temas e cinco tipos de pregunta; engádense nas listas de `GALE`.
+
+As fotos redúcense no móbil (así pérdense tamén a localización e os demais datos ocultos), van cifradas ata a tele e só están na memoria da partida: non entran no álbum que se garda, nin nos recordos, nin na copia para recuperar a partida.
+
+## Cifrado
+Todo o que vai entre móbiles e tele pasa por Supabase Realtime cifrado con AES-GCM (`rede.js`). A tele crea unha chave en cada partida e dálla a cada móbil cun intercambio ECDH; se a tele se recarga, os móbiles pídena outra vez sós.

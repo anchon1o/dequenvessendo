@@ -15,12 +15,12 @@ const SUBJ=['dilema','escala','trola'];
 // Reparte as fases segundo tempo, xente e opcións; cada persoa é protagonista as mesmas veces
 function planear(cfg,n){
   let ok=Object.keys(FASES).filter(k=>Object.keys(NEED).every(x=>cfg[x]!==false||!NEED[x].includes(k))&&!((k==='parella'||k==='infil'||k==='palabra')&&n<4));
-  const final=['pinta','cadaver','quen'].find(k=>ok.includes(k)),heavy=['cara','pinta','relevo','cadaver','carrete','telef'],size={punto:1,partir:1,palabra:n<7?2:1,orde:2,infil:n<7?2:1,reto:2,telef:1,tres:1,son:1,telepa:2,tieu:3,carrete:1,quen:3,parella:2,dilema:2,escala:2,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
+  const curta=cfg.min<=15,final=mix(curta?['pinta','gale','gale']:['pinta','pinta','cadaver','relevo']).find(k=>ok.includes(k))||'quen',abre=mix(['cantos','quen','parella','telepa','tieu']).find(k=>ok.includes(k)&&k!==final),heavy=['cara','pinta','relevo','cadaver','carrete','telef','gale'],size={punto:1,partir:1,palabra:n<7?2:1,orde:2,infil:n<7?2:1,reto:2,telef:1,tres:1,son:1,telepa:2,tieu:3,carrete:1,gale:1,quen:3,parella:2,dilema:2,escala:2,cantos:2,trola:n<6?2:1,titular:1,autor:1,cara:1,pinta:1,relevo:1,cadaver:1};
   const mis=cfg.mis===false?0:cfg.min<15?70:110,T=cfg.min*60-100-mis-lugN(cfg)*62,over=k=>14+(heavy.includes(k)?0:4);
-  let bag=[],pl=[{k:'cantos',n:2}],t=DUR.cantos(n)*2+over('cantos')+DUR[final](n)*(final==='quen'?3:1)+over(final);
-  const slots=()=>pl.reduce((a,b)=>a+(SUBJ.includes(b.k)?b.n:0),0),falta=()=>Math.max(0,n-slots());
+  let bag=[],pl=[{k:abre,n:2}],t=DUR[abre](n)*2+over(abre)+DUR[final](n)*(final==='quen'?3:1)+over(final);
+  const slots=()=>pl.reduce((a,b)=>a+(SUBJ.includes(b.k)?b.n:0),0),falta=()=>curta?0:Math.max(0,n-slots());
   for(let g=0;g<200;g++){
-    if(!bag.length){bag=mix(ok.filter(k=>k!=='cantos'||g>6));if(final!=='quen'&&bag.length>5)bag=[...bag.filter(k=>k!==final),final]}
+    if(!bag.length){bag=mix(ok.filter(k=>k!==abre||g>6));if(final!=='quen'&&bag.length>5)bag=[...bag.filter(k=>k!==final),final]}
     const last=pl[pl.length-1].k,i=Math.max(0,bag.findIndex(k=>k!==last&&!(heavy.includes(k)&&heavy.includes(last)))),k=bag.splice(i,1)[0];
     const d=DUR[k](n)*size[k]+over(k);
     if(t+d+falta()*33>T){if(bag.length)continue;break}
@@ -114,7 +114,7 @@ class Tele{
     if(VOZ.busy||Date.now()-(this.lc||0)<1800){this.ct=setTimeout(f,120);return}
     this.cola=false;this.lc=Date.now();const l=VOZ.line(c,name);VOZ.say(l.key,l.text);this.syp.textContent=l.text;this.sy.className='say on';clearTimeout(this.ch);this.ch=setTimeout(()=>this.sy.className='say',5500)};this.ct=setTimeout(f,ms)}
   snap(pl,i){const o={t:Date.now(),lus:this.lus,vis:this.vis,ino:this.ino,code:this.code,lg:LG,cfg:this.cfg,pl,i,stat:this.stat,sab:this.sab,own:this.own,P:this.P.map(({id,n,c,face,fc,s,j,e,sub,r,mi})=>({id,n,c,face,fc,s,j,e,sub,r,mi}))};
-    if(this.demo)return;try{sessionStorage.setItem('dqvs-partida',JSON.stringify({...o,album:this.album}))}catch(e){try{sessionStorage.setItem('dqvs-partida',JSON.stringify(o))}catch(e){}}}
+    if(this.demo)return;try{sessionStorage.setItem('dqvs-partida',JSON.stringify({...o,album:this.album.filter(a=>!a.pv)}))}catch(e){try{sessionStorage.setItem('dqvs-partida',JSON.stringify(o))}catch(e){}}}
   async resume(o){this.cfg=o.cfg;this.stat=o.stat;this.sab=o.sab||{};this.lus=o.lus||[];this.vis=o.vis||[];this.ino=o.ino;this.own=o.own||[];this.album=o.album||[];this.P=o.P.map(p=>({...p,on:false,seen:0,d:0}));this.ph='play';this.scr={k:Date.now()%1e6*100,kind:'look'};this.vz();this.bg();this.corner();this.foot();this.push();
     this.show(`<div class="intro"><h1>${tx('lost')}</h1></div>`);for(let i=0;i<60&&this.on().length<this.P.length;i++)await new Promise(r=>setTimeout(r,250));if(!this.dead)this.play(o)}
   subject(){const o=mix(this.on()).sort((a,b)=>a.sub-b.sub);const p=o[0];p.sub++;return p}
@@ -240,7 +240,7 @@ class Tele{
       pan(on);const v=await this.ask({f:'carrete',kind:'pick',q:tx('whoseP'),note:q,joker:1,only:on.filter(p=>p.id!==id).map(p=>p.id)},20),t=this.tally(v),ok=(t[id]||[]).length,N=Object.keys(v).length;
       for(const i in v)if(v[i].v===id){this.add(i,100,v[i].j);this.count(i,'know')}else this.add(id,40);this.count(id,'open',ok);
       pan(this.rv(on,t,id),p=>({cls:p.id===id?'win':t[p.id]?'':'dim',x:`<div class="vs">${(t[p.id]||[]).map(i=>this.chip(i,v[i].j)).join('')}</div>`}));this.sfx('rev');
-      if(N&&ok===N)this.com('todos');else if(N&&!ok)this.com('nadie');else this.com('carre');this.album.push({img,ar:R.toFixed(3),n:ok,cap:q+' · '+this.p(id)?.n});await this.wait(6000)}}
+      if(N&&ok===N)this.com('todos');else if(N&&!ok)this.com('nadie');else this.com('carre');this.album.push({img,pv:1,ar:R.toFixed(3),n:ok,cap:q+' · '+this.p(id)?.n});await this.wait(6000)}}
   subjSoft(){this.so=this.so||{};const p=mix(this.on()).sort((a,b)=>(this.so[a.id]||0)-(this.so[b.id]||0))[0];this.so[p.id]=(this.so[p.id]||0)+1;return p}
   async f_cara(){const q=this.L(this.q('cara')),on=this.on();
     this.show(this.title(q)+`<p class="lv">${tx('live')}</p><div class="wallp live" ${grella(on.length,1,17.5)}>${on.map(p=>`<div data-l="${p.id}">${this.photo(p.id)}</div>`).join('')}</div>`,'g');
@@ -295,11 +295,11 @@ class Tele{
     this.bg('rank');for(const[k,id]of aw){VOZ.say('premio_'+k,tx('aw_'+k)+(VOZ.pack().length?'':': '+this.p(id).n));this.show(`<div class="duo one">${this.photo(id,{cls:'big win'})}</div><h1 class="q">${tx('aw_'+k)}</h1>`);this.sfx('rev');await this.wait(3800);if(this.dead)return}
     this.show(`<div class="pod">${[1,0,2].map(i=>o[i]?`<div class="pp p${i}">${this.photo(o[i].id,{cls:i?'':'win'})}<div style="--c:${o[i].c}"><b>${i+1}</b><em>${o[i].s}</em></div></div>`:'').join('')}</div>`);this.sfx('fan');await this.wait(8000);if(this.dead)return;
     this.ph='end';this.bg('album');this.recordos(o);this.com('adeus');this.foot();this.push();this.corner();
-    this.show(`<div class="alb"><h2>${tx('album')}</h2>${this.demo||!this.album.some(a=>a.img)?'':`<button class="btn sv">${tx('save')}</button>`}<div class="roller"><div class="rin">${this.album.map(a=>a.img?this.pic(a.img,{ar:a.ar,cap:esc(a.cap)}):`<div class="li"><b>${esc(a.tx)}</b><small>${esc(a.cap)}</small></div>`).join('')||''}</div></div>
+    this.show(`<div class="alb"><h2>${tx('album')}</h2>${this.demo||!this.album.some(a=>a.img&&!a.pv)?'':`<button class="btn sv">${tx('save')}</button>`}<div class="roller"><div class="rin">${this.album.map(a=>a.img?this.pic(a.img,{ar:a.ar,cap:esc(a.cap)}):`<div class="li"><b>${esc(a.tx)}</b><small>${esc(a.cap)}</small></div>`).join('')||''}</div></div>
       <div class="rk mini">${o.map((p,i)=>`<div class="rr" style="--c:${p.c}"><b>${i+1}. ${esc(p.n)}</b><em>${p.s}</em></div>`).join('')}</div></div>`);
     const s=this.st.querySelector('.sv');if(s)s.onclick=()=>this.saveAlbum();
     const r=this.st.querySelector('.roller');let d=1;const ai=setInterval(()=>{if(!r.isConnected){clearInterval(ai);return}r.scrollLeft+=d;if(r.scrollLeft<=0)d=1;if(r.scrollLeft+r.clientWidth>=r.scrollWidth-2)d=-1},30)}
-  async saveAlbum(){const A=this.album.filter(a=>a.img),n=Math.ceil(Math.sqrt(A.length*1.3)),W=420,H=500,c=document.createElement('canvas'),R=Math.ceil(A.length/n);c.width=n*W;c.height=R*H+130;const x=c.getContext('2d');
+  async saveAlbum(){const A=this.album.filter(a=>a.img&&!a.pv),n=Math.ceil(Math.sqrt(A.length*1.3)),W=420,H=500,c=document.createElement('canvas'),R=Math.ceil(A.length/n);c.width=n*W;c.height=R*H+130;const x=c.getContext('2d');
     x.fillStyle='#E3006D';x.fillRect(0,0,c.width,c.height);x.fillStyle='#fff';x.font='60px "DQ Cabeceira",sans-serif';x.fillText('De quen vés sendo',30,90);
     for(let i=0;i<A.length;i++){const im=await loadImg(A[i].img),X=i%n*W+20,Y=(i/n|0)*H+130;x.fillStyle='#fff';x.fillRect(X,Y,W-40,H-30);const s=Math.min(360/im.width,400/im.height);x.drawImage(im,X+(380-im.width*s)/2,Y+10,im.width*s,im.height*s);x.fillStyle='#2B1140';x.font='18px "DQ Texto",sans-serif';x.fillText(A[i].cap.slice(0,44),X+12,Y+445,356)}
     c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='de-quen-ves-sendo.jpg';a.click()},'image/jpeg',.88)}

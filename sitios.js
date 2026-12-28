@@ -1,5 +1,5 @@
 /* O que pasa nos lugares: reparto, chegada, un imprevisto por lugar (ev_lugar) e o recordo final que cada quen garda no móbil. Datos en lugares.js, debuxos en escenas.js */
-const lugN=c=>c.lug==='non'?0:LUG[c.lug]?1:c.min<15?1:c.min<30?2:c.min<45?3:c.min<60?4:5;
+const lugN=c=>c.lug==='non'?0:LUG[c.lug]?1:c.min<30?1:c.min<45?3:c.min<60?4:5;
 // decide que lugares tocan e en que bloques: a..z, co imprevisto en i (antes do último bloque de cada lugar)
 function lugares(cfg,B,used={}){let N=Math.min(lugN(cfg),Math.max(1,B>>1)),L;if(!N)return[];
   if(LUG[cfg.lug])L=[cfg.lug];
@@ -72,7 +72,7 @@ Object.assign(Tele.prototype,{
     if(w)this.mete(w,he?200:-100);else this.on().forEach(p=>this.mete(p.id,-50));
     this.show(`<h1 class="q">${w?tx(he?'as3':'as4',{n:this.nm(w)}):tx('as5')}</h1>`+this.grupo(i=>(t[i]||[]).map(z=>this.chip(z)).join(''),i=>i===w?'win':''));this.sfx(he?'fan':'rev');await this.wait(7000)},
   // ---- recordo: un cartel para cada móbil, con título propio e tres imaxes da noite
-  async recordos(o){const im=[...this.album.filter(a=>a.img)].sort((a,b)=>(b.n||0)-(a.n||0)).slice(0,3),ims=[];for(const a of im)try{ims.push(await peq(a.img,300))}catch(e){}
+  async recordos(o){const im=[...this.album.filter(a=>a.img&&!a.pv)].sort((a,b)=>(b.n||0)-(a.n||0)).slice(0,3),ims=[];for(const a of im)try{ims.push(await peq(a.img,300))}catch(e){}
     const S=['know','lie','art','star','open'],mx={},us={};S.forEach(k=>mx[k]=Math.max(1,...Object.values(this.stat[k]||{})));const T={};
     // primeiro escolle quen máis destaca; ninguén repite título
     const C=[];o.forEach(p=>S.forEach(k=>{const v=(this.stat[k]||{})[p.id]||0;if(v)C.push([v/mx[k]+Math.random()*.01,p.id,k])}));C.sort((a,b)=>b[0]-a[0]);

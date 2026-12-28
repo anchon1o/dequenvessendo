@@ -22,6 +22,7 @@ fase_palabra.mp3	Hitz bakar bat. Batek besteen pistekin asmatzen du. Errepikatut
 fase_telepa.mp3	Telepatia. Idatzi denok hitz bera, hitz egin gabe. Zenbat eta jende gehiago bat etorri, orduan eta puntu gehiago.
 fase_tieu.mp3	Zu ala ni. Bi pertsonak nork bere aldetik erantzuten dute. Bat etorriko dira?
 fase_carrete.mp3	Nire argazkietatik. Bilatu argazki bat zure mugikorrean. Gero norena den asmatuko dugu.
+fase_gale.mp3	Erakutsi hori. Bilatu mugikorrean eskatzen dizugun argazkia. Gero hari buruz galdetuko dugu.
 parte_0.mp3	Marraztu burua
 parte_1.mp3	Marraztu gorputza
 parte_2.mp3	Marraztu hankak
@@ -34,6 +35,77 @@ lugar_bar.mp3	Izkinako taberna. Bat eta bagoaz, esan zuten. Duela lau ordu
 lugar_camping.mp3	Kanpina. Norbaitek mailua ekarri behar zuen. Inork ez du mailurik ekarri
 lugar_aula.mp3	Ikasgelara itzulera. Eseri beti esertzen zineten lekuan, horrela ondo ikusten zaituztet
 lugar_asc.mp3	Igogailu geldia. Teknikariak hamar minutu dela dio. Atzo gauza bera esan zuen
+gale_pais_0.mp3	Nor galduko litzateke hemen lehen ordu erdian?
+gale_pais_1.mp3	Nork iraungo luke hilabete hemen bizitzen, estaldurarik gabe?
+gale_pais_2.mp3	Zenbat gustatuko litzaioke bihar bertan itzultzea?
+gale_pais_3.mp3	Hemen, hobeto, Bakarrik joan, edo Jendearekin joan
+gale_pais_4.mp3	Hemen filmatzen den filmaren izenburua
+gale_pais_5.mp3	Non atera zen argazki hau?
+gale_edif_0.mp3	Nor biziko litzateke hemen inoiz kexatu gabe?
+gale_edif_1.mp3	Nor botako lukete hemendik zarata egiteagatik?
+gale_edif_2.mp3	Zer nota jartzen dio bizitzeko leku gisa?
+gale_edif_3.mp3	Eraikin honekin egingo luke, Museo bat, edo Hotel bat
+gale_edif_4.mp3	Saltzeko iragarkia, esaldi batean
+gale_edif_5.mp3	Zergatik atera zion argazkia?
+gale_grup_0.mp3	Gutako nor sartuko litzateke hobekien talde honetan?
+gale_grup_1.mp3	Nork gidatuko luke jende hau hamar minututan?
+gale_grup_2.mp3	Zenbat gogo du talde hau berriro biltzeko?
+gale_grup_3.mp3	Jende honekin, hobeto, Afari luze bat, edo Bidaia labur bat
+gale_grup_4.mp3	Talde honen izena orkestra bat balitz
+gale_grup_5.mp3	Zer gertatu zen argazki honen ondoren?
+gale_pers_0.mp3	Gutako norekin konponduko litzateke hobekien?
+gale_pers_1.mp3	Nork du antz handiena, nahi gabe?
+gale_pers_2.mp3	Zenbateraino kontatuko lioke sekretu bat pertsona honi?
+gale_pers_3.mp3	Pertsona hau gehiago da, Hitz egitekoa, edo Entzutekoa
+gale_pers_4.mp3	Zer ari da pentsatzen argazki honetan?
+gale_pers_5.mp3	Nondik ezagutzen dute elkar?
+gale_self_0.mp3	Nork beharko luke denbora gehien selfie hau egiteko?
+gale_self_1.mp3	Zer nota jartzen dio bere buruari argazki honetan?
+gale_self_2.mp3	Zenbat argazki atera behar izan zituen hau lortzeko?
+gale_self_3.mp3	Argazki hau, Profilerako da, edo Inork ez ikusteko da
+gale_self_4.mp3	Influencer batek jarriko liokeen testua
+gale_self_5.mp3	Nora zihoan egun horretan?
+gale_anim_0.mp3	Nor izango litzateke animalia hau beste bizitza batean?
+gale_anim_1.mp3	Nori egingo lioke kasu gehien animalia honek?
+gale_anim_2.mp3	Zenbat agintzen du animalia honek?
+gale_anim_3.mp3	Animalia honek nahiago du, Lo egin, edo Zalaparta sortu
+gale_anim_4.mp3	Zer ari da pentsatzen orain bertan?
+gale_anim_5.mp3	Nola du izena, edo nola deituko lioke?
+gale_prat_0.mp3	Nork jango luke osorik eta eskatuko luke beste bat?
+gale_prat_1.mp3	Nork jarriko lizkioke eragozpenak honi?
+gale_prat_2.mp3	Zer nota jartzen dio plater honi?
+gale_prat_3.mp3	Plater hau, Etxean egin zuen, edo Ordaindu egin zuen
+gale_prat_4.mp3	Jatetxe garesti batean izango lukeen izena
+gale_prat_5.mp3	Zenbat balio izan zuen, edo zenbat denbora behar izan zen?
+gale_obxe_0.mp3	Nork hautsiko luke astebete baino lehen?
+gale_obxe_1.mp3	Nork eramango luke etxera ezer esan gabe?
+gale_obxe_2.mp3	Zenbateko mina emango lioke galtzeak?
+gale_obxe_3.mp3	Hau, Oparia izan zen, edo Erosi egin zuen
+gale_obxe_4.mp3	Asmatu beste erabilera bat
+gale_obxe_5.mp3	Nondik atera zen?
+gale_viax_0.mp3	Nork galduko luke maleta bidaia honetan?
+gale_viax_1.mp3	Nork eramango luke ordutegi inprimatua bidaia honetarako?
+gale_viax_2.mp3	Zenbat errepikatuko luke bidaia hau?
+gale_viax_3.mp3	Bidaia honetatik, Lekua, edo Lagunak
+gale_viax_4.mp3	Hemendik bidaliko zenukeen postala
+gale_viax_5.mp3	Zer atera zen gaizki bidaia honetan?
+gale_fest_0.mp3	Nor joango litzateke azkena festa honetatik?
+gale_fest_1.mp3	Nor geratuko litzateke lo aulki batean hemen?
+gale_fest_2.mp3	Zer moduz pasatu zuen, benetan?
+gale_fest_3.mp3	Argazkiaren unean nahi zuen, Geratu, edo Etxera joan
+gale_fest_4.mp3	Une honetan entzuten zena, asmatuta
+gale_fest_5.mp3	Zer ospatzen zen?
+gale_vell_0.mp3	Gutako nork aldatu du gutxien ordutik?
+gale_vell_1.mp3	Zenbat gustatzen zaio egun horretan nola jantzita zegoen?
+gale_vell_2.mp3	Garai hartara itzuliko litzateke, Oraintxe bertan, edo Ezta pentsatu ere
+gale_vell_3.mp3	Argazkian dagoenari emango zeniokeen aholkua
+gale_vell_4.mp3	Zer izan nahi zuen handitan garai hartan?
+gale_casa_0.mp3	Nor geratuko litzateke etxe honetan bizitzen galdetu gabe?
+gale_casa_1.mp3	Nor hasiko litzateke hau ordenatzen sartu bezain laster?
+gale_casa_2.mp3	Zenbateraino dago hau txukun egun arrunt batean?
+gale_casa_3.mp3	Txoko honetan, gehien egiten duena, Atseden hartu, edo Lan egin
+gale_casa_4.mp3	Txoko honen iragarkia alokairu webgune batean
+gale_casa_5.mp3	Zer dago argazkitik kanpo, ondo-ondoan?
 premio_know.mp3	Taldea ondoen ezagutzen duena
 premio_lie.mp3	Gezurti onena
 premio_art.mp3	Mahaiko artista

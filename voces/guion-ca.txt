@@ -22,6 +22,7 @@ fase_palabra.mp3	Una sola paraula. Una persona endevina amb les pistes de la res
 fase_telepa.mp3	Telepatia. Escriviu tots la mateixa paraula, sense parlar. Com més gent coincideixi, més punts.
 fase_tieu.mp3	Tu o jo. Dues persones responen per separat. Coincidiran?
 fase_carrete.mp3	Del meu carret. Busca una foto al teu mòbil. Després endevinem de qui és.
+fase_gale.mp3	Ensenya això. Busca al teu mòbil la foto que et demanem. Després preguntem sobre ella.
 parte_0.mp3	Dibuixa el cap
 parte_1.mp3	Dibuixa el cos
 parte_2.mp3	Dibuixa les cames
@@ -34,6 +35,77 @@ lugar_bar.mp3	El bar de la cantonada. Una i marxem, van dir. Fa quatre hores
 lugar_camping.mp3	El càmping. Algú havia de portar el martell. Ningú no ha portat el martell
 lugar_aula.mp3	Tornada a l'aula. Seieu on sèieu sempre, que així us veig bé
 lugar_asc.mp3	L'ascensor aturat. El tècnic diu que triga deu minuts. Ahir va dir el mateix
+gale_pais_0.mp3	Qui es perdria aquí la primera mitja hora?
+gale_pais_1.mp3	Qui aguantaria un mes vivint aquí, sense cobertura?
+gale_pais_2.mp3	Quant li agradaria tornar-hi demà mateix?
+gale_pais_3.mp3	Aquí, millor, Anar-hi en solitari, o Anar-hi amb gent
+gale_pais_4.mp3	Títol de la pel·lícula que es roda aquí
+gale_pais_5.mp3	On es va fer aquesta foto?
+gale_edif_0.mp3	Qui viuria aquí sense queixar-se mai?
+gale_edif_1.mp3	A qui farien fora d'aquí per fer soroll?
+gale_edif_2.mp3	Quina nota li posa com a lloc per viure?
+gale_edif_3.mp3	Amb aquest edifici faria, Un museu, o Un hotel
+gale_edif_4.mp3	L'anunci per vendre'l, en una frase
+gale_edif_5.mp3	Per què li va fer una foto?
+gale_grup_0.mp3	Qui de nosaltres encaixaria millor en aquest grup?
+gale_grup_1.mp3	Qui acabaria liderant aquesta gent en deu minuts?
+gale_grup_2.mp3	Quant li ve de gust tornar a reunir aquest grup?
+gale_grup_3.mp3	Amb aquesta gent, millor, Un sopar llarg, o Un viatge curt
+gale_grup_4.mp3	El nom d'aquest grup si fossin una orquestra
+gale_grup_5.mp3	Què va passar just després d'aquesta foto?
+gale_pers_0.mp3	Amb qui de nosaltres s'avindria més?
+gale_pers_1.mp3	Qui s'hi assembla més, sense voler?
+gale_pers_2.mp3	Quant li explicaria un secret a aquesta persona?
+gale_pers_3.mp3	Aquesta persona és més de, Parlar, o Escoltar
+gale_pers_4.mp3	Què està pensant en aquesta foto?
+gale_pers_5.mp3	De què es coneixen?
+gale_self_0.mp3	Qui trigaria més a fer aquesta selfie?
+gale_self_1.mp3	Quina nota es posa en aquesta foto?
+gale_self_2.mp3	Quantes fotos va haver de fer perquè sortís aquesta?
+gale_self_3.mp3	Aquesta foto és per a, El perfil, o Que no la vegi ningú
+gale_self_4.mp3	El text que hi posaria un influencer
+gale_self_5.mp3	On anava aquell dia?
+gale_anim_0.mp3	Qui seria aquest animal en una altra vida?
+gale_anim_1.mp3	A qui faria més cas aquest animal?
+gale_anim_2.mp3	Quant mana aquest animal?
+gale_anim_3.mp3	Aquest animal prefereix, Dormir, o Liar-la
+gale_anim_4.mp3	Què està pensant ara mateix?
+gale_anim_5.mp3	Com es diu, o com li diria?
+gale_prat_0.mp3	Qui se'l menjaria sencer i en demanaria un altre?
+gale_prat_1.mp3	Qui hi trobaria pegues?
+gale_prat_2.mp3	Quina nota li posa a aquest plat?
+gale_prat_3.mp3	Aquest plat, El va fer a casa, o El va pagar
+gale_prat_4.mp3	El nom que tindria en un restaurant caríssim
+gale_prat_5.mp3	Quant va costar, o quant es va trigar a fer-lo?
+gale_obxe_0.mp3	Qui el trencaria en menys d'una setmana?
+gale_obxe_1.mp3	Qui se l'emportaria a casa sense dir res?
+gale_obxe_2.mp3	Quant li doldria perdre'l?
+gale_obxe_3.mp3	Això, Va ser un regal, o Ho va comprar
+gale_obxe_4.mp3	Inventa-li un altre ús
+gale_obxe_5.mp3	D'on va sortir?
+gale_viax_0.mp3	Qui perdria la maleta en aquest viatge?
+gale_viax_1.mp3	Qui portaria un horari imprès per a aquest viatge?
+gale_viax_2.mp3	Quant repetiria aquest viatge?
+gale_viax_3.mp3	D'aquest viatge es queda amb, El lloc, o La companyia
+gale_viax_4.mp3	La postal que enviaries des d'aquí
+gale_viax_5.mp3	Què va sortir malament en aquest viatge?
+gale_fest_0.mp3	Qui marxaria al final de tot d'aquesta festa?
+gale_fest_1.mp3	Qui acabaria dormint en una cadira aquí?
+gale_fest_2.mp3	Com s'ho va passar, de debò?
+gale_fest_3.mp3	A l'hora d'aquesta foto volia, Quedar-s'hi, o Anar-se'n a casa
+gale_fest_4.mp3	El que sonava en aquest moment, inventat
+gale_fest_5.mp3	Què se celebrava?
+gale_vell_0.mp3	Qui de nosaltres ha canviat menys des de llavors?
+gale_vell_1.mp3	Quant li agrada la roba que portava aquell dia?
+gale_vell_2.mp3	Tornaria a aquella època, Ara mateix, o Ni de broma
+gale_vell_3.mp3	El consell que donaries a qui surt a la foto
+gale_vell_4.mp3	Què volia ser de gran en aquella època?
+gale_casa_0.mp3	Qui es quedaria a viure en aquesta casa sense preguntar?
+gale_casa_1.mp3	Qui començaria a ordenar això només entrar?
+gale_casa_2.mp3	Com d'ordenat està això un dia normal?
+gale_casa_3.mp3	En aquest racó, el que més fa, Descansar, o Treballar
+gale_casa_4.mp3	L'anunci d'aquest racó en un web de lloguers
+gale_casa_5.mp3	Què hi ha just fora de la foto?
 premio_know.mp3	Qui millor coneix el grup
 premio_lie.mp3	Qui millor cola mentides
 premio_art.mp3	Artista de la taula
