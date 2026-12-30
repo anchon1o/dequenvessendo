@@ -86,7 +86,9 @@ class Tele{
   pub(){const s=this.scr;return{t:'st',lang:LG,sk:this.sk,cu:this.cur,lu:this.lz,ph:this.ph,vip:this.P.find(x=>x.on)?.id,voz:VOZ.hai(),cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,g:this.asking?0:p.g||0,j:p.j,e:p.e,on:p.on,pc:p.cam||'?',pm:p.mic||'?'})),
     plan:this.ph==='lobby'&&this.on().length>2?(({pl,min,turns})=>({b:pl.length,min,turns}))(this.plan()):null,
     scr:{...s,imgs:undefined,needs:s.imgs?Object.keys(s.imgs):0},left:this.asking?this.left:0,done:Object.keys(this.ans),ask:!!this.asking}}
-  plan(){const mi=this.on().filter(p=>p.mic!=='no').length>1,k=JSON.stringify([this.cfg,this.on().length,mi]);if(this._pk!==k){this._pk=k;this._pl=planear(mi?this.cfg:{...this.cfg,mic:false},this.on().length)}return this._pl}
+  // se alguén prefire non usar cámara ou micro, esas fases non saen, agás que quen manda as meta igual
+  veto(){const o=this.on();return{c:!this.cfg.fcam&&o.some(p=>p.cam==='no'),m:!this.cfg.fmic&&o.some(p=>p.mic==='no')||o.filter(p=>p.mic!=='no').length<2}}
+  plan(){const v=this.veto(),k=JSON.stringify([this.cfg,this.on().length,v]);if(this._pk!==k){this._pk=k;this._pl=planear({...this.cfg,cam:!v.c,mic:this.cfg.mic&&!v.m},this.on().length)}return this._pl}
   push(){clearTimeout(this.pt);this.pt=setTimeout(()=>{this.lp=Date.now();this.bus.all(this.pub(),2)},Math.max(40,(this.lp||0)+(this.P.length>5?350:150)-Date.now()))}
   tick(){const n=Date.now(),d=n-(this.lt||n);this.lt=n;this.musica();
     if(!this.demo)this.P.forEach(p=>{if(p.on&&n-p.seen>30000){p.on=false;this.push();if(this.ph==='lobby')this.lobby();else this.foot()}});
@@ -146,8 +148,8 @@ class Tele{
     if(!this.demo){const q=qrcode(0,'M');q.addData(url);q.make();qr=`<div class="qr">${q.createSvgTag({scalable:true,margin:1})}<p>${tx('scan')}</p><p>${tx('orgo')} <b>${esc(location.host)}</b></p><p class="code">${this.code}</p></div>`}
     const on=this.on(),n=on.length,pl=n>2?this.plan():null;
     this.show(`<div class="lob"><div class="lt"><h1 class="logo">De quen<br>vés sendo</h1><p class="sb">${tx('sub')}</p>${this.net===false&&!this.demo?`<p class="warn">${tx('nonet')}</p>`:''}</div>${qr}
-      <div class="wallp ${n>3?'m':''}">${on.map(p=>this.photo(p.id,{x:permIc(p)})).join('')||`${VECINA()}<p class="wp">${tx('waitP')}</p>`}</div>
-      <p class="inf">${n<1?'':n<3?tx('need3'):tx('vipW',{n:esc(on[0].n)})+(pl?'. '+tx('plan',{b:pl.pl.length,m:pl.min}):'')}</p></div>`,'')}
+      <div class="wallp ${n>3?'m':''} ${n>10?'mx':''}">${on.map(p=>this.photo(p.id,{x:permIc(p)})).join('')||`${VECINA()}<p class="wp">${tx('waitP')}</p>`}</div>
+      <p class="inf">${n<1?'':n<3?tx('need3'):tx('vipW',{n:esc(on[0].n)})+(pl?'. '+tx('plan',{b:pl.pl.length,m:pl.min}):'')}</p><p class="pvt">${tx('prTv')}</p></div>`,'')}
   // preguntas propostas pola xente e xa aprobadas
   async props(){if(this.demo||LOCAL||this.pr)return;this.pr=1;try{const j=await(await fetch(SB_URL+'/rest/v1/dqvs_propostas?select=fase,texto,lingua&aprobada=eq.true&limit=1000',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})).json();
     j.forEach(x=>{const t=['','','',''],i=IDIOMAS.indexOf(x.lingua);if(i<0||!BANCO[x.fase]||x.fase==='dilema'&&x.texto.split(' / ').length!==2)return;t[i]=x.texto;BANCO[x.fase].push({t,pub:1})})}catch(e){}}
@@ -155,7 +157,9 @@ class Tele{
     this.ph='play';this.toEnd=false;this.dbl=false;this.vz();
     if(o){pl=o.pl;i0=o.i}else{this.album=[];this.stat={};this.sab={};this.P=this.P.filter(p=>p.on);this.P.forEach(p=>{p.s=0;p.j=3;p.e=1;p.sub=0;p.d=0;p.mi=null});this.mv=0;this.lu=null;this.vis=[];this.ino=0;pl=this.plan().pl;this.lus=lugares(this.cfg,pl.length,this.used);this._pk=0;
       this.bg();this.foot();this.corner();this.scr={k:this.scr.k+1,kind:'look'};this.push();this.show(`<div class="wallp" ${ancho(this.P.length,11)}>${this.P.map(p=>this.photo(p.id)).join('')}</div>`);this.com('inicio','',100);await this.wait(4200);if(this.cfg.mis&&!this.dead&&!this.toEnd)await this.proba('misIni')}
-    for(let n=i0;n<pl.length;n++){const b=pl[n];if(this.dead)return;if(this.toEnd)break;if(!await this.agarda())break;this.snap(pl,n);
+    for(let n=i0;n<pl.length;n++){if(this.dead)return;if(this.toEnd)break;if(!await this.agarda())break;
+      {const v=this.veto(),x=pl[n];if(v.c&&NEED.cam.includes(x.k)||v.m&&x.k==='son')pl[n]={...x,n:2,k:mix(['quen','cantos','dilema']).find(k=>k!==pl[n-1]?.k&&k!==pl[n+1]?.k)||'quen'}}
+      const b=pl[n];this.snap(pl,n);
       const lg=this.lus?.find(c=>n>=c.a&&n<=c.z);if(lg&&n===lg.a)await this.proba('chega',lg.k);else if(lg)this.lu=lg.k;
       let ev=null;if(lg&&n===lg.i&&this.on().length>2)await this.proba('evLugar',lg.k);else if(n>0&&n%3===2&&!b.last&&n!==lg?.a&&this.on().length>2)try{ev=await this.suceso()}catch(e){ev=null;await this.apuro(e,'suceso')}if(this.dead)return;if(this.toEnd)break;this.dbl=!!b.last||ev?.k==='dobre';this.P.forEach(p=>p.b0=p.s);await this.proba('intro',b.k,b.last);
       for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++){this.cero();if(!await this.agarda())break;try{await this['f_'+b.k]()}catch(e){await this.apuro(e,b.k)}}

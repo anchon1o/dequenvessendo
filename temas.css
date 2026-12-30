@@ -241,3 +241,6 @@ input,textarea{border-radius:var(--rd)}.mo input:not([type=range]),.mo textarea,
 .prb [hidden]{display:none}
 .vp .seg.tg button{position:relative}.vp .seg.tg .nb{position:absolute;top:-7px;right:-3px;margin:0;z-index:1}
 .lob .pms{top:auto;bottom:1.75em}.lob .pms i{width:1.45em;height:1.45em}.lob .wallp.m .pms{gap:.15em}.tv:has(.qr) .lob .wallp{align-self:start}
+.pvc{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;margin:0;padding:4px 8px;border-radius:9px;background:#000a;color:#fff;font-size:12.5px;line-height:1.25;text-align:center;pointer-events:none}
+.lob>.pvt.pvt{position:absolute;left:0;right:0;bottom:0;max-width:none;margin:0;padding:.42em 1em;background:#12041C;color:#fff;font-size:1.2em;line-height:1.15;text-align:center;z-index:6}
+.lob .wallp.mx.mx{gap:.35em .4em}.lob .wallp.mx.mx .ft{width:4em}
