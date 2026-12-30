@@ -25,7 +25,7 @@ function home(err){clear();document.documentElement.lang=IDIOMAS[LG];
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{setLG(+b.dataset.l);home()});
   if(!hosted){$('.cf').onsubmit=e=>{e.preventDefault();const c=$('#cd').value.toUpperCase().replace(/[^A-Z]/g,'');if(c.length===4)phone(c)};$('.tvb').onclick=()=>tv();const r=saved();if(r)$('.rc').onclick=()=>tv(r)}
   $('.dm').onclick=demo;const pp=$('.pp');if(pp)pp.onclick=proponer}
-function tv(o){clear();VOZ.abrir();let c=o?.code||'';if(o)setLG(o.lg);while(c.length<4)c+='BCDFHJKLMNPRSTXZ'[Math.random()*16|0];app.innerHTML='<div class="full"></div>';
+function tv(o){clear();VOZ.abrir();MUS.abrir();let c=o?.code||'';if(o)setLG(o.lg);while(c.length<4)c+='BCDFHJKLMNPRSTXZ'[Math.random()*16|0];app.innerHTML='<div class="full"></div>';
   cur=[new Tele(app.firstChild,(cb,st)=>busTV(c,cb,st),c)];wake();window.__tv=cur[0];if(o)cur[0].resume(o);
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   window.onbeforeunload=e=>{if(cur[0]?.ph==='play'){e.preventDefault();return''}}}
@@ -33,7 +33,7 @@ function phone(c){clear();let id;
   // a mesma persoa segue sendo a mesma aínda que abra outra lapela (agás que a primeira siga viva: dous xogadores no mesmo aparello)
   try{id=sessionStorage.getItem('dqvs-id');if(!id){const u=JSON.parse(localStorage.getItem('dqvs-vivo')||'[]'),h=Date.now()-(u[1]||0);if(u[0]&&h>5000&&h<108e5)id=u[0]}if(!id)id=uid();sessionStorage.setItem('dqvs-id',id)}catch(e){id=id||uid()}
   app.innerHTML='<div class="full"></div>';cur=[new Mobil(app.firstChild,(cb,st)=>busPh(c,id,cb,st),id,{sala:c,sair:()=>{try{sessionStorage.removeItem('dqvs-en')}catch(e){}try{history.replaceState(null,'',location.pathname+(LOCAL?'?local=1':''))}catch(e){}home()}})]}
-function demo(){clear();VOZ.abrir();app.innerHTML='<div class="demo"><div class="dtv"></div><div class="dph"></div><button class="xs" aria-label="'+tx('leave')+'">'+IC.back+'</button></div>';const b=busMem();
+function demo(){clear();VOZ.abrir();MUS.abrir();app.innerHTML='<div class="demo"><div class="dtv"></div><div class="dph"></div><button class="xs" aria-label="'+tx('leave')+'">'+IC.back+'</button></div>';const b=busMem();
   const t=new Tele(app.querySelector('.dtv'),cb=>b.tv(cb),'DEMO',{demo:1});const m=new Mobil(app.querySelector('.dph'),cb=>b.phone('eu',cb),'eu',{demo:1});cur=[t,m];window.__tv=t;app.querySelector('.xs').onclick=()=>home();
   // os de mentira entran cando xa estás dentro, para que mandes ti
   const w=setInterval(()=>{if(!cur.includes(t))return clearInterval(w);if(t.P.length){clearInterval(w);[0,1,2,3].forEach(i=>new Bot(b,i))}},200)}

@@ -145,4 +145,4 @@ const VOZ={on:true,busy:false,n:0,
    this.l=this.l||{};if(f.length>1)f=f.filter(i=>i!==this.l[c]);const i=f[Math.random()*f.length|0];this.l[c]=i;return{key:c+'_'+i,text:L[i].t[LG].replace('{n}',()=>name||'')}}};
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
 // se a tele se recarga no medio da partida, o primeiro toque ou tecla devolve o son
-for(const t of['pointerdown','keydown'])document.addEventListener(t,()=>{if(window.__tv&&!VOZ.busy)VOZ.abrir()});
+for(const t of['pointerdown','keydown'])document.addEventListener(t,()=>{if(!window.__tv)return;MUS.abrir();if(!VOZ.busy)VOZ.abrir()});

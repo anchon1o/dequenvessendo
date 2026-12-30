@@ -84,7 +84,7 @@ class Mobil{
     // a tele fala cada 4 s: se leva 10 calada, a conexión morreu e faise outra
     if(this.in&&this.s&&!this.demo&&!document.hidden&&n-this.ls>10000&&n-(this.lr||0)>9000){this.lr=n;this.bus.off();novaRede();this.liga()}
     if(!document.hidden&&!this.demo&&n-(this.lv||0)>2000){this.lv=n;try{localStorage.setItem('dqvs-vivo',JSON.stringify([this.id,n]))}catch(e){}}
-    if(!this.s||!this.in)return;const c=this.hd.querySelector('.clk'),pa=this.s.pa;if(pa)this.end+=250;const l=Math.max(0,Math.ceil((this.end-n)/1000));if(c){c.textContent=this.s.ask?l:'';c.classList.toggle('hot',l<=5)}
+    if(!this.s||!this.in)return;const c=this.hd.querySelector('.clk'),pa=this.s.pa;if(pa)this.end+=250;const l=Math.max(0,Math.ceil((this.end-n)/1000));if(c){c.textContent=this.s.ask?l:'';const h=this.s.ask&&l<=10;c.classList.toggle('hot',h);if(h&&l===10&&this.hv!==this.scr?.k&&!this.snt&&!pa){this.hv=this.scr?.k;try{navigator.vibrate&&navigator.vibrate([90,60,90])}catch(e){}}}
     if(this.s.ask&&!pa&&!this.snt&&this.end-n<150&&this.auto){const a=this.auto;this.auto=null;a()}
     if(this.wimg&&this.scr?.th&&this.ths?.k===this.scr.k&&this.ths.l.filter(Boolean).length>=this.scr.th)this.wimg=0;
     if(this.wimg&&n-this.wimg>2500){this.wimg=n;this.bus.send({t:'need',id:this.id})}
@@ -114,8 +114,8 @@ class Mobil{
   vip(){const S=this.s,c=S.cfg,n=S.pl.filter(p=>p.on).length,set=o=>this.bus.send({t:'cfg',id:this.id,cfg:o}),b=(k,v,t)=>`<button data-k="${k}" data-v="${v}" class="${String(c[k])===String(v)?'on':''}">${t}</button>`;
     this.bd.className='bd vp';this.bd.innerHTML=`<h3>${tx('time')}</h3><div class="seg">${[10,15,30,45,60].map(m=>b('min',m,m+' min')).join('')}</div>
       <div class="seg two">${b('mode','ice',tx('ice'))}${b('mode','pals',tx('pals'))}</div>
-      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['mic','iMic'],['act','iAct'],['mis','iMis'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
-      <div class="sel2">${[['tema','tEs',[['mix','tMix'],['a','tA'],['b','tB'],['c','tC']].map(([v,t])=>[v,tx(t)])],['lug','tLu',[['auto',tx('luAuto')],['nadal',tx('luNadal')],...LUOUT.concat(LUNADAL).map(k=>[k,LUG[k].n[LG]]),['non',tx('luNon')]]]].map(([k,t,O])=>`<label><small>${tx(t)}</small><select data-s="${k}">${O.map(([v,n])=>`<option value="${v}" ${c[k]===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div>
+      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['mic','iMic'],['act','iAct'],['mis','iMis'],['mus','iMus'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
+      <div class="sel2">${[['tema','tEs',[['b','tB'],['a','tA'],['c','tC'],['mix','tMix']].map(([v,t])=>[v,tx(t)])],['lug','tLu',[['auto',tx('luAuto')],['nadal',tx('luNadal')],...LUOUT.concat(LUNADAL).map(k=>[k,LUG[k].n[LG]]),['non',tx('luNon')]]]].map(([k,t,O])=>`<label><small>${tx(t)}</small><select data-s="${k}">${O.map(([v,n])=>`<option value="${v}" ${c[k]===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div>
       <p class="pln">${n<3?tx('need3'):S.plan?tx('plan',{b:S.plan.b,m:S.plan.min})+(S.plan.turns?'. '+tx('turns',{k:S.plan.turns===1?tx('once'):tx('times',{n:S.plan.turns})}):''):''}</p>
       ${this.recH()}<button class="btn go" ${n<3?'disabled':''}>${tx(S.ph==='end'?'again':'start')}</button>${this.ownH()}`;
     this.bd.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>set({[e.dataset.k]:e.dataset.k==='min'?+e.dataset.v:e.dataset.v}));
