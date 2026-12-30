@@ -788,6 +788,7 @@ camoff:['Sen permiso de cámara. Usa este botón:','Sin permiso de cámara. Usa 
 opencam:['Abrir a cámara','Abrir la cámara','Obrir la càmera','Kamera ireki'],
 nosala:['Non atopo esa partida. Revisa o código.','No encuentro esa partida. Revisa el código.','No trobo aquesta partida. Revisa el codi.','Ez dut partida hori aurkitzen. Begiratu kodea.'],
 lost:['Reconectando…','Reconectando…','Reconnectant…','Berriro konektatzen…'],
+malfoto:['Esa foto non se pode abrir. Proba con outra.','Esa foto no se puede abrir. Prueba con otra.','Aquesta foto no es pot obrir. Prova amb una altra.','Argazki hori ezin da ireki. Probatu beste batekin.'],
 nonet:['Non hai conexión co servidor.','No hay conexión con el servidor.','No hi ha connexió amb el servidor.','Ez dago zerbitzariarekin konexiorik.'],
 pause:['Pausa','Pausa','Pausa','Pausa'],resume:['Seguir','Seguir','Continuar','Jarraitu'],skip:['Saltar','Saltar','Saltar','Saltatu'],
 endg:['Ir ao final','Ir al final','Anar al final','Amaierara joan'],

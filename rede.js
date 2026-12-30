@@ -16,11 +16,13 @@ async function post(topic,payload,tries=3){
 function listen(topic,cb,onst){
   if(LOCAL){const b=new BroadcastChannel(topic);b.onmessage=e=>cb(e.data);setTimeout(()=>onst&&onst(true),30);return()=>b.close()}
   if(!window.supabase){setTimeout(()=>onst&&onst(false),0);return()=>{}}
-  const ch=sb().channel(topic,{config:{broadcast:{self:false,ack:false}}});
+  const S=sb(),ch=S.channel(topic,{config:{broadcast:{self:false,ack:false}}});
   ch.on('broadcast',{event:'m'},({payload})=>cb(payload)).subscribe(s=>{if(s==='SUBSCRIBED')onst&&onst(true);else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED')onst&&onst(false)});
-  return()=>sb().removeChannel(ch)}
+  return()=>{try{S.removeChannel(ch)}catch(e){}}}
 const emit=(topic,m,tries)=>{if(LOCAL){const b=new BroadcastChannel(topic);b.postMessage(m);setTimeout(()=>b.close(),200);return Promise.resolve(true)}return post(topic,m,tries)};
 const topic=(code,x)=>'dqvs-'+code+(x?'-'+x:'');
+// conexión nova de raíz, por se a anterior quedou morta (móbil bloqueado, cambio de wifi…)
+const novaRede=()=>{if(LOCAL||!_sb)return;try{_sb.removeAllChannels();_sb.realtime.disconnect()}catch(e){}_sb=null};
 // ---- cifrado
 const SUB=window.crypto?.subtle,b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},de64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const pecha=async(k,m)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await SUB.encrypt({name:'AES-GCM',iv},k,typeof m==='string'?new TextEncoder().encode(m):m)),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)};

@@ -3,16 +3,19 @@ const IC={back:'<svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" st
 const XURO='<svg class="xu" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#2B1140" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V13M23 25V8M30 26V11M36 28V18M16 27v7q0 8 10 8t10-9v-6M15 34L8 26"/></g><g fill="none" stroke="#F2BC94" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V13M23 25V8M30 26V11M36 28V18M15 34L8 26"/><path d="M17 28v6q0 7 9 7t9-8v-5M24 30v5"/></g></svg>';
 const OLLO='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24q21-27 42 0-21 27-42 0z" fill="#fff"/><circle cx="24" cy="24" r="9" fill="#C22B6B"/><circle cx="24" cy="24" r="4" fill="#2B1140"/></svg>';
 /* O móbil: pinta o que a tele lle pide. Só se redebuxa cando cambia a pregunta. */
+const dentro=v=>{try{if(v==null)return sessionStorage.getItem('dqvs-en');sessionStorage.setItem('dqvs-en',v)}catch(e){return''}};
 class Mobil{
   constructor(root,mkbus,id,o={}){Object.assign(this,{root,id,demo:!!o.demo,onout:o.onout,faces:{},imgs:{},n:'',face:null,s:null});
     try{this.n=localStorage.getItem('dqvs-nome')||'';this.face=localStorage.getItem('dqvs-cara')}catch(e){}
     // sen foto nin debuxo, tócache un personaxe ao chou
     this.bo=memCara()||azar();this.auto0=!this.face||(()=>{try{return localStorage.getItem('dqvs-tipo')==='b'}catch(e){return false}})();gardaCara(this.bo);
     root.innerHTML='<div class="mo"><div class="hd"></div><div class="bd"></div></div>';this.hd=root.querySelector('.hd');this.bd=root.querySelector('.bd');this.mo=root.querySelector('.mo');
-    this.bus=mkbus(m=>this.msg(m),ok=>{if(ok&&this.in)this.hi();this.netok=ok;this.lost()});
+    this.liga=()=>{this.bus=mkbus(m=>this.msg(m),ok=>{if(ok&&this.in)this.hi();this.netok=ok;this.lost()})};this.liga();
     this.iv=setInterval(()=>this.tick(),250);this.vis=()=>{if(!document.hidden&&this.in)this.hi()};document.addEventListener('visibilitychange',this.vis);
     if(!this.demo){try{history.pushState({dq:1},'')}catch(e){}this.pop=()=>{try{history.pushState({dq:1},'')}catch(e){}if(this.volta)this.volta();else if(!this.in&&o.sair)o.sair()};addEventListener('popstate',this.pop)}
-    this.sair=o.sair;this.join()}
+    this.sair=o.sair;this.sala=o.sala||'';this.join();
+    // se o navegador recarga a páxina a media partida, volve entrar só
+    if(this.sala&&this.n&&dentro()===this.sala)this.$('.go').click()}
   $(s){return this.bd.querySelector(s)}
   hi(){return this.bus.send({t:'hi',id:this.id,n:this.n,face:this.face})}
   fondo(){const s=this.in&&this.s;pintaFondo(this.mo,s?s.cu:'',s?s.sk||'b':'b',s?s.lu:null)}
@@ -26,8 +29,8 @@ class Mobil{
     const nm=this.$('#nm');nm.oninput=()=>this.n=nm.value;
     this.$('[data-a=b]').onclick=()=>this.cara(2);const dd=this.$('.fc .dado');if(dd)dd.onclick=()=>{this.bo=azar();gardaCara(this.bo);this.$('.fc .im').innerHTML=cara(this.bo)};this.$('[data-a=s]').onclick=()=>this.cara(0);this.$('[data-a=d]').onclick=()=>this.cara(1);
     this.$('.go').onclick=async()=>{this.n=nm.value.trim();if(!this.n){nm.focus();return}try{localStorage.setItem('dqvs-nome',this.n)}catch(e){}
-      if(this.auto0){try{this.setFace(await caraJPG(this.bo),'b')}catch(e){}}this.in=true;this.key='';this.wait(tx('loading'));await this.hi();wake();
-      setTimeout(()=>{if(!this.s&&!this.dead){this.in=false;this.join();this.$('.err').textContent=this.netok===false?tx('nonet'):tx('nosala')}},7000);if(this.me())this.render(true)}}
+      if(this.auto0){try{this.setFace(await caraJPG(this.bo),'b')}catch(e){}}this.in=true;this.key='';this.wait(tx('loading'));dentro(this.sala);await this.hi();wake();
+      setTimeout(()=>{if(!this.s&&!this.dead){this.in=false;dentro('');this.join();this.$('.err').textContent=this.netok===false?tx('nonet'):tx('nosala')}},7000);if(this.me())this.render(true)}}
   // facer a túa cara: foto ou debuxo, coas dúas á man e sempre con volta atrás
   cara(modo){this.key='cara';this.stop();this.volta=()=>this.join();this.bd.className='bd '+(modo?'pn':'ca');
     this.bd.innerHTML=`<div class="bar"><button class="bk" aria-label="${tx('back')}">${IC.back}<span>${tx('back')}</span></button>${this.tabs(modo,1)}</div><div class="zo"></div>`;
@@ -53,7 +56,7 @@ class Mobil{
       pe.querySelector('.re').onclick=()=>{const m=F.m,f=F.f;this.stop();this.cam(cb,live,tras).then(()=>{});if(this.fx){this.fx.m=m;this.fx.f=f}};pe.querySelector('.ok').onclick=()=>{const v=out();this.stop();cb(v)};
       if(live)this.lvf=()=>F.img(150).toDataURL('image/jpeg',.5)};
     const file=()=>{F.c.hidden=true;const n=document.createElement('div');n.className='nc';n.innerHTML=`<p>${tx('camoff')}</p><label class="btn">${tx('opencam')}<input type="file" accept="image/*" capture="${tras?'environment':'user'}" hidden></label>`;V.append(n);
-      n.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;const o=URL.createObjectURL(f),i=await loadImg(o);URL.revokeObjectURL(o);if(this.fx!==F)return;n.remove();F.c.hidden=false;F.src(square(i,i.naturalWidth,i.naturalHeight,720),false);xa()}};
+      n.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;const o=URL.createObjectURL(f),i=await loadImg(o).catch(()=>null);URL.revokeObjectURL(o);if(!i){n.querySelector('p').textContent=tx('malfoto');return}if(this.fx!==F)return;n.remove();F.c.hidden=false;F.src(square(i,i.naturalWidth,i.naturalHeight,720),false);xa()}};
     try{if(!navigator.mediaDevices?.getUserMedia)throw 0;const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:tras?'environment':'user',width:{ideal:960},height:{ideal:960}},audio:false});
       if(this.key!==k||this.fx!==F){st.getTracks().forEach(t=>t.stop());return}
       this.str=st;const v=document.createElement('video');v.playsInline=v.muted=true;v.setAttribute('playsinline','');v.className='ov';V.append(v);v.srcObject=st;await v.play().catch(()=>{});const M=st.getVideoTracks()[0]?.getSettings?.().facingMode,mir=M?M==='user':!tras;F.src(v,mir);
@@ -69,14 +72,18 @@ class Mobil{
     if(m.t==='faces'){Object.assign(this.faces,m.f);for(const i in m.f)this.bd.querySelectorAll(`[data-f="${i}"]`).forEach(e=>e.innerHTML=`<img src="${m.f[i]}" alt="">`)}
     else if(m.t==='img'){this.imgs={[m.key]:m.img};if(this.wimg&&this.scr?.k===m.key)this.render(true)}
     else if(m.t==='th'){if(this.ths?.k!==m.k)this.ths={k:m.k,l:[]};this.ths.l[m.i]=m.img;if(this.scr?.k===m.k){const e=this.bd.querySelector(`.os [data-i="${m.i}"] .th`);if(e)e.innerHTML=`<img src="${m.img}" alt="">`}}
+    else if(m.t==='ths')m.l.forEach(([i,img])=>this.msg({t:'th',k:m.k,i,img}));
     else if(m.t==='spy'){const e=this.$('.spy');if(e&&this.scr?.k===m.k){e.textContent=m.r.length?tx('spy1')+' '+m.r.map(x=>x[0]+' '+x[1]).join(', '):tx('spy0');if(m.r.length)this.$('.ey')?.remove()}}
     else if(m.t==='mis')this.misGot(m.m);else if(m.t==='rec'){this.rc=m.r;this.key='';if(this.s)this.render()}
-    else if(m.t==='full'){this.in=false;this.join()}
+    else if(m.t==='full'){this.in=false;dentro('');this.join()}
     else if(m.t==='st'){this.ls=Date.now();if(m.ph==='play'&&this.s?.ph!=='play')this.rc=null;this.s=m;if(m.lang!==LG&&!this.demo)setLG(m.lang);if(!this.in)return;
       if(!this.me()){if(Date.now()-(this.lh||0)>3000){this.lh=Date.now();this.hi()}return}
       this.end=Date.now()+m.left;this.lost();this.render()}}
   lost(){const l=this.in&&this.s&&Date.now()-(this.ls||0)>13000;this.mo.classList.toggle('lost',!!l);this.mo.dataset.lost=tx('lost')}
   tick(){const n=Date.now();if(this.in&&n-(this.lpg||0)>9000){this.lpg=n;this.bus.send({t:'ping',id:this.id,k:this.scr?.k},1);this.lost()}
+    // a tele fala cada 4 s: se leva 10 calada, a conexión morreu e faise outra
+    if(this.in&&this.s&&!this.demo&&!document.hidden&&n-this.ls>10000&&n-(this.lr||0)>9000){this.lr=n;this.bus.off();novaRede();this.liga()}
+    if(!document.hidden&&!this.demo&&n-(this.lv||0)>2000){this.lv=n;try{localStorage.setItem('dqvs-vivo',JSON.stringify([this.id,n]))}catch(e){}}
     if(!this.s||!this.in)return;const c=this.hd.querySelector('.clk'),pa=this.s.pa;if(pa)this.end+=250;const l=Math.max(0,Math.ceil((this.end-n)/1000));if(c){c.textContent=this.s.ask?l:'';c.classList.toggle('hot',l<=5)}
     if(this.s.ask&&!pa&&!this.snt&&this.end-n<150&&this.auto){const a=this.auto;this.auto=null;a()}
     if(this.wimg&&this.scr?.th&&this.ths?.k===this.scr.k&&this.ths.l.filter(Boolean).length>=this.scr.th)this.wimg=0;
@@ -150,7 +157,7 @@ class Mobil{
     o('.gj',async e=>{e.currentTarget.disabled=true;let x;try{x=await imaxeXogo(cat)}catch(_){e.target.disabled=false;return}vai(x,1)});
     o('.gd',()=>{if(this.gdk!==c.k){this.bor=null;this.gdk=c.k}const z=()=>{if(this.pt?.strokes>0)this.bor=this.pt.out();this.stop();this.k_gal(c,null,cat)};this.volta=z;this.bd.className='bd pn';this.bd.innerHTML=`<div class="bar"><button class="bk" aria-label="${tx('back')}">${IC.back}<span>${tx('back')}</span></button><b class="gdt">${esc(Q?GALE[cat].n[LG]:c.q)}</b></div><div class="zo"></div>`;this.$('.bk').onclick=z;this.lenzo(x=>{this.stop();vai(x)});this.auto=()=>{if(this.pt?.strokes>0)this.send(pon(this.pt.out()))}});
     o('.gcm',()=>{const z=()=>{this.stop();this.k_gal(c,null,cat)};this.volta=z;this.bd.className='bd ca';this.bd.innerHTML=`<div class="bar"><button class="bk" aria-label="${tx('back')}">${IC.back}<span>${tx('back')}</span></button><b class="gdt">${esc(Q?GALE[cat].n[LG]:c.q)}</b></div><div class="zo"></div>`;this.$('.bk').onclick=z;this.cam(x=>{this.stop();vai(x)},false,cat!=='pers')});
-    this.bd.querySelectorAll('.gop input').forEach(n=>n.onchange=async()=>{const f=n.files[0];if(!f)return;const u=URL.createObjectURL(f);let i;try{i=await loadImg(u)}catch(x){URL.revokeObjectURL(u);return}URL.revokeObjectURL(u);
+    this.bd.querySelectorAll('.gop input').forEach(n=>n.onchange=async()=>{const f=n.files[0];if(!f)return;const u=URL.createObjectURL(f);let i;try{i=await loadImg(u)}catch(x){URL.revokeObjectURL(u);const g=this.$('.gh');if(g){g.textContent=tx('malfoto');g.classList.add('err')}n.value='';return}URL.revokeObjectURL(u);
       const k=Math.min(1,900/Math.max(i.naturalWidth,i.naturalHeight)),t=document.createElement('canvas');t.width=Math.round(i.naturalWidth*k);t.height=Math.round(i.naturalHeight*k);t.getContext('2d').drawImage(i,0,0,t.width,t.height);vai(jpg(t,1.1e5))})}
   // tocar un punto dunha imaxe
   k_tap(c){const im=this.imgs[c.k];if(!im){this.wimg=Date.now();return this.wait(tx('loading'))}this.wimg=0;this.bd.className='bd an tp';let v=this.un===c.k&&this.last?.k===c.k?this.last.v:null;this.bd.innerHTML=this.q(c)+`<div class="tpz"><div><img src="${im}" alt="" draggable="false"><i class="pin" hidden></i></div></div><div class="fo"><button class="btn go" disabled>${tx('send')}</button></div>`;

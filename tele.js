@@ -37,13 +37,15 @@ function planear(cfg,n){
   pl.push({k:final,n:final==='quen'?3:1,last:true});
   const s=slots();return{pl,min:Math.round((t+100+mis+Math.min(lugN(cfg),pl.length>>1)*62)/60),turns:Math.floor(s/n)}}
 
+// agrupa imaxes en mensaxes de menos de 120 kB (o tope do servizo son 256 kB, xa cifradas)
+const paquetes=L=>{const o=[];let a=[],n=0;for(const x of L){if(!x[1])continue;if(a.length&&n+x[1].length>12e4){o.push(a);a=[];n=0}a.push(x);n+=x[1].length}if(a.length)o.push(a);return o};
 class Tele{
   constructor(root,mkbus,code,o={}){
     Object.assign(this,{root,code,demo:!!o.demo,P:[],ph:'lobby',scr:{k:0},ans:{},used:{},own:[],album:[],stat:{},cfg:{min:15,mode:'ice',foto:true,pint:true,text:true,voz:true,mic:true,act:true,mis:true,tema:'mix',lug:NADAL?'nadal':'auto'},left:0});
     try{this.used=JSON.parse(localStorage.getItem('dqvs-usadas'))||{}}catch(e){}
     root.innerHTML=`<div class="tv"><div class="esc"></div><div class="cab"></div><div class="tvin"><div class="stage"></div><div class="feet"></div></div><div class="corner"></div><div class="say"><p aria-live="polite"></p>${VECINA()}</div></div>`;
     this.st=root.querySelector('.stage');this.feet=root.querySelector('.feet');this.cor=root.querySelector('.corner');this.tv=root.querySelector('.tv');this.cab=root.querySelector('.cab');this.es=root.querySelector('.esc');
-    this.bus=mkbus(m=>this.msg(m),on=>{this.net=on;if(this.ph==='lobby')this.lobby()});
+    this.liga=()=>{this.bus=mkbus(m=>{this.lm=Date.now();this.msg(m)},on=>{this.net=on;if(this.ph==='lobby')this.lobby()})};this.liga();
     this.sy=root.querySelector('.say');this.syp=root.querySelector('.say p');this.lobby();this.props();this.iv=setInterval(()=>this.tick(),250);
     this.sala=o.lang;}
   L(q){return q.t[LG]}
@@ -58,14 +60,14 @@ class Tele{
         this.P.push({id:m.id,n:String(m.n||'?').slice(0,14),c,face:m.face||null,s:0,j:3,e:1,on:true,seen:Date.now(),sub:0,r:rot()});this.sfx('in');if(this.ph==='lobby')this.com('entra',m.n,500)}
       else{p.n=String(m.n||p.n).slice(0,14);if(m.face)p.face=m.face}
       const q=this.p(m.id);if(q.face)mini(q.face,110).then(f=>{q.fc=f;this.bus.all({t:'faces',f:{[q.id]:f}})});
-      this.P.forEach(x=>{if(x.fc&&x!==q)this.bus.to(m.id,{t:'faces',f:{[x.id]:x.fc}})});
+      const fs={};this.P.forEach(x=>{if(x.fc&&x!==q)fs[x.id]=x.fc});if(Object.keys(fs).length)this.bus.to(m.id,{t:'faces',f:fs});
       if(this.scr.imgs?.[m.id])this.bus.to(m.id,{t:'img',key:this.scr.k,img:this.scr.imgs[m.id]});
       if(this.ph==='play'&&!this.misF){const z=this.p(m.id);if(z.mi||this.P.some(x=>x.mi))this.misDar(z)}
       this.push();if(this.ph==='lobby')this.lobby();else this.foot()}
     else if(!p)return;
     else if(m.t==='mis')this.misMsg(p,m);
     else if(m.t==='ping'){if(m.k!==this.scr.k)this.push()}
-    else if(m.t==='need'){const i=this.scr.imgs?.[m.id];if(i)this.bus.to(m.id,{t:'img',key:this.scr.k,img:i});if(this.th&&this.scr.th)this.th.forEach((x,i)=>this.bus.to(m.id,{t:'th',k:this.scr.k,i,img:x}))}
+    else if(m.t==='need'){const i=this.scr.imgs?.[m.id];if(i)this.bus.to(m.id,{t:'img',key:this.scr.k,img:i});if(this.th&&this.scr.th)paquetes(this.th.map((x,i)=>[i,x])).forEach(l=>this.bus.to(m.id,{t:'ths',k:this.scr.k,l}))}
     else if(m.t==='a'){if(m.k!==this.scr.k||!this.asking||this.ans[m.id])return;this.ans[m.id]={v:m.v,j:!!m.j&&p.j>0};if(m.j&&p.j>0)p.j--;this.sfx('pop');this.foot();this.push()}
     else if(m.t==='un'){const a=this.ans[m.id];if(a&&this.asking&&m.k===this.scr.k){if(a.j)p.j++;delete this.ans[m.id];this.foot();this.push()}}
     else if(m.t==='live'){if(m.k===this.scr.k&&this.onlive)this.onlive(m.id,m.img)}
@@ -83,10 +85,12 @@ class Tele{
     plan:this.ph==='lobby'&&this.on().length>2?(({pl,min,turns})=>({b:pl.length,min,turns}))(this.plan()):null,
     scr:{...s,imgs:undefined,needs:s.imgs?Object.keys(s.imgs):0},left:this.asking?this.left:0,done:Object.keys(this.ans),ask:!!this.asking}}
   plan(){const k=JSON.stringify([this.cfg,this.on().length]);if(this._pk!==k){this._pk=k;this._pl=planear(this.cfg,this.on().length)}return this._pl}
-  push(){clearTimeout(this.pt);this.pt=setTimeout(()=>{this.lp=Date.now();this.bus.all(this.pub(),2)},40)}
+  push(){clearTimeout(this.pt);this.pt=setTimeout(()=>{this.lp=Date.now();this.bus.all(this.pub(),2)},Math.max(40,(this.lp||0)+(this.P.length>5?350:150)-Date.now()))}
   tick(){const n=Date.now(),d=n-(this.lt||n);this.lt=n;
     if(!this.demo)this.P.forEach(p=>{if(p.on&&n-p.seen>30000){p.on=false;this.push();if(this.ph==='lobby')this.lobby();else this.foot()}});
     if(n-(this.lp||0)>4000)this.push();
+    // se hai xente e leva moito sen chegar nada, a conexión morreu: faise outra
+    if(!this.demo&&this.on().length&&n-(this.lm||n)>21000&&n-(this.lr||0)>20000){this.lr=n;this.bus.off();novaRede();this.liga();this.push()}
     if(!this.paused&&this.wt>0)this.wt-=d;
     if(this.asking&&!this.paused){this.left-=d;const s=Math.ceil(this.left/1000);const el=this.cor.querySelector('.clk');
       if(el){el.textContent=Math.max(0,s);el.classList.toggle('hot',s<=5);if(s!==this.ls&&s<=5&&s>0)this.sfx('tic')}if(s===9&&s!==this.ls&&this.secs>25&&!VOZ.busy)this.com('presa');this.ls=s}}
@@ -96,7 +100,7 @@ class Tele{
     if(this.toEnd)return Promise.resolve({});
     this.ans={};this.scr={k:(this.scr.k||0)+1,o:this.cur,...spec};this.left=secs*1000;this.secs=secs;this.sy.className='say';if(this.lq){VOZ.say(this.lq.k,spec.say||(spec.who&&!VOZ.pack().length?tx('about',{n:this.p(spec.who).n})+'. ':'')+(spec.q||''));this.lq=null}this.asking=true;this.skip=false;this.foot();this.corner(true);this.push();
     if(spec.imgs)for(const id in spec.imgs)this.bus.to(id,{t:'img',key:this.scr.k,img:spec.imgs[id]});
-    const need=()=>this.on().filter(p=>!spec.only||spec.only.includes(p.id));
+    const ini=this.P.map(p=>p.id),need=()=>this.on().filter(p=>ini.includes(p.id)&&(!spec.only||spec.only.includes(p.id)));
     return new Promise(r=>{const i=setInterval(()=>{
       if(need().every(p=>this.ans[p.id])&&!(VOZ.busy&&secs*1000-this.left<9000)||this.left<-grace||this.skip||this.dead){clearInterval(i);this.skip=this.toEnd||false;this.asking=false;this.onlive=null;this.scr={k:this.scr.k+1,kind:'look',o:this.cur};this.corner();this.push();const a=this.ans;this.ans={};this.foot();r(a)}},120)})}
   add(id,n,j){const p=this.p(id);if(!p||!n)return;n=Math.round(n*(j?2:1)*(this.dbl?2:1));p.s+=n;p.g=(p.g||0)+n;if(j)p.gj=true}
@@ -145,14 +149,19 @@ class Tele{
   async play(o){let pl,i0=0;
     this.ph='play';this.toEnd=false;this.dbl=false;this.vz();
     if(o){pl=o.pl;i0=o.i}else{this.album=[];this.stat={};this.sab={};this.P=this.P.filter(p=>p.on);this.P.forEach(p=>{p.s=0;p.j=3;p.e=1;p.sub=0;p.d=0;p.mi=null});this.mv=0;this.lu=null;this.vis=[];this.ino=0;pl=this.plan().pl;this.lus=lugares(this.cfg,pl.length,this.used);this._pk=0;
-      this.bg();this.foot();this.corner();this.scr={k:this.scr.k+1,kind:'look'};this.push();this.show(`<div class="wallp" ${ancho(this.P.length,11)}>${this.P.map(p=>this.photo(p.id)).join('')}</div>`);this.com('inicio','',100);await this.wait(4200);if(this.cfg.mis&&!this.dead&&!this.toEnd)await this.misIni()}
-    for(let n=i0;n<pl.length;n++){const b=pl[n];if(this.dead)return;if(this.toEnd||this.on().length<2)break;this.snap(pl,n);
-      const lg=this.lus?.find(c=>n>=c.a&&n<=c.z);if(lg&&n===lg.a)await this.chega(lg.k);else if(lg)this.lu=lg.k;
-      let ev=null;if(lg&&n===lg.i&&this.on().length>2)await this.evLugar(lg.k);else if(n>0&&n%3===2&&!b.last&&n!==lg?.a&&this.on().length>2)ev=await this.suceso();if(this.dead)return;if(this.toEnd)break;this.dbl=!!b.last||ev?.k==='dobre';this.P.forEach(p=>p.b0=p.s);await this.intro(b.k,b.last);
-      for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++){this.cero();await this['f_'+b.k]()}
-      if(this.tro)this.troca(ev.A,ev.B);if(ev&&!this.toEnd&&!this.dead)await this.remate(ev);this.scr={k:this.scr.k+1,kind:'look'};
-      if(!b.last&&!this.toEnd&&n%2===1)await this.rank()}
-    if(this.tro){this.tro.forEach(([p,c])=>Object.assign(p,c));this.tro=null}if(!this.dead)await this.misFin();if(!this.dead)await this.fin()}
+      this.bg();this.foot();this.corner();this.scr={k:this.scr.k+1,kind:'look'};this.push();this.show(`<div class="wallp" ${ancho(this.P.length,11)}>${this.P.map(p=>this.photo(p.id)).join('')}</div>`);this.com('inicio','',100);await this.wait(4200);if(this.cfg.mis&&!this.dead&&!this.toEnd)await this.proba('misIni')}
+    for(let n=i0;n<pl.length;n++){const b=pl[n];if(this.dead)return;if(this.toEnd)break;if(!await this.agarda())break;this.snap(pl,n);
+      const lg=this.lus?.find(c=>n>=c.a&&n<=c.z);if(lg&&n===lg.a)await this.proba('chega',lg.k);else if(lg)this.lu=lg.k;
+      let ev=null;if(lg&&n===lg.i&&this.on().length>2)await this.proba('evLugar',lg.k);else if(n>0&&n%3===2&&!b.last&&n!==lg?.a&&this.on().length>2)try{ev=await this.suceso()}catch(e){ev=null;await this.apuro(e,'suceso')}if(this.dead)return;if(this.toEnd)break;this.dbl=!!b.last||ev?.k==='dobre';this.P.forEach(p=>p.b0=p.s);await this.proba('intro',b.k,b.last);
+      for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++){this.cero();if(!await this.agarda())break;try{await this['f_'+b.k]()}catch(e){await this.apuro(e,b.k)}}
+      if(this.tro)try{this.troca(ev.A,ev.B)}catch(e){this.tro.forEach(([p,c])=>Object.assign(p,c));this.tro=null}if(ev&&!this.toEnd&&!this.dead)try{await this.remate(ev)}catch(e){await this.apuro(e,'remate')}this.scr={k:this.scr.k+1,kind:'look'};
+      if(!b.last&&!this.toEnd&&n%2===1)await this.proba('rank')}
+    if(this.tro){this.tro.forEach(([p,c])=>Object.assign(p,c));this.tro=null}if(!this.dead)try{await this.misFin()}catch(e){await this.apuro(e,'mision')}if(!this.dead)try{await this.fin()}catch(e){console.error('fin',e);this.ph='end';this.bg('rank');this.push();this.corner();this.foot();this.show(`<div class="alb"><h2>${tx('end')}</h2><div class="rk mini">${[...this.P].sort((a,b)=>b.s-a.s).map((p,i)=>`<div class="rr" style="--c:${p.c}"><b>${i+1}. ${esc(p.n)}</b><em>${p.s}</em></div>`).join('')}</div></div>`)}}
+  // se unha fase falla, a partida segue coa seguinte
+  async proba(f,...a){try{return await this[f](...a)}catch(e){await this.apuro(e,f)}}
+  async apuro(e,k){console.error('fase',k,e);this.asking=false;this.onlive=null;this.th=null;this.ans={};this.skip=this.toEnd||false;this.scr={k:(this.scr.k||0)+1,kind:'look'};this.corner();this.push();await this.wait(300)}
+  // se cae a conexión de case todos, agarda ata cinco minutos en vez de rematar
+  async agarda(){const t=Date.now();if(this.demo||this.on().length>1)return true;this.show(`<div class="intro"><h1>${tx('lost')}</h1></div>`);while(this.on().length<2&&!this.toEnd&&!this.dead&&Date.now()-t<3e5)await new Promise(r=>setTimeout(r,300));if(this.on().length>1)await new Promise(r=>setTimeout(r,1500));return this.on().length>1&&!this.toEnd}
   async intro(k,last){this.cero();this.bg(k);const f=FASES[k];this.scr={k:this.scr.k+1,kind:'look',f:k};this.foot();this.corner();this.push();this.sfx('intro');
     this.show(`<div class="intro fa">${obx(k)}<div><h1>${f.n[LG]}</h1><p>${f.h[LG]}</p>${last?`<p class="lst">${tx('last')}</p>`:''}</div></div>`);VOZ.say('fase_'+k,(f.n[LG]+'. '+f.h[LG]).replace('?.','?'));await this.wait(4500);if(last){this.com('final','',0);await this.wait(3000)}}
   async rank(){this.cero();this.bg('rank');const o=[...this.P].sort((a,b)=>b.s-a.s),mx=Math.max(1,o[0].s),nm=this.P.filter(p=>p.mi?.v).length;this.sfx('intro');
@@ -256,7 +265,7 @@ class Tele{
     this.show(this.title(q)+`<div class="wallp gal" ${grella(n,AR,20,cap(G[0])?1.9:.4)}>${G.map((g,i)=>this.pic(g.img,{l:Lt(i),ar,cap:cap(g),r:0})).join('')}</div>`,'g');this.sfx('rev');
     const own={};if(!grupo)G.forEach((g,i)=>g.by.forEach(b=>(own[b]=own[b]||[]).push(i)));
     const pr=this.ask({f:'gal',kind:'opts',let:1,th:n,ar:ar?.5:1,q,opts:G.map((g,i)=>names?this.p(g.by[0])?.n||'?':g.t||''),own,note:tx('best')},30),k=this.scr.k;
-    this.th=[];G.forEach(async(g,i)=>{const x=await peq(g.img,ar?190:300);if(this.scr.k===k){this.th[i]=x;this.bus.all({t:'th',k,i,img:x})}});
+    Promise.all(G.map(g=>peq(g.img,ar?190:300).catch(()=>null))).then(async X=>{if(this.scr.k!==k)return;this.th=X;for(const l of paquetes(X.map((x,i)=>[i,x]))){if(this.scr.k!==k)return;this.bus.all({t:'ths',k,l});await new Promise(r=>setTimeout(r,250))}});
     const v=await pr;this.th=null;const t=this.tally(v),mx=Math.max(0,...Object.values(t).map(x=>x.length)),filas=Math.max(1,...Object.values(t).map(x=>Math.ceil(x.length/2)));
     G.forEach((g,i)=>g.by.forEach(b=>{const n=(t[i]||[]).length;this.add(b,n*(g.by.length>1?50:80));this.count(b,'art',n)}));
     // no resultado, con moitas imaxes, saen só as máis votadas (ata 6) para que se vexan ben
