@@ -40,7 +40,7 @@ class Mobil{
   tabw(f){this.$('.tb').onclick=e=>{const m=e.target.dataset.m;if(m==null||e.target.classList.contains('on'))return;if(this.pt?.strokes>0)this.bor=this.pt.out();f(+m)}}
   // lenzo solto: se xa debuxaras algo e volves, segue aí
   lenzo(cb,live){const z=this.$('.zo');z.innerHTML=`<div class="pnt"></div><button class="btn go">${tx('done')}</button>`;this.pt=new Pintar(z.querySelector('.pnt'),{base:this.bor||null});
-    const f=()=>{const v=this.pt.out();this.bor=v;cb(v)};this.auto=f;z.querySelector('.go').onclick=f;if(live)this.lvf=()=>{if(!this.pt?.dirty)return null;this.pt.dirty=false;return this.pt.mini(150)}}
+    const f=()=>{if(this.key==='cara'&&!this.bor&&!(this.pt.strokes>0)){this.join();return}const v=this.pt.out();this.bor=v;cb(v)};this.auto=f;z.querySelector('.go').onclick=f;if(live)this.lvf=()=>{if(!this.pt?.dirty)return null;this.pt.dirty=false;return this.pt.mini(150)}}
   setFace(v,t='f'){this.face=v;this.auto0=t==='b';try{localStorage.setItem('dqvs-cara',v);localStorage.setItem('dqvs-tipo',t)}catch(e){}}
   stop(){if(this.pt){this.pt.end();this.pt=null}if(this.fx){this.fx.end();this.fx=null}if(this.str){this.str.getTracks().forEach(t=>t.stop());this.str=null}this.auto=null;this.lvf=null}
   // ---- cámara: vista previa con espellos deformantes; tras disparar aínda se poden cambiar

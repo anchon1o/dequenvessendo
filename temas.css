@@ -218,3 +218,6 @@ input,textarea{border-radius:var(--rd)}.mo input:not([type=range]),.mo textarea,
 .esp{display:grid;grid-template-columns:auto 1fr;gap:2.4em;align-items:center;width:100%;justify-items:center}.esi .ft{width:23em}.esp .q{text-align:left}.rf{display:flex;align-items:center;gap:12px;flex:none}.rf img{width:84px;height:84px;object-fit:cover;border:3px solid var(--gold);border-radius:calc(var(--rd)*.5)}.rf h2{margin:0}
 .esp .q{max-width:15em!important;justify-self:start}.esp>div:last-child{padding-top:1.6em}
 .tb.seg button.on{color:var(--ink)}
+
+/* nas presentacións a burbulla vai baixiña, para non tapar a explicación */
+.tv:has(.intro.fa):not(.todos) .say p{max-width:30em;font-size:1.1em;padding:.5em .9em;margin-bottom:.7em}
