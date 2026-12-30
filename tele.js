@@ -59,12 +59,13 @@ class Tele{
         const used=this.P.map(x=>x.c),c=COL.find(c=>!used.includes(c));
         this.P.push({id:m.id,n:String(m.n||'?').slice(0,14),c,face:m.face||null,s:0,j:3,e:1,on:true,seen:Date.now(),sub:0,r:rot()});this.sfx('in');if(this.ph==='lobby')this.com('entra',m.n,500)}
       else{p.n=String(m.n||p.n).slice(0,14);if(m.face)p.face=m.face}
-      const q=this.p(m.id);if(q.face)mini(q.face,110).then(f=>{q.fc=f;this.bus.all({t:'faces',f:{[q.id]:f}})});
+      const q=this.p(m.id);if(m.pe){q.cam=m.pe.c;q.mic=m.pe.m}if(q.face)mini(q.face,110).then(f=>{q.fc=f;this.bus.all({t:'faces',f:{[q.id]:f}})});
       const fs={};this.P.forEach(x=>{if(x.fc&&x!==q)fs[x.id]=x.fc});if(Object.keys(fs).length)this.bus.to(m.id,{t:'faces',f:fs});
       if(this.scr.imgs?.[m.id])this.bus.to(m.id,{t:'img',key:this.scr.k,img:this.scr.imgs[m.id]});
       if(this.ph==='play'&&!this.misF){const z=this.p(m.id);if(z.mi||this.P.some(x=>x.mi))this.misDar(z)}
       this.push();if(this.ph==='lobby')this.lobby();else this.foot()}
     else if(!p)return;
+    else if(m.t==='perm'){p.cam=m.c;p.mic=m.m;this.push();if(this.ph==='lobby')this.lobby()}
     else if(m.t==='mis')this.misMsg(p,m);
     else if(m.t==='ping'){if(m.k!==this.scr.k)this.push()}
     else if(m.t==='need'){const i=this.scr.imgs?.[m.id];if(i)this.bus.to(m.id,{t:'img',key:this.scr.k,img:i});if(this.th&&this.scr.th)paquetes(this.th.map((x,i)=>[i,x])).forEach(l=>this.bus.to(m.id,{t:'ths',k:this.scr.k,l}))}
@@ -80,11 +81,12 @@ class Tele{
       if(m.t==='start'&&(this.ph==='lobby'||this.ph==='end')&&this.on().length>=3)this.play();
       if(m.t==='pause'){this.paused=!this.paused;this.tv.classList.toggle('paused',this.paused);if(this.paused)VOZ.stop();this.push()}
       if(m.t==='skip'){this.skip=true}
+      if(m.t==='reset'&&this.ph==='play'){this.reini=true;this.paused=false;this.tv.classList.remove('paused');this.toEnd=true;this.skip=true}
       if(m.t==='end'){this.toEnd=true;this.skip=true}}}
-  pub(){const s=this.scr;return{t:'st',lang:LG,sk:this.sk,cu:this.cur,lu:this.lz,ph:this.ph,vip:this.P.find(x=>x.on)?.id,voz:VOZ.hai(),cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,g:this.asking?0:p.g||0,j:p.j,e:p.e,on:p.on})),
+  pub(){const s=this.scr;return{t:'st',lang:LG,sk:this.sk,cu:this.cur,lu:this.lz,ph:this.ph,vip:this.P.find(x=>x.on)?.id,voz:VOZ.hai(),cfg:this.cfg,pa:!!this.paused,pl:this.P.map(p=>({id:p.id,n:p.n,c:p.c,s:p.s,g:this.asking?0:p.g||0,j:p.j,e:p.e,on:p.on,pc:p.cam||'?',pm:p.mic||'?'})),
     plan:this.ph==='lobby'&&this.on().length>2?(({pl,min,turns})=>({b:pl.length,min,turns}))(this.plan()):null,
     scr:{...s,imgs:undefined,needs:s.imgs?Object.keys(s.imgs):0},left:this.asking?this.left:0,done:Object.keys(this.ans),ask:!!this.asking}}
-  plan(){const k=JSON.stringify([this.cfg,this.on().length]);if(this._pk!==k){this._pk=k;this._pl=planear(this.cfg,this.on().length)}return this._pl}
+  plan(){const mi=this.on().filter(p=>p.mic!=='no').length>1,k=JSON.stringify([this.cfg,this.on().length,mi]);if(this._pk!==k){this._pk=k;this._pl=planear(mi?this.cfg:{...this.cfg,mic:false},this.on().length)}return this._pl}
   push(){clearTimeout(this.pt);this.pt=setTimeout(()=>{this.lp=Date.now();this.bus.all(this.pub(),2)},Math.max(40,(this.lp||0)+(this.P.length>5?350:150)-Date.now()))}
   tick(){const n=Date.now(),d=n-(this.lt||n);this.lt=n;this.musica();
     if(!this.demo)this.P.forEach(p=>{if(p.on&&n-p.seen>30000){p.on=false;this.push();if(this.ph==='lobby')this.lobby();else this.foot()}});
@@ -121,7 +123,7 @@ class Tele{
     // nunca corta a frase anterior: agarda a que remate (se entra moita xente de golpe, só saúda á última)
     if(VOZ.busy||Date.now()-(this.lc||0)<1800){this.ct=setTimeout(f,120);return}
     this.cola=false;this.lc=Date.now();const l=VOZ.line(c,name);VOZ.say(l.key,l.text);this.syp.textContent=l.text;this.sy.className='say on';clearTimeout(this.ch);this.ch=setTimeout(()=>this.sy.className='say',5500)};this.ct=setTimeout(f,ms)}
-  snap(pl,i){const o={t:Date.now(),lus:this.lus,vis:this.vis,ino:this.ino,code:this.code,lg:LG,cfg:this.cfg,pl,i,stat:this.stat,sab:this.sab,own:this.own,P:this.P.map(({id,n,c,face,fc,s,j,e,sub,r,mi})=>({id,n,c,face,fc,s,j,e,sub,r,mi}))};
+  snap(pl,i){const o={t:Date.now(),lus:this.lus,vis:this.vis,ino:this.ino,code:this.code,lg:LG,cfg:this.cfg,pl,i,stat:this.stat,sab:this.sab,own:this.own,P:this.P.map(({id,n,c,face,fc,s,j,e,sub,r,mi,cam,mic})=>({id,n,c,face,fc,s,j,e,sub,r,mi,cam,mic}))};
     if(this.demo)return;try{sessionStorage.setItem('dqvs-partida',JSON.stringify({...o,album:this.album.filter(a=>!a.pv)}))}catch(e){try{sessionStorage.setItem('dqvs-partida',JSON.stringify(o))}catch(e){}}}
   async resume(o){this.cfg=o.cfg;this.stat=o.stat;this.sab=o.sab||{};this.lus=o.lus||[];this.vis=o.vis||[];this.ino=o.ino;this.own=o.own||[];this.album=o.album||[];this.P=o.P.map(p=>({...p,on:false,seen:0,d:0}));this.ph='play';this.scr={k:Date.now()%1e6*100,kind:'look'};this.vz();this.bg();this.corner();this.foot();this.push();
     this.show(`<div class="intro"><h1>${tx('lost')}</h1></div>`);for(let i=0;i<60&&this.on().length<this.P.length;i++)await new Promise(r=>setTimeout(r,250));if(!this.dead)this.play(o)}
@@ -144,7 +146,7 @@ class Tele{
     if(!this.demo){const q=qrcode(0,'M');q.addData(url);q.make();qr=`<div class="qr">${q.createSvgTag({scalable:true,margin:1})}<p>${tx('scan')}</p><p>${tx('orgo')} <b>${esc(location.host)}</b></p><p class="code">${this.code}</p></div>`}
     const on=this.on(),n=on.length,pl=n>2?this.plan():null;
     this.show(`<div class="lob"><div class="lt"><h1 class="logo">De quen<br>vés sendo</h1><p class="sb">${tx('sub')}</p>${this.net===false&&!this.demo?`<p class="warn">${tx('nonet')}</p>`:''}</div>${qr}
-      <div class="wallp ${n>4?'m':''}">${on.map(p=>this.photo(p.id)).join('')||`${VECINA()}<p class="wp">${tx('waitP')}</p>`}</div>
+      <div class="wallp ${n>3?'m':''}">${on.map(p=>this.photo(p.id,{x:permIc(p)})).join('')||`${VECINA()}<p class="wp">${tx('waitP')}</p>`}</div>
       <p class="inf">${n<1?'':n<3?tx('need3'):tx('vipW',{n:esc(on[0].n)})+(pl?'. '+tx('plan',{b:pl.pl.length,m:pl.min}):'')}</p></div>`,'')}
   // preguntas propostas pola xente e xa aprobadas
   async props(){if(this.demo||LOCAL||this.pr)return;this.pr=1;try{const j=await(await fetch(SB_URL+'/rest/v1/dqvs_propostas?select=fase,texto,lingua&aprobada=eq.true&limit=1000',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}})).json();
@@ -159,7 +161,9 @@ class Tele{
       for(let i=0;i<b.n&&!this.toEnd&&!this.dead;i++){this.cero();if(!await this.agarda())break;try{await this['f_'+b.k]()}catch(e){await this.apuro(e,b.k)}}
       if(this.tro)try{this.troca(ev.A,ev.B)}catch(e){this.tro.forEach(([p,c])=>Object.assign(p,c));this.tro=null}if(ev&&!this.toEnd&&!this.dead)try{await this.remate(ev)}catch(e){await this.apuro(e,'remate')}this.scr={k:this.scr.k+1,kind:'look'};
       if(!b.last&&!this.toEnd&&n%2===1)await this.proba('rank')}
-    if(this.tro){this.tro.forEach(([p,c])=>Object.assign(p,c));this.tro=null}if(!this.dead)try{await this.misFin()}catch(e){await this.apuro(e,'mision')}if(!this.dead)try{await this.fin()}catch(e){console.error('fin',e);this.ph='end';this.bg('rank');this.push();this.corner();this.foot();this.show(`<div class="alb"><h2>${tx('end')}</h2><div class="rk mini">${[...this.P].sort((a,b)=>b.s-a.s).map((p,i)=>`<div class="rr" style="--c:${p.c}"><b>${i+1}. ${esc(p.n)}</b><em>${p.s}</em></div>`).join('')}</div></div>`)}}
+    if(this.tro){this.tro.forEach(([p,c])=>Object.assign(p,c));this.tro=null}
+    if(this.reini&&!this.dead){this.reini=this.toEnd=this.skip=this.dbl=false;this.lu=null;this.mk='';this.ph='lobby';this.P.forEach(p=>{p.s=0;p.mi=null});this.cero();this._pk=0;this.scr={k:this.scr.k+1,kind:'look'};this.sy.className='say';try{sessionStorage.removeItem('dqvs-partida')}catch(e){}this.foot();this.lobby();this.push();return}
+    if(!this.dead)try{await this.misFin()}catch(e){await this.apuro(e,'mision')}if(!this.dead)try{await this.fin()}catch(e){console.error('fin',e);this.ph='end';this.bg('rank');this.push();this.corner();this.foot();this.show(`<div class="alb"><h2>${tx('end')}</h2><div class="rk mini">${[...this.P].sort((a,b)=>b.s-a.s).map((p,i)=>`<div class="rr" style="--c:${p.c}"><b>${i+1}. ${esc(p.n)}</b><em>${p.s}</em></div>`).join('')}</div></div>`)}}
   // se unha fase falla, a partida segue coa seguinte
   async proba(f,...a){try{return await this[f](...a)}catch(e){await this.apuro(e,f)}}
   async apuro(e,k){console.error('fase',k,e);this.asking=false;this.onlive=null;this.th=null;this.ans={};this.skip=this.toEnd||false;this.scr={k:(this.scr.k||0)+1,kind:'look'};this.corner();this.push();await this.wait(300)}

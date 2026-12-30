@@ -17,7 +17,7 @@ class Mobil{
     // se o navegador recarga a páxina a media partida, volve entrar só
     if(this.sala&&this.n&&dentro()===this.sala)this.$('.go').click()}
   $(s){return this.bd.querySelector(s)}
-  hi(){return this.bus.send({t:'hi',id:this.id,n:this.n,face:this.face})}
+  hi(){return this.bus.send({t:'hi',id:this.id,n:this.n,face:this.face,pe:this.pe})}
   fondo(){const s=this.in&&this.s;pintaFondo(this.mo,s?s.cu:'',s?s.sk||'b':'b',s?s.lu:null)}
   me(){return this.s?.pl.find(p=>p.id===this.id)}
   col(){this.mo.style.setProperty('--c',this.me()?.c||'#F7C331')}
@@ -64,8 +64,8 @@ class Mobil{
       pe.innerHTML=`<button class="shut" aria-label="${tx('shoot')}"></button>`;
       pe.firstChild.onclick=()=>{if(!v.videoWidth)return;const c=document.createElement('canvas'),q=Math.min(v.videoWidth,v.videoHeight),W=Math.min(720,q);c.width=c.height=W;c.getContext('2d').drawImage(v,(v.videoWidth-q)/2,(v.videoHeight-q)/2,q,q,0,0,W,W);F.src(c,mir);xi.remove();
         this.mo.classList.add('flash');setTimeout(()=>this.mo.classList.remove('flash'),250);if(this.str){this.str.getTracks().forEach(t=>t.stop());this.str=null}v.remove();xa()};
-      this.auto=()=>{if(F.ok)cb(out())};if(live)this.lvf=()=>F.ok?F.img(150).toDataURL('image/jpeg',.5):null;
-    }catch(e){if(this.key===k&&this.fx===F)file()}}
+      this.pm('c','ok');this.auto=()=>{if(F.ok)cb(out())};if(live)this.lvf=()=>F.ok?F.img(150).toDataURL('image/jpeg',.5):null;
+    }catch(e){this.pm('c','no');if(this.key===k&&this.fx===F)file()}}
   live(img,now){if(!img||(!now&&Date.now()-(this.ll||0)<1500))return;this.ll=Date.now();this.bus.send({t:'live',id:this.id,k:this.scr?.k,img:now?img:img},1)}
   // ---- mensaxes
   msg(m){if(this.dead||!m)return;
@@ -78,7 +78,9 @@ class Mobil{
     else if(m.t==='full'){this.in=false;dentro('');this.join()}
     else if(m.t==='st'){this.ls=Date.now();if(m.ph==='play'&&this.s?.ph!=='play')this.rc=null;this.s=m;if(m.lang!==LG&&!this.demo)setLG(m.lang);if(!this.in)return;
       if(!this.me()){if(Date.now()-(this.lh||0)>3000){this.lh=Date.now();this.hi()}return}
-      this.end=Date.now()+m.left;this.lost();this.render()}}
+      this.end=Date.now()+m.left;this.lost();this.render();
+      // ao sentarse, proba do móbil (unha vez; en plena pregunta non molesta)
+      if(!this.pv&&!this.demo&&!m.ask){this.pv=1;if(m.cfg.foto||m.cfg.mic)this.probar()}}}
   lost(){const l=this.in&&this.s&&Date.now()-(this.ls||0)>13000;this.mo.classList.toggle('lost',!!l);this.mo.dataset.lost=tx('lost')}
   tick(){const n=Date.now();if(this.in&&n-(this.lpg||0)>9000){this.lpg=n;this.bus.send({t:'ping',id:this.id,k:this.scr?.k},1);this.lost()}
     // a tele fala cada 4 s: se leva 10 calada, a conexión morreu e faise outra
@@ -89,8 +91,8 @@ class Mobil{
     if(this.wimg&&this.scr?.th&&this.ths?.k===this.scr.k&&this.ths.l.filter(Boolean).length>=this.scr.th)this.wimg=0;
     if(this.wimg&&n-this.wimg>2500){this.wimg=n;this.bus.send({t:'need',id:this.id})}
     if(this.lvf&&n-(this.ll||0)>1500){const i=this.lvf();if(i)this.live(i)}}
-  head(){const p=this.me(),v=this.s.vip===this.id&&this.s.ph==='play';this.hd.innerHTML=`<span class="av" data-f="${this.id}">${this.fimg(this.id)}</span><b>${esc(p.n)}</b><em>${this.s.ph==='play'?p.s:''}</em><span class="clk"></span>${this.mi&&this.s.ph==='play'?`<button class="ms" aria-label="${tx('misT')}">${obx('mision')}</button>`:''}${v?`<button class="vip" aria-label="menú"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500"/></svg></button>`:''}`;this.misHd();
-    if(v)this.hd.querySelector('.vip').onclick=()=>{let m=this.mo.querySelector('.menu');if(m){m.remove();return}m=document.createElement('div');m.className='menu';m.innerHTML=[['pause',this.s.pa?'resume':'pause'],['skip','skip'],['end','endg']].map(([a,k])=>`<button class="btn alt" data-a="${a}">${tx(k)}</button>`).join('');m.onclick=e=>{if(e.target.dataset.a)this.bus.send({t:e.target.dataset.a,id:this.id});m.remove()};this.mo.append(m)}}
+  head(){const p=this.me(),v=this.s.vip===this.id&&this.s.ph==='play';this.hd.innerHTML=`<span class="av" data-f="${this.id}">${this.fimg(this.id)}</span><b>${esc(p.n)}</b><em>${this.s.ph==='play'?p.s:''}</em><span class="clk"></span>${this.mi&&this.s.ph==='play'?`<button class="ms" aria-label="${tx('misT')}">${obx('mision')}</button>`:''}${v?`<button class="vip" aria-label="menú"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.500"/><circle cx="12" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500"/></svg></button>`:''}`;this.misHd();this.pmB();
+    if(v)this.hd.querySelector('.vip').onclick=()=>{let m=this.mo.querySelector('.menu');if(m){m.remove();return}m=document.createElement('div');m.className='menu';m.innerHTML=[['pause',this.s.pa?'resume':'pause'],['skip','skip'],['reset','volCfg'],['end','endg']].map(([a,k])=>`<button class="btn alt" data-a="${a}">${tx(k)}</button>`).join('');m.onclick=e=>{const x=e.target;if(x.dataset.a==='reset'&&!x.dataset.s){x.dataset.s=1;x.textContent=tx('volSi');return}if(e.target.dataset.a)this.bus.send({t:e.target.dataset.a,id:this.id});m.remove()};this.mo.append(m)}}
   fimg(id){const p=this.s?.pl.find(x=>x.id===id);return this.faces[id]?`<img src="${this.faces[id]}" alt="">`:`<b class="ini" style="background:${p?.c}">${esc(p?.n[0]||'?')}</b>`}
   wait(t,sub,k,cb){this.bd.className='bd wt';this.bd.innerHTML=`<div>${k&&OBX[k]?obx(k):''}<h2>${esc(t)}</h2>${sub?`<p>${esc(sub)}</p>`:''}${cb?`<button class="btn alt ch">${tx('change')}</button>`:''}</div><p class="gan" aria-live="polite"></p>`;this.gan();
     if(cb)this.$('.ch').onclick=cb}
@@ -99,10 +101,10 @@ class Mobil{
   send(v,j){this.stop();this.snt=true;const k=this.scr.k,f=async()=>{const ok=await this.bus.send({t:'a',id:this.id,k,v,j});if(!ok&&this.scr.k===k)f()};f();try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}this.last={k,v};this.un=null;this.enviado()}
   enviado(){const c=this.scr;this.wait(tx('sent'),tx('look'),FASES[c.f]?c.f:c.o,c.kind==='uvas'?null:()=>{this.bus.send({t:'un',id:this.id,k:c.k});this.un=c.k;this.snt=false;this.render(true)})}
   render(force){const S=this.s,c=S.scr;this.col();
-    if(S.ph==='lobby'||S.ph==='end'){const vip=S.vip===this.id,k='L'+S.ph+vip+LG+JSON.stringify([S.cfg,S.voz,S.plan,S.pl.filter(p=>p.on).length]);if(k===this.key)return;
+    if(S.ph==='lobby'||S.ph==='end'){const vip=S.vip===this.id,k='L'+S.ph+vip+LG+JSON.stringify([S.cfg,S.voz,S.plan,S.pl.filter(p=>p.on).map(p=>p.pc+p.pm)]);if(k===this.key)return;
       if(document.activeElement?.id==='oq'){return}this.key=k;this.scr=null;this.volta=null;this.fondo();this.head();return vip?this.vip():this.lob()}
     const key='P'+c.k+S.sk+S.lu;if(key===this.key&&!force){const p=this.me(),e=this.hd.querySelector('em');if(e)e.textContent=p.s;this.gan();return}
-    this.stop();this.key=key;this.scr=c;this.wimg=0;const m=this.mo.querySelector('.menu');if(m)m.remove();if(S.ask&&!(c.only&&!c.only.includes(this.id)))this.mo.querySelector('.msh')?.remove();this.head();this.misAbr();
+    this.stop();this.key=key;this.scr=c;this.wimg=0;const m=this.mo.querySelector('.menu');if(m)m.remove();if(S.ask&&!(c.only&&!c.only.includes(this.id))){this.probarF();this.mo.querySelector('.msh')?.remove()}this.head();this.misAbr();
     this.snt=S.done.includes(this.id)&&this.un!==c.k;
     const f=FASES[c.f],ob=f?c.f:c.o;this.fondo(ob);this.volta=null;
     if(this.snt&&S.ask)return this.enviado();
@@ -114,7 +116,7 @@ class Mobil{
   vip(){const S=this.s,c=S.cfg,n=S.pl.filter(p=>p.on).length,set=o=>this.bus.send({t:'cfg',id:this.id,cfg:o}),b=(k,v,t)=>`<button data-k="${k}" data-v="${v}" class="${String(c[k])===String(v)?'on':''}">${t}</button>`;
     this.bd.className='bd vp';this.bd.innerHTML=`<h3>${tx('time')}</h3><div class="seg">${[10,15,30,45,60].map(m=>b('min',m,m+' min')).join('')}</div>
       <div class="seg two">${b('mode','ice',tx('ice'))}${b('mode','pals',tx('pals'))}</div>
-      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['mic','iMic'],['act','iAct'],['mis','iMis'],['mus','iMus'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}</button>`).join('')}</div>
+      <h3>${tx('incl')}</h3><div class="seg tg">${[['foto','iPhoto'],['pint','iPaint'],['text','iWrite'],['mic','iMic'],['act','iAct'],['mis','iMis'],['mus','iMus'],...(S.voz?[['voz','iVoz']]:[])].map(([k,t])=>`<button data-g="${k}" class="${c[k]?'on':''}" aria-pressed="${c[k]}">${tx(t)}${c[k]&&(k==='mic'||k==='foto')&&S.pl.some(p=>p.on&&p[k==='mic'?'pm':'pc']==='no')?`<b class="nb">${S.pl.filter(p=>p.on&&p[k==='mic'?'pm':'pc']!=='no').length}/${n}</b>`:''}</button>`).join('')}</div>
       <div class="sel2">${[['tema','tEs',[['b','tB'],['a','tA'],['c','tC'],['mix','tMix']].map(([v,t])=>[v,tx(t)])],['lug','tLu',[['auto',tx('luAuto')],['nadal',tx('luNadal')],...LUOUT.concat(LUNADAL).map(k=>[k,LUG[k].n[LG]]),['non',tx('luNon')]]]].map(([k,t,O])=>`<label><small>${tx(t)}</small><select data-s="${k}">${O.map(([v,n])=>`<option value="${v}" ${c[k]===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div>
       <p class="pln">${n<3?tx('need3'):S.plan?tx('plan',{b:S.plan.b,m:S.plan.min})+(S.plan.turns?'. '+tx('turns',{k:S.plan.turns===1?tx('once'):tx('times',{n:S.plan.turns})}):''):''}</p>
       ${this.recH()}<button class="btn go" ${n<3?'disabled':''}>${tx(S.ph==='end'?'again':'start')}</button>${this.ownH()}`;

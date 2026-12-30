@@ -47,8 +47,8 @@ Object.assign(Tele.prototype,{
       for(const i in v)if(v[i].v===k){ok++;this.add(i,100,v[i].j);this.count(i,'know')}else{this.add(id,50);this.count(id,'lie')}this.count(id,'open',ok);this.sei(id,q,a[id].v[Math.random()*2|0],3.5);
       this.show(cap(t));this.sfx('rev');const N=Object.keys(v).length;this.com(N&&ok*2>=N?'pillada':'colou');await this.wait(6000)}},
   // Faino coa boca: catro segundos de micrófono
-  async f_son(){const q=this.L(this.q('son')),on=this.on();this.show(obx('son','mid')+this.title(q));
-    const a=await this.ask({f:'son',kind:'mic',q},34,6000),L=mix(Object.keys(a).filter(i=>a[i].v)).slice(0,8);if(!L.length)return this.none();const Lt=i=>String.fromCharCode(65+i);
+  async f_son(){const M=this.on().filter(p=>p.mic!=='no').map(p=>p.id);if(M.length<2)return this.f_quen();const q=this.L(this.q('son')),on=this.on();this.show(obx('son','mid')+this.title(q));
+    const a=await this.ask({f:'son',kind:'mic',q,only:M},34,6000),L=mix(Object.keys(a).filter(i=>a[i].v)).slice(0,8);if(!L.length)return this.none();const Lt=i=>String.fromCharCode(65+i);
     while(VOZ.busy)await new Promise(r=>setTimeout(r,100));
     for(let i=0;i<L.length&&!this.toEnd;i++){this.show(this.title(q)+`<div class="ond"><b>${Lt(i)}</b>${[...Array(17)].map((_,j)=>`<i style="--h:${(25+70*Math.abs(Math.sin(j*1.7+i))).toFixed(0)}%;--t:${(.35+(j*37%10)/22).toFixed(2)}s"></i>`).join('')}</div><p class="cta">${L.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</p>`);await this.tocar(a[L[i]].v);await this.wait(700)}
     if(this.toEnd)return;let w=null,ego=false;
@@ -100,7 +100,8 @@ Object.assign(Mobil.prototype,{
   k_mic(c){this.bd.className='bd gl';let v=null,rec=false;this.bd.innerHTML=this.q(c)+`<div class="mc"><button class="mb" aria-label="${tx('grava')}">${obx('son')}<svg class="an" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="100"/></svg></button><p role="status">${tx('grava')}</p></div><div class="row"><button class="btn alt oi" disabled>${tx('oir')}</button><button class="btn go" disabled>${tx('send')}</button></div><button class="btn lnk ps">${tx('pass')}</button>`;
     const $=x=>this.$(x),P=t=>{const e=$('.mc p');if(e)e.textContent=t};let au;$('.go').onclick=()=>{au?.pause();if(v)this.send(v)};$('.ps').onclick=()=>this.send(null);$('.oi').onclick=()=>{au?.pause();au=new Audio(v);au.play().catch(()=>{})};
     if(!reMic()){P(tx('nomic'));return}let R;
-    $('.mb').onclick=async()=>{if(rec){R?.state==='recording'&&R.stop();return}rec=true;au?.pause();let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}catch(e){rec=false;P(tx('nomic'));return}
+    $('.mb').onclick=async()=>{if(rec){R?.state==='recording'&&R.stop();return}rec=true;au?.pause();let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}catch(e){rec=false;this.pm('m','no');P(tx('nomic'));return}
+      this.pm('m','ok');
       if(this.scr!==c||this.snt){st.getTracks().forEach(t=>t.stop());return}this.str=st;const D=[],mt=['audio/webm;codecs=opus','audio/mp4'].find(m=>MediaRecorder.isTypeSupported(m));R=new MediaRecorder(st,mt?{mimeType:mt}:{});R.ondataavailable=e=>D.push(e.data);
       R.onstop=async()=>{clearTimeout(g);st.getTracks().forEach(t=>t.stop());if(this.str===st)this.str=null;rec=false;if(this.scr!==c||!$('.mb'))return;$('.mb').classList.remove('on');let w=null;try{w=await wav(new Blob(D,{type:R.mimeType}))}catch(e){}if(this.scr!==c||!$('.mb'))return;P(tx('grava'));if(!w)return;v=w;$('.oi').disabled=$('.go').disabled=false;this.auto=()=>this.send(v)};
       R.start();$('.mb').classList.add('on');P(tx('gravando'));const g=setTimeout(()=>R.state==='recording'&&R.stop(),4000)}}
